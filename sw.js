@@ -9,3 +9,7 @@ self.addEventListener('fetch',e=>{
   if(u.origin===location.origin&&/\.(png|webmanifest)$/.test(u.pathname)||/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)||u.hostname==='www.gstatic.com'&&u.pathname.startsWith('/firebasejs/'))
     e.respondWith(caches.match(r).then(o=>o||fetch(r).then(keep)));
 });
+/* 點通知就打開 App，已經開著就切過去 */
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{const c=l.find(x=>x.url.startsWith(self.registration.scope));return c?c.focus():self.clients.openWindow(e.notification.data?.u||'./')}))});
+/* 每天提醒：Google 那邊推播過來，App 關著也會跳 */
+self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(_){}e.waitUntil(self.registration.showNotification(d.t||'Diet Tracker',{body:d.b||'該記錄了。',tag:d.g||'rm',renotify:true,icon:'icon-192.png',lang:'zh-Hant',data:{u:'./'}}))});
