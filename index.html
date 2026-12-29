@@ -10,42 +10,40 @@
 <style>
 :root{--bg:#e6ecdf;--card:#f1f5ec;--ink:#22362a;--mut:#56695c;--line:#cbd7c4;--acc:#2f6b4a;--cookie:#a9bd77;--edge:#7f9853;--chip:#4a3322;--red:#b5472f;--ochre:#b98a3c;--over:var(--edge)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overscroll-behavior:none;touch-action:pan-x pan-y}
-body{margin:0;color:var(--ink);font:400 16px/1.5 'Oswald','Noto Serif JP','Noto Serif TC',serif}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overscroll-behavior:none;touch-action:pan-x pan-y}body{overflow-x:clip}
+body{margin:0;color:var(--ink);font:400 15px/1.5 'Oswald','Noto Serif JP','Noto Serif TC',serif}
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
-main{max-width:480px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 20px calc(120px + env(safe-area-inset-bottom))}
+main{max-width:480px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 16px calc(120px + env(safe-area-inset-bottom))}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
-h1{font-size:24px;margin:0;font-weight:700}h2{font-size:18px;margin:30px 0 8px;font-weight:700}
-.mut{color:var(--mut)}.sm{font-size:14px}.b{font-weight:700}
-.week{display:grid;grid-template-columns:repeat(7,1fr);margin:16px 0 12px;text-align:center;background:var(--card);border-radius:18px;padding:8px 6px 4px}
-.week button{padding:6px 0;line-height:1.3}.week small{display:block;font-size:13px;color:var(--mut)}
-.week .on{color:var(--acc);font-weight:700}.week b{font-weight:inherit;padding:0 5px 2px}.week .on b{border-bottom:2px solid var(--acc)}.week i{display:block;height:24px}
-.pager{display:flex;overflow-x:auto;overscroll-behavior-x:none;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px}
-.pager::-webkit-scrollbar{display:none}.pager>section{flex:0 0 100%;scroll-snap-align:start;padding:0 20px;scroll-snap-stop:always}
-.dots{display:flex;justify-content:center;gap:4px;margin-top:8px}.dots button{padding:10px 5px}.dots i{display:block;width:8px;height:8px;border-radius:50%;background:var(--line)}.dots .on i{background:var(--acc)}
-.big{font-size:60px;font-weight:700;line-height:1.1;text-align:center}.ctr{text-align:center}
-.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}.tri b{font-size:22px}
+h1{font-size:21px;margin:0;font-weight:700}h2{font-size:16px;margin:26px 0 6px;font-weight:700}
+.mut{color:var(--mut)}.sm{font-size:12.5px}.b{font-weight:700}
+.week{font-size:16px;display:grid;grid-template-columns:repeat(7,1fr);margin:8px 0;text-align:center;background:var(--card);border-radius:18px;padding:6px 6px 5px}.week button{padding:2px 0;line-height:1.3}.week small{display:block;font-size:12.5px;color:var(--mut)}.week b{font-weight:inherit;display:grid;place-items:center;width:30px;height:30px;margin:1px auto 0;border-radius:50%}.week .on{font-weight:700}.week .on b{background:var(--acc);color:#fff}.week i{display:block;height:5px;margin:3px auto 0;border-radius:3px}.week .h1{width:5px;background:var(--cookie)}.week .h2{width:18px;background:var(--acc)}
+.pager{display:flex;overflow-x:auto;overscroll-behavior-x:none;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px}
+.pager::-webkit-scrollbar{display:none}.pager>section{flex:0 0 100%;scroll-snap-align:start;padding:0 16px;scroll-snap-stop:always}
+.dots{display:flex;justify-content:center;gap:4px;margin-top:2px}.dots button{padding:4px 6px}.dots i{display:block;width:7px;height:7px;border-radius:50%;background:var(--line)}.dots .on i{background:var(--acc)}
+.big{font-size:48px;font-weight:700;line-height:1.1;text-align:center}.ctr{text-align:center}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}.tri b{font-size:20px}
 .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}.bar u{display:block;height:100%;background:var(--acc);border-radius:3px}
 .bar.over u{background:var(--ochre)}
-header{display:flex;align-items:center;gap:10px}header h1{font-size:24px;flex:1}
+header{display:flex;align-items:center;gap:10px}header h1{font-size:21px;flex:1}
 .pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700}.pill svg{width:18px;height:18px}
-.chip{display:inline-flex;align-items:center;gap:6px;background:#dbe6d3;color:var(--acc);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700}
-.box{background:var(--card);border-radius:22px;padding:18px}
-.kc{display:flex;justify-content:space-between;align-items:center;gap:10px}.kc .num{font-size:50px;font-weight:700;line-height:1.15;margin-top:8px}
-.ckb{width:150px;height:150px;flex:none;position:relative}
-.met{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.met span{background:var(--bg);border-radius:12px;padding:7px;text-align:center;font-size:14px;white-space:nowrap}.met b{font-size:16px}
-.m3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.m3>div{background:var(--card);border-radius:18px;padding:14px 4px;text-align:center}.m3 svg{display:block;margin:0 auto 6px}.m3 b{font-size:20px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#dbe6d3;color:var(--acc);border-radius:99px;padding:4px 12px;font-size:12.5px;font-weight:700}
+.box{background:var(--card);border-radius:20px;padding:12px 16px}
+.kc{display:flex;justify-content:space-between;align-items:center;gap:10px}.kc .num{font-size:40px;font-weight:700;line-height:1.2;margin-top:2px}
+.ckb{width:104px;height:104px;margin-right:6px;flex:none;position:relative}
+.met{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.met span{background:var(--bg);border-radius:12px;padding:4px;text-align:center;font-size:14px;white-space:nowrap}.met b{font-size:14.5px}
+.m3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.m3>div{background:var(--card);border-radius:16px;padding:8px 4px 6px;text-align:center;line-height:1.35}.m3 svg{display:block;margin:0 auto 3px}.m3 b{font-size:17px}
 .cups{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}.cup{width:46px;height:58px}.cup rect.wl{transform-box:fill-box;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.3,.9,.4,1)}
 .add{width:46px;height:46px;border-radius:50%;background:var(--acc);display:grid;place-items:center;margin-left:auto}.add svg{width:20px;stroke:#fff;stroke-width:2.5;stroke-linecap:round}
 .crumb{position:absolute;border-radius:40% 60% 55% 45%;pointer-events:none}
-.list{border-top:1px solid var(--line)}.list>*{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:12px 0;border-bottom:1px solid var(--line)}
+.list{border-top:1px solid var(--line)}.list>*{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}
 .list .g{min-width:0;flex:1;overflow-wrap:anywhere}.list .v{white-space:nowrap;font-weight:700}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav>div{max-width:480px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;height:72px}
-nav button{height:100%;color:var(--mut)}nav .on{color:var(--acc);font-weight:700}
-nav .plus{width:56px;height:56px;border-radius:50%;background:var(--acc);justify-self:center;display:grid;place-items:center}
+nav>div{max-width:480px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;height:62px}
+nav button{height:100%;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;-webkit-touch-callout:none;user-select:none}nav [data-t] svg{stroke:currentColor}nav .on{color:var(--acc);font-weight:700}
+nav .plus{width:52px;height:52px;border-radius:50%;background:var(--acc);justify-self:center;display:grid;place-items:center}
 .plus svg{width:24px;stroke:#fff;stroke-width:2.5;stroke-linecap:round}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:10px 0;text-align:center;font-size:13px;margin-top:14px}.cal button{line-height:1.3}.cal svg{display:block;margin:0 auto 2px}.cal .now{color:var(--acc);font-weight:700}
 .cal button{padding:4px 0;border-radius:12px}.cal .sel{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--acc)}.cal button:disabled{opacity:.4;cursor:default}
@@ -56,18 +54,31 @@ nav .plus{width:56px;height:56px;border-radius:50%;background:var(--acc);justify
 .arrow{width:44px;height:44px;font-size:22px;color:var(--acc)}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.seg button{padding:7px 14px;border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}.seg .on{background:var(--acc);color:#fff;box-shadow:none}
 .opt{display:grid;gap:10px}.opt button{text-align:left;padding:13px 16px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}.opt .on{box-shadow:inset 0 0 0 2px var(--acc)}.opt small{display:block;color:var(--mut);font-size:14px}
-label{display:block;margin-top:12px;font-size:14px;color:var(--mut)}
-input,select{width:100%;background:#fafcf7;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px;color:var(--ink);margin-top:3px;min-width:0}
+label{display:block;margin-top:12px;font-size:13px;color:var(--mut)}
+input,select{width:100%;background:#fafcf7;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:16px;color:var(--ink);margin-top:3px;min-width:0}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);margin:0;flex:none}
-.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16px}
+.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:480px;max-height:92dvh;background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0;overflow:auto;overscroll-behavior:none;touch-action:pan-y}
 dialog::backdrop{background:#1a2a20a6}
 .sh{padding:18px 20px calc(24px + env(safe-area-inset-bottom))}
-.sh h3{font-size:20px;margin:0}.x{width:44px;height:44px;font-size:24px;margin:-8px -10px -8px 0;color:var(--mut)}
-.two2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}.two2 button{background:var(--acc);color:#fff;border-radius:16px;padding:20px 16px;text-align:left;font-weight:700;font-size:18px}.two2 svg{display:block;width:32px;height:32px;margin-bottom:10px}
+.sh h3{font-size:18px;margin:0}.x{width:44px;height:44px;font-size:24px;margin:-8px -10px -8px 0;color:var(--mut)}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}.two2 button{background:var(--acc);color:#fff;border-radius:16px;padding:20px 16px;text-align:left;font-weight:700;font-size:15px}.two2 .wide{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:20px;font-size:19px}.two2 .wide svg{width:46px;height:46px;margin:0;flex:none}.two2 small{display:block;font-size:12.5px;font-weight:400;opacity:.85}.two2 .half{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}.two2 .half svg{width:24px;height:24px;margin:0}
+.fc{display:block;width:100%;text-align:left;background:var(--card);border-radius:18px;overflow:hidden;margin-top:8px}.fc .say{display:flex;gap:8px;align-items:center;background:#dbe6d3;color:var(--acc);font-weight:700;font-size:13px;line-height:1.35;padding:6px 14px}.fc .say i{font-style:normal;font-size:19px;line-height:1.2}.fc .in{display:flex;gap:14px;align-items:center;padding:9px 14px}.fc .in>svg{width:64px;height:64px;flex:none}.fc .tx{flex:1;min-width:0}.fc .nm{overflow-wrap:anywhere;line-height:1.35}.fc .kk{font-size:21px;font-weight:700;line-height:1.35}.fc .ms{display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--mut);font-size:13px}.fc .ms span{display:inline-flex;gap:3px;align-items:center}
+.rl{display:inline-flex;overflow:hidden;vertical-align:bottom}.rl>span{display:inline-block;height:1.2em;line-height:1.2em;overflow:hidden}.rl i{font-style:normal;display:block;height:1.2em;line-height:1.2em}
+#tip{position:fixed;transform:translate(-50%,-100%);background:var(--ink);color:#fff;font-size:13px;padding:5px 12px;border-radius:9px;z-index:99;pointer-events:none}
+.av{width:42px;height:42px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--card)}.av img{width:100%;height:100%;object-fit:cover;display:block}.av svg{width:36px;height:36px}.hm{display:flex;align-items:center;gap:10px;flex:1;text-align:left;min-width:0}
+.hb{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;width:100%;text-align:left}.hb u{grid-column:1/-1;height:10px;border-radius:0 4px 4px 0;background:var(--edge);display:block;min-width:3px}
+.fl{display:block;width:100%;text-align:center;position:relative;padding:10px 0 4px}.fl svg{width:170px;height:212px;overflow:visible}.fl .n{display:block;font-size:76px;font-weight:700;line-height:1;margin-top:10px}
+.fl svg>g{transform-box:fill-box;transform-origin:50% 100%;animation:flIn .7s cubic-bezier(.2,1.5,.4,1) both,flick 1.1s .7s ease-in-out infinite alternate}.fl svg>.g2{animation-delay:.12s,.82s;animation-duration:.7s,.8s}.fl svg>.g3{animation-delay:.22s,.92s;animation-duration:.7s,.6s}
+@keyframes flIn{from{transform:scale(0,.1)}}@keyframes flick{from{transform:scale(1,1) skewX(0)}50%{transform:scale(.97,1.04) skewX(1.5deg)}to{transform:scale(1.02,.96) skewX(-2deg)}}
+.fl i{position:absolute;left:50%;top:150px;width:7px;height:7px;border-radius:50%;background:var(--ochre);opacity:0;animation:spark 1.7s ease-out infinite}@keyframes spark{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),-190px) scale(.3)}}
+.fl .n{animation:pop .5s .55s cubic-bezier(.2,1.6,.4,1) both}@keyframes pop{from{transform:scale(.3);opacity:0}}
+.wkd{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-top:18px;font-size:13px;color:var(--mut)}.wkd b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;margin:4px auto 0;border:1.5px dashed var(--line)}.wkd .y b{background:var(--acc);border:0;animation:pop .35s calc(.7s + var(--i)*.09s) cubic-bezier(.2,1.6,.4,1) both}.wkd svg{width:18px;height:18px}
+@media(prefers-reduced-motion:reduce){.fl *,.wkd *{animation:none!important}}
+.two2 svg{display:block;width:32px;height:32px;margin-bottom:10px}
 video{width:100%;aspect-ratio:4/3;object-fit:cover;background:#1a2a20;border-radius:14px;display:block;margin-top:12px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:var(--card);border-radius:16px;padding:14px 16px}.card .row{width:100%}.card b.n{font-size:28px;line-height:1.2}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:var(--card);border-radius:16px;padding:14px 16px}.card .row{width:100%}.card b.n{font-size:24px;line-height:1.2}
 .bmi{display:flex;gap:3px;margin-top:14px;position:relative}.bmi i{height:8px;border-radius:3px;background:var(--line)}.bmi u{position:absolute;top:-4px;width:3px;height:16px;background:var(--ink);border-radius:2px}
 #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99;max-width:90vw}
 #toast.on{opacity:1}svg text{font-family:inherit}
@@ -78,7 +89,7 @@ video{width:100%;aspect-ratio:4/3;object-fit:cover;background:#1a2a20;border-rad
 <dialog id="dlg" aria-label="視窗"></dialog><div id="toast" role="status"></div>
 <script>
 'use strict';
-const VERSION='1.7.1';
+const VERSION='1.8.0';
 /* ===== 食物資料：FDA 每 100 克 [名稱,俗名,kcal,蛋白,碳水,脂肪,糖,纖維,鈉]；COMMON 一份 [名稱,克,kcal,蛋白,碳水,脂肪]，約略估計 */
 const FDA=/*FDA*/[]/*END*/;
 const COMMON=[["白飯 一碗",200,366,6.2,80,0.6],["白飯 半碗",100,183,3.1,40,0.3],["糙米飯 一碗",200,350,7.6,74,2.6],["五穀飯 一碗",200,350,8,72,3],["雞腿便當",650,880,38,100,35],["排骨便當",650,920,34,105,39],["控肉便當",650,950,30,102,46],["雞胸肉便當",550,600,45,72,14],["烤鯖魚便當",600,850,33,92,38],["滷肉飯 小碗",220,420,11,55,20],["雞肉飯",250,420,18,60,12],["炒飯 蛋炒飯",400,700,18,100,25],["咖哩雞飯",500,750,28,105,24],["牛肉燴飯",500,720,27,100,23],["牛肉麵",700,650,35,75,23],["陽春麵",450,350,11,62,6],["乾麵 麻醬麵",300,550,16,72,22],["炒麵",400,600,18,80,23],["鍋燒意麵",650,600,24,70,25],["水餃 10顆",200,450,18,50,20],["鍋貼 5顆",175,400,14,42,20],["小籠包 8顆",200,420,18,45,19],["肉圓",180,330,8,48,12],["蚵仔煎",300,500,13,58,24],["肉粽",200,400,11,55,15],["火雞肉飯",250,430,19,60,12],["滷味 一份",300,350,22,30,16],["鹽酥雞",200,560,30,32,34],["炸雞排",250,650,45,42,34],["漢堡 牛肉",180,450,22,38,23],["薯條 中",115,340,4,43,17],["披薩 一片",110,280,12,32,11],["蛋餅 原味",130,280,9,30,14],["鮪魚蛋餅",170,360,17,31,18],["蘿蔔糕 3片",180,270,6,38,10],["燒餅油條",130,430,10,50,21],["飯糰 傳統",220,480,12,70,17],["御飯糰 鮪魚",110,210,5,37,5],["火腿蛋三明治",130,300,12,31,14],["火腿蛋吐司",140,330,14,34,15],["饅頭",100,280,8,57,2],["肉包",100,240,9,34,8],["白吐司 一片",35,95,3,17,1.5],["地瓜 蒸",150,180,2,42,0.3],["茶葉蛋",55,75,7,0.8,5],["水煮蛋",55,78,7,0.6,5.3],["荷包蛋",55,105,7,0.6,8.3],["即食雞胸肉",100,115,24,2,1.3],["無糖豆漿 400ml",400,140,14,7,6.5],["含糖豆漿 400ml",400,230,13,32,6],["鮮奶 全脂 400ml",400,250,12.5,19,14],["低脂鮮奶 400ml",400,180,12.5,20,5.5],["乳清蛋白 一匙",30,120,24,3,1.8],["花生醬 一匙",16,95,4,3,8],["燕麥片 40g",40,155,5,27,3],["香蕉 一根",100,85,1.5,22,0.1],["蘋果 一顆",200,105,0.4,28,0.2],["珍珠奶茶 全糖 700ml",700,650,6,115,18],["珍珠奶茶 半糖 700ml",700,560,6,93,18],["珍珠鮮奶茶 微糖 700ml",700,450,9,72,14],["紅茶拿鐵 無糖 500ml",500,190,9,15,10],["綠茶 無糖 700ml",700,0,0,0,0],["拿鐵 中杯",360,180,9.5,14,9.5],["美式咖啡",360,10,0.5,1.5,0],["可樂 330ml",330,139,0,35,0],["運動飲料 580ml",580,145,0,36,0],["啤酒 330ml",330,140,1.2,11,0],["堅果 一把",30,180,5,7,15.5],["泡麵 一包",90,420,9,55,21],["雞胸沙拉",300,300,28,15,14]];
@@ -157,24 +168,31 @@ const reached=k=>{const r=ratio(k),g=gtOf(k);return g==='gain'?r>=.95:g==='cut'?
 /* ===== 畫面切換 */
 let tab='home',cur=today(),calM=cur.slice(0,7),page=0,metric='k',span=7,endK=null,pick=null,shown=null,anim=0;
 /* 重新整理後回到同一個畫面（只在這個分頁裡記住；整個關掉再開會回首頁） */
+let sec='',payBy='ct',paySpan='m',payAt=null;
 let uiAI=false,guard=!!history.state?.g;
-function keepUI(){try{sessionStorage.setItem('cookieDiet.ui',JSON.stringify({tab,cur:cur===today()?null:cur,calM,page,metric,span,endK,pick,y:scrollY,ai:uiAI&&D.open?{t:aiTxt}:null,q:S.profile&&!$('#nav').hidden?null:{quizStep,Q}}))}catch(e){}}
+function keepUI(){try{sessionStorage.setItem('cookieDiet.ui',JSON.stringify({tab,sec,payBy,paySpan,cur:cur===today()?null:cur,calM,page,metric,span,endK,pick,y:scrollY,ai:uiAI&&D.open?{t:aiTxt}:null,q:S.profile&&!$('#nav').hidden?null:{quizStep,Q}}))}catch(e){}}
 function backUI(){let u;try{u=JSON.parse(sessionStorage.getItem('cookieDiet.ui'))}catch(e){}if(!u)return;
-  if(['home','cal','prog','me'].includes(u.tab))tab=u.tab;if(u.cur)cur=u.cur;if(u.calM)calM=u.calM;page=u.page?1:0;if(N.some(n=>n[0]===u.metric))metric=u.metric;if(u.span===30)span=30;endK=u.endK||null;pick=u.pick||null;
+  if(['home','cal','prog','me','pay'].includes(u.tab))tab=u.tab;sec=SECS[u.sec]?u.sec:'';payBy=u.payBy==='m'?'m':'ct';paySpan=u.paySpan==='w'?'w':'m';if(u.cur)cur=u.cur;if(u.calM)calM=u.calM;page=u.page?1:0;if(N.some(n=>n[0]===u.metric))metric=u.metric;if(u.span===30)span=30;endK=u.endK||null;pick=u.pick||null;
   if(u.q){quizStep=u.q.quizStep||0;Q=u.q.Q||{}}return u}
 /* 手機返回鍵：先關視窗，再回首頁，最後才離開 */
 function arm(){if(!guard&&S.profile&&(D.open||tab!=='home')){try{history.pushState({g:1},'');guard=true}catch(e){}}}
-addEventListener('popstate',()=>{guard=!!history.state?.g;if(D.open)shut();else if(tab!=='home'&&S.profile){cur=today();go('home')}arm()});
+addEventListener('popstate',()=>{guard=!!history.state?.g;if(D.open)shut();else if(tab==='me'&&sec&&S.profile){sec='';go('me')}else if(tab!=='home'&&S.profile){cur=today();go('home')}arm()});
 addEventListener('pagehide',keepUI);
+function openSet(x){sec=x;go('me')}
 function go(t){tab=t;scrollTo(0,0);render();arm();keepUI()}
 function render(){
-  $('#nav').hidden=!S.profile;
+  $('#nav').hidden=!S.profile||tab==='me';
   if(!S.profile)return quiz();
-  $('#nav>div').innerHTML=[['home','首頁'],['cal','月曆'],0,['prog','進度'],['me','個人']].map(x=>x?`<button data-t="${x[0]}" class="${tab===x[0]?'on':''}" ${tab===x[0]?'aria-current="page"':''}>${x[1]}</button>`:'<button class="plus" aria-label="新增紀錄"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button>').join('');
+  $('#nav>div').innerHTML=[['home','首頁'],['cal','月曆'],0,['prog','進度'],['pay','記帳']].map(x=>x?`<button data-t="${x[0]}" class="${tab===x[0]?'on':''}" ${tab===x[0]?'aria-current="page"':''} aria-label="${x[1]}">${ico(x[0],24)}${tab===x[0]?`<span>${x[1]}</span>`:''}</button>`:'<button class="plus" aria-label="新增紀錄"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button>').join('');
   $$('#nav [data-t]').forEach(b=>b.onclick=()=>{if(b.dataset.t==='home')cur=today();go(b.dataset.t)});
-  $('#nav .plus').onclick=addSheet;
-  ({home,cal,prog,me})[tab]();
+  $('#nav .plus').onclick=addSheet;bindTip();
+  ({home,cal,prog,me,pay})[tab]();
 }
+
+/* 底部平常只有圖示，長按會跳出名稱 */
+function bindTip(){$$('#nav [data-t]').forEach(b=>{let t,held=false;const off=()=>{clearTimeout(t);$('#tip')?.remove()},go0=b.onclick;
+  b.onpointerdown=()=>{held=false;t=setTimeout(()=>{held=true;const r=b.getBoundingClientRect(),e=document.createElement('div');e.id='tip';e.textContent=b.getAttribute('aria-label');e.style.left=r.left+r.width/2+'px';e.style.top=r.top-6+'px';document.body.append(e);navigator.vibrate?.(15)},380)};
+  b.onpointerup=b.onpointerleave=b.onpointercancel=off;b.oncontextmenu=e=>e.preventDefault();b.onclick=()=>{if(held){held=false;return}go0()}})}
 
 /* ===== 語氣 */
 const TONES={nice:'溫和',norm:'一般',roast:'嘴砲'};
@@ -193,7 +211,8 @@ const eatLine=k=>{if(!day(k).foods.length)return line('empty');const r=ratio(k),
 const waterLine=ml=>line(!ml?'dry':ml<S.set.water?'sip':'full');
 const streak=()=>{let n=0,k=today();if(!day(k).foods.length)k=shift(k,-1);while(day(k).foods.length){n++;k=shift(k,-1)}return n};
 /* ===== 圖示：同一套線條，只用綠色 */
-const IC={p:'<path d="M14.5 4.5a5.5 5.5 0 0 1 5 7.8c-1.4 3-5 3.2-7 4.4l-1.8 1.2-2.6-2.6 1.2-1.8c1.2-2 1.4-5.6 4.4-7"/><path d="M8.6 15.8l-2.4 2.4a1.7 1.7 0 1 0-1 2.6 1.7 1.7 0 1 0 2.8-.8l2.4-2.4"/>',
+const IC={home:'<path d="M4 11l8-7 8 7v8.500H14.500V14h-5v5.500H4z"/>',cal:'<rect x="4" y="5.500" width="16" height="14.500" rx="2.500"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>',prog:'<path d="M5 20v-6M12 20V9M19 20V4"/>',pay:'<rect x="3.500" y="6" width="17" height="13.500" rx="2.500"/><path d="M20.500 10.500H16a2.250 2.250 0 0 0 0 4.500h4.500M6.500 6l8-2.500V6"/>',
+ p:'<path d="M14.5 4.5a5.5 5.5 0 0 1 5 7.8c-1.4 3-5 3.2-7 4.4l-1.8 1.2-2.6-2.6 1.2-1.8c1.2-2 1.4-5.6 4.4-7"/><path d="M8.6 15.8l-2.4 2.4a1.7 1.7 0 1 0-1 2.6 1.7 1.7 0 1 0 2.8-.8l2.4-2.4"/>',
  c:'<path d="M12 21V8M12 8c-2-1.6-2-3.6 0-5 2 1.4 2 3.4 0 5zM12 13c-3 0-4.6-1.5-4.6-4.200C10 8.8 12 10.3 12 13zM12 13c3 0 4.6-1.5 4.6-4.200C14 8.8 12 10.3 12 13zM12 18c-3 0-4.6-1.5-4.6-4.200C10 13.8 12 15.3 12 18zM12 18c3 0 4.6-1.5 4.6-4.200C14 13.8 12 15.3 12 18z"/>',
  f:'<path d="M12 3.500c3.5 4.2 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2-5.8 5.5-10z"/><path d="M9.5 14a2.6 2.6 0 0 0 2.5 2.5"/>',
  s:'<rect x="4" y="11" width="8" height="8" rx="1.5"/><rect x="12.5" y="11" width="8" height="8" rx="1.5"/><rect x="8" y="3" width="8" height="7.5" rx="1.5"/>',
@@ -206,36 +225,93 @@ const ico=(k,z=24)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="n
 function ringSvg(z,e,w,over,inner=''){const R=(z-w)/2,C=2*Math.PI*R;return`<svg width="${z}" height="${z}" viewBox="0 0 ${z} ${z}" aria-hidden="true"><circle cx="${z/2}" cy="${z/2}" r="${R}" fill="none" stroke="var(--line)" stroke-width="${w}"/><circle class="ra" cx="${z/2}" cy="${z/2}" r="${R}" fill="none" stroke="${over?'var(--ochre)':'var(--acc)'}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,e||0))}" transform="rotate(-90 ${z/2} ${z/2})" ${e>0?'':'opacity="0"'}/>${inner}</svg>`}
 const LOGO='<svg width="38" height="38" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="112" fill="var(--edge)"/><circle cx="119" cy="117" r="105" fill="var(--cookie)"/><g fill="var(--chip)"><circle cx="80" cy="85" r="17"/><circle cx="150" cy="75" r="14"/><circle cx="160" cy="145" r="18"/><circle cx="95" cy="155" r="15"/></g><g fill="var(--bg)"><circle cx="215" cy="40" r="34"/><circle cx="232" cy="88" r="22"/><circle cx="170" cy="14" r="20"/></g></svg>';
 
+/* ===== 食物插圖：和餅乾同一套顏色，依名稱挑，認不出來用餐盤 */
+const ART=(()=>{const C='var(--cookie)',E='var(--edge)',K='var(--chip)',W='#fbf6e6',O='#dcb869',B='#b98a3c',G='#2f6b4a',bowl=`<path d="M10 47H86C86 70 70 84 48 84S10 70 10 47Z" fill="${E}"/><path d="M12 45H84C84 66 69 79 48 79S12 66 12 45Z" fill="${C}"/>`,dot=(...a)=>a.map(([x,y,r=2.4])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${K}"/>`).join('');return{
+ rice:`<path d="M19 46C19 25 33 15 48 15S77 25 77 46Z" fill="${W}"/><path d="M30 33l5-2M44 24l5 1M58 32l5 2M40 39l5-1M54 41l4-2" stroke="#e2d9bd" stroke-width="3" stroke-linecap="round"/><ellipse cx="62" cy="27" rx="14" ry="9" fill="${B}" transform="rotate(24 62 27)"/><ellipse cx="62" cy="25" rx="12" ry="6.500" fill="${O}" transform="rotate(24 62 25)"/>${bowl}`,
+ noodle:`<path d="M66 6L50 46M76 9L56 46" stroke="${K}" stroke-width="4" stroke-linecap="round"/><path d="M18 47c0-14 12-18 18-10 4-12 20-12 22 0 8-8 20-2 20 10Z" fill="${O}"/><path d="M24 45c1-8 8-9 11-2M37 44c1-11 13-11 15 0M55 44c3-8 13-8 15 0" fill="none" stroke="${B}" stroke-width="3" stroke-linecap="round"/>${bowl}`,
+ soup:`<path d="M34 30c-6-6 6-10 0-18M48 30c-6-6 6-10 0-18M62 30c-6-6 6-10 0-18" fill="none" stroke="${E}" stroke-width="4" stroke-linecap="round"/><ellipse cx="48" cy="46" rx="37" ry="9" fill="${E}"/>${bowl}<ellipse cx="48" cy="46" rx="32" ry="6" fill="${O}"/><circle cx="38" cy="45" r="4" fill="${W}"/><circle cx="56" cy="47" r="4" fill="${G}"/>`,
+ meat:`<path d="M58 55L78 76" stroke="${W}" stroke-width="11" stroke-linecap="round"/><circle cx="83" cy="74" r="7" fill="${W}"/><circle cx="76" cy="82" r="7" fill="${W}"/><path d="M14 38C14 20 30 10 46 14C62 18 72 34 68 50C65 62 54 68 42 65C26 62 14 54 14 38Z" fill="${B}"/><path d="M14 36C14 18 30 9 45 13C59 17 68 31 65 45C62 57 52 61 41 59C26 56 14 51 14 36Z" fill="${O}"/><path d="M25 34c1-7 6-11 12-12" fill="none" stroke="${W}" stroke-width="4" stroke-linecap="round"/>${dot([42,42],[52,34],[36,50])}`,
+ drink:`<path d="M54 24L62 4" stroke="${G}" stroke-width="5" stroke-linecap="round"/><path d="M22 24H74L67 86Q66 90 62 90H34Q30 90 29 86Z" fill="${E}"/><path d="M24 26H72L65.500 83Q65 86 62 86H34Q31 86 30.500 83Z" fill="${W}"/><path d="M26 40H70L65.500 83Q65 86 62 86H34Q31 86 30.500 83Z" fill="${O}"/><rect x="18" y="19" width="60" height="8" rx="4" fill="${C}"/>`,
+ bread:`<path d="M12 36C6 20 24 12 48 12S90 20 84 36C82 41 80 42 80 46V76Q80 84 72 84H24Q16 84 16 76V46C16 42 14 41 12 36Z" fill="${B}"/><path d="M19 35C14 24 28 18 48 18S82 24 77 35C75 39 74 41 74 46V73Q74 78 69 78H27Q22 78 22 73V46C22 41 21 39 19 35Z" fill="${O}"/><path d="M34 36l8 8M50 34l8 8M34 54l8 8M52 54l8 8" stroke="${W}" stroke-width="4" stroke-linecap="round"/>`,
+ fruit:`<path d="M48 24C48 14 54 8 62 8" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/><path d="M50 20C58 10 72 12 76 20C68 28 56 28 50 20Z" fill="${G}"/><path d="M48 28C36 20 12 24 12 52C12 74 28 90 40 88C45 87 51 87 56 88C68 90 84 74 84 52C84 24 60 20 48 28Z" fill="${E}"/><path d="M47 27C35 20 13 24 13 50C13 71 28 85 40 83C45 82 50 82 55 83C67 85 81 71 81 50C81 25 59 20 47 27Z" fill="${C}"/><path d="M25 48c0-9 5-14 11-15" fill="none" stroke="${W}" stroke-width="5" stroke-linecap="round"/>`,
+ sweet:`<path d="M10 52L60 22C74 26 84 38 86 52V80H10Z" fill="${B}"/><path d="M10 52L60 22C74 26 84 38 86 52Z" fill="${W}"/><path d="M10 52H86V77H10Z" fill="${O}"/><path d="M10 61H86V68H10Z" fill="${W}"/><circle cx="58" cy="24" r="9" fill="${G}"/><circle cx="57" cy="23" r="7" fill="${C}"/>${dot([26,56],[46,57],[68,56],[34,73],[58,73],[76,73])}`,
+ veg:`<path d="M20 47C10 30 22 16 34 22C38 8 58 8 62 22C76 16 86 32 76 47Z" fill="${G}"/><path d="M34 44C32 34 36 28 40 24M58 44C62 34 60 28 58 24M48 45V22" fill="none" stroke="${C}" stroke-width="3.500" stroke-linecap="round"/><circle cx="30" cy="38" r="7" fill="${O}"/><circle cx="68" cy="38" r="7" fill="${O}"/>${bowl}`,
+ egg:`<path d="M48 12C66 10 70 24 80 32C92 42 86 62 72 66C62 69 60 84 44 84C28 84 28 70 18 62C6 52 10 34 24 30C34 27 34 14 48 12Z" fill="${E}"/><path d="M47 12C64 10 68 23 78 31C89 40 83 58 70 62C60 65 58 79 44 79C29 79 29 66 19 58C8 49 12 34 25 30C34 27 34 14 47 12Z" fill="${W}"/><circle cx="48" cy="47" r="16" fill="${B}"/><circle cx="47.500" cy="45.500" r="14.500" fill="${O}"/><path d="M39 43c1-4 4-6 7-7" fill="none" stroke="${W}" stroke-width="3.500" stroke-linecap="round"/>`,
+ bento:`<rect x="8" y="20" width="80" height="60" rx="10" fill="${E}"/><rect x="8" y="17" width="80" height="58" rx="10" fill="${C}"/><rect x="14" y="23" width="36" height="46" rx="6" fill="${W}"/><rect x="54" y="23" width="28" height="21" rx="6" fill="${G}"/><rect x="54" y="48" width="28" height="21" rx="6" fill="${K}"/><path d="M20 40q12-9 24 0v8q-12 9-24 0Z" fill="${B}"/><path d="M20 39q12-9 24 0v5q-12 9-24 0Z" fill="${O}"/><circle cx="63" cy="33" r="5" fill="${C}"/><circle cx="73" cy="34" r="5" fill="${C}"/><circle cx="68" cy="58" r="7" fill="${W}"/><circle cx="68" cy="58" r="3.500" fill="${O}"/>`,
+ plate:`<circle cx="48" cy="50" r="34" fill="${E}"/><circle cx="48" cy="48" r="34" fill="${C}"/><circle cx="48" cy="48" r="24" fill="${W}"/><path d="M8 18V34M3 18V30Q3 36 8 36T13 30V18M8 36V80" fill="none" stroke="${K}" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M89 80V18C82 24 81 40 83 50H89" fill="${K}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`}})();
+ART.boba=ART.drink+[[38,78],[48,80],[58,78],[43,70],[54,70]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="var(--chip)"/>`).join('');
+const KIND=[['boba',/珍珠|波霸|珍奶|粉圓/],['drink',/茶(?!葉蛋|碗蒸|凍)|咖啡|拿鐵|美式|豆漿|牛奶|鮮奶|牛乳|果汁|可樂|汽水|雪碧|西打|奶昔|乳清|優酪乳|啤酒|飲(?!食)|冰沙|可可/],['bread',/麵包|吐司|土司|漢堡|三明治|蛋餅|貝果|饅頭|包子|披薩|比薩|可頌|燒餅|潛艇堡|鬆餅|蔥油餅/],['noodle',/麵|冬粉|米粉|河粉|粄條|米線|烏龍/],['bento',/便當|自助餐|餐盒|健康餐/],['rice',/飯|粥|壽司|丼|米糕|油飯/],['soup',/湯|鍋|羹|關東煮|麻辣燙|滷味/],['sweet',/蛋糕|餅乾|冰淇淋|布丁|巧克力|甜|豆花|蛋塔|鬆糕|仙草|茶凍|糖|冰$/],['fruit',/蘋果|香蕉|芭樂|葡萄|橘|柳丁|西瓜|奇異果|鳳梨|芒果|草莓|水果|梨|木瓜|莓/],['veg',/青菜|沙拉|花椰|高麗|菠菜|蔬|地瓜葉|青花菜|花菜|菇|小黃瓜/],['egg',/蛋/],['meat',/雞|豬|牛|羊|鴨|鵝|魚|肉|蝦|排|培根|香腸|鮭|鮪/]];
+const kindOf=e=>{const f=n=>KIND.find(([,x])=>x.test(n))?.[0];return f(e.n)||f([...(e.src0?.parts||[])].sort((a,b)=>b.k-a.k)[0]?.n||'')||'plate'};
+const art=k=>`<svg viewBox="0 0 96 96" aria-hidden="true">${ART[k]}</svg>`;
+/* 每份餐點的短評：在手機裡照營養數字挑，不用 AI 額度。同一筆永遠是同一句 */
+const SAY={
+ pro:['💪',['{n}，蛋白質很足，選得真好。','{n}很適合你，肌肉會謝謝你。'],['{n}，蛋白質比例很高。','蛋白質 {p} g，選得好。'],['{n}，難得你做了正確的選擇。','{p} g 蛋白質，今天是誰在幫你點餐？','{n}？原來你知道增肌要吃什麼。']],
+ fried:['😬',['{n}偶爾吃沒關係，下一餐清淡一點。','吃得開心最重要，記得多喝水。'],['{n}的油脂偏高，下一餐可以清淡些。','脂肪占了 {fp}% 的熱量。'],['{n}，油到可以幫腳踏車上鏈條。','脂肪占 {fp}%，這是餐點還是潤滑劑？']],
+ sweet:['🙄',['{n}是給自己的小獎勵。','甜甜的，心情也會好一點。'],['{n}的糖比較多，今天其他時間少喝甜的。','有點甜，配水喝剛好。'],['{n}，你說的「最後一次」是第幾次？','這杯甜度，螞蟻看了都想加你好友。'] ],
+ salty:['🧂',['{n}有點鹹，多喝點水。','記得補水。'],['鈉 {na} mg，今天多喝水。','{n}偏鹹，其他餐淡一點。'],['{n}，鹹到海都認你當親戚。','鈉 {na} mg，你是在醃自己嗎？']],
+ veg:['🥦',['有吃菜，很棒。','{n}，身體會很舒服。'],['{n}，纖維有補到。','有青菜，選得好。'],['{n}？今天太陽從哪邊出來的？','居然主動吃菜，先截圖存證。']],
+ carb:['🍚',['{n}給你滿滿的能量，再加點蛋白質更好。','有力氣了，下一餐補點蛋白質。'],['{n}以碳水為主，可以再配點蛋白質。','蛋白質只有 {p} g，加顆蛋更好。'],['{n}，碳水都到齊了，蛋白質請假嗎？','蛋白質才 {p} g，至少加顆蛋吧。']],
+ tiny:['🤏',['先墊墊肚子也好。','一小口也算數。'],['{k} kcal，當點心剛好。','分量不多，記得吃正餐。'],['{k} kcal，這是餵你還是餵螞蟻？','就這樣？盤子都還沒弄髒。']],
+ huge:['🐘',['這餐很豐盛，慢慢吃。','吃得很飽，休息一下。'],['一餐 {k} kcal，今天進度前進很多。','{n}分量很大，下一餐看著辦。'],['{k} kcal，你是把明天的也吃了？','{n}，這一餐是跟誰拚輸贏？']],
+ fine:['👌',['{n}，很均衡，保持下去。','吃得不錯，繼續加油。'],['{n}，營養還算均衡。','{n}，正常發揮。'],['{n}，還行，沒什麼好罵的。','{n}，普普通通，跟你的作息一樣。','{n}，勉強及格，下次請更好。']]};
+function sayOf(e,day0){
+  const k=e.k||0,ps=(e.p||0)*4/(k||1),fs=(e.f||0)*9/(k||1),kd=kindOf(e).replace('boba','drink'),hasP=e.p!=null;
+  const c=k<60&&kd!=='veg'?'tiny':kd==='sweet'||e.s>=25||kd==='drink'&&k>=150&&(e.p||0)<10?'sweet':kd==='veg'?'veg':hasP&&ps>=.25&&fs<.5?'pro':fs>=.45?'fried':e.na>=1500?'salty':k>=quota(day0)*.5?'huge':hasP&&e.p<12&&(e.c||0)*4/(k||1)>=.6?'carb':'fine';
+  const[em,...t]=SAY[c],l=t[{nice:0,norm:1,roast:2}[S.set.tone]??1];let h=0;for(const x of String(e.id))h=(h*31+x.charCodeAt(0))>>>0;const n=e.n.replace(/[（(].*?[）)]/g,'').trim()||e.n;
+  return[em,l[h%l.length].replace('{n}',n.length>10?'這餐':n).replace('{k}',fmt(k)).replace('{p}',fmt(e.p)).replace('{fp}',Math.round(fs*100)).replace('{na}',fmt(e.na))]}
+const mini=k=>ico(k,15);
+const foodCard=(x,k)=>{const[em,t]=sayOf(x,k),tm=timeOf(x,k);return`<button class="fc" data-f="${esc(x.id)}"><span class="say"><i>${em}</i><span>${esc(t)}</span></span><span class="in">${art(kindOf(x))}<span class="tx"><span class="row" style="align-items:flex-start"><span class="nm">${esc(x.n)}</span><span class="mut sm" style="white-space:nowrap">${MEAL[x.m]}${tm?' '+tm:''}</span></span><span class="kk" style="display:block">${fmt(x.k)} <span class="mut sm" style="font-weight:400">kcal</span></span><span class="ms"><span>${mini('p')}${fmt(x.p)}g</span><span>${mini('c')}${fmt(x.c)}g</span><span>${mini('f')}${fmt(x.f)}g</span>${x.pr!=null?`<span>${money(x.pr)}</span>`:''}</span></span></span></button>`};
+
+/* 換日期的動畫：數字由上往下輪換，圓環、餅乾、水從舊的動到新的 */
+function rollTo(el,a){
+  const b=el.textContent;if(a===b||!el.animate)return;const n=Math.max(a.length,b.length),A=a.padStart(n,' '),B=b.padStart(n,' ');el.setAttribute('aria-label',b);
+  el.innerHTML=`<span class="rl" aria-hidden="true">${[...B].map((c,i)=>A[i]===c?`<span><i>${c===' '?'':c}</i></span>`:`<span data-i="${i}"><i>${c===' '?'':c}</i><i>${A[i]===' '?'':A[i]}</i></span>`).join('')}</span>`;
+  $$('[data-i]',el).forEach((e,j)=>[...e.children].forEach(x=>x.animate([{transform:'translateY(-100%)'},{transform:'none'}],{duration:420,delay:j*45,easing:'cubic-bezier(.25,1.2,.4,1)',fill:'backwards'})));
+  setTimeout(()=>{if(el.isConnected&&$('.rl',el)){el.textContent=b;el.removeAttribute('aria-label')}},520+n*45)}
+function pickDay(k){
+  const snap=()=>({r:$$('[data-roll]').map(e=>e.getAttribute('aria-label')||e.textContent),o:$$('.ra').map(e=>e.getAttribute('opacity')==='0'?+e.getAttribute('stroke-dasharray'):+e.getAttribute('stroke-dashoffset')),w:$$('.wl').map(e=>e.style.transform)});
+  if(k===cur)return;const a=snap(),q0=quota(cur),r0=sum(cur).k/q0,y=scrollY;cur=k;shown={k,r:calm.matches?ratio(k):r0};render();scrollTo(0,y);keepUI();if(calm.matches)return;
+  $$('[data-roll]').forEach((e,i)=>a.r[i]!=null&&rollTo(e,a.r[i]));
+  $$('.ra').forEach((e,i)=>{const to=+e.getAttribute('stroke-dashoffset'),from=a.o[i];if(from==null||from===to)return;const z=e.getAttribute('opacity')==='0';e.removeAttribute('opacity');e.animate([{strokeDashoffset:from},{strokeDashoffset:to}],{duration:650,easing:'cubic-bezier(.3,.8,.3,1)'}).onfinish=()=>{if(z)e.setAttribute('opacity','0')}});
+  $$('.wl').forEach((e,i)=>{const to=e.style.transform;if(a.w[i]&&a.w[i]!==to)e.animate([{transform:a.w[i]},{transform:to}],{duration:600,easing:'cubic-bezier(.3,.9,.4,1)'})});
+  $$('#lg>*').forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{duration:260,delay:Math.min(i,6)*40,easing:'ease-out',fill:'backwards'}))}
+
+/* 頭貼：登入後用 Google 的，沒登入或載不到就用餅乾 */
+const face=()=>L?.photo?`<img src="${esc(L.photo)}" alt="" referrerpolicy="no-referrer">`:LOGO;
+const bindFace=()=>$$('.av img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=LOGO});
+
 /* ===== 首頁 */
 function home(){
   const t=today(),g=goalOf(cur),s=sum(cur),q=quota(cur),left=Math.round(q-s.k),d=day(cur),dd=dt(cur);
   const wk=[...Array(7)].map((_,i)=>shift(t,i-6));
-  const three=ks=>`<div class="m3">${ks.map(k=>{const n=N.find(x=>x[0]===k),v=s[k],lim=['s','na'].includes(k);return`<div>${ringSvg(58,(v||0)/g[k],6,lim&&v>g[k],`<g transform="translate(17 17)">${ico(k)}</g>`)}<span class="mut sm">${n[1]}</span><br><b>${fmt(v)}</b> <span class="mut sm">/ ${fmt(g[k])}${n[2]}</span></div>`}).join('')}</div>`;
+  const three=ks=>`<div class="m3">${ks.map(k=>{const n=N.find(x=>x[0]===k),v=s[k],lim=['s','na'].includes(k);return`<div>${ringSvg(48,(v||0)/g[k],5,lim&&v>g[k],`<g transform="translate(14 14)">${ico(k,20)}</g>`)}<span class="mut sm">${n[1]}</span><br><b data-roll>${fmt(v)}</b> <span class="mut sm">/ ${fmt(g[k])}${n[2]}</span></div>`}).join('')}</div>`;
   const cups=Math.max(1,Math.ceil(S.set.water/S.set.cup)),p=S.profile,ac=d.act||p.act,cc=calc({...p,act:ac}),over=left<0&&gtOf(cur)!=='gain';
-  $('#app').innerHTML=`<header>${LOGO}<h1>Diet Tracker</h1><span class="pill" aria-label="連續記錄 ${streak()} 天">${ico('fire')}${streak()}</span></header>
-  <div class="week">${wk.map(k=>`<button data-d="${k}" class="${k===cur?'on':''}" aria-label="${k} ${dayWord(k)}"><small>${WD[dt(k).getDay()]}</small><b>${dt(k).getDate()}</b><i>${day(k).foods.length&&k!==t?cookie(20,ratio(k),gtOf(k)):''}</i></button>`).join('')}</div>
-  <div class="pager" id="pg"><section><div class="box"><div class="kc"><div><button class="chip" id="ac">${ico('run',16)}${ACT.find(a=>a[0]===ac)?.[1]||'活動量'}</button>
-    <div class="num" ${over?`style="color:${gtOf(cur)==='cut'?'var(--red)':'#8a6420'}"`:''}>${fmt(Math.abs(left))}</div><div class="mut">${left<0?(gtOf(cur)==='gain'?'多吃了':'超過'):'還剩'}</div><div class="mut" style="margin-top:4px"><b style="color:var(--acc)">${fmt(s.k)}</b> / ${fmt(q)} kcal</div></div>
-    <div class="ckb" id="ck" role="img" aria-label="餅乾還剩 ${10-bites(s.k/q)} 口">${cookie(150,shown?.k===cur?shown.r:s.k/q,gtOf(cur))}</div></div>
-    <div class="met"><span>BMR <b>${fmt(cc.bmr)}</b> kcal</span><span>TDEE <b>${fmt(cc.tdee)}</b> kcal</span></div></div>${three(['p','c','f'])}</section>
-  <section><div class="box"><span class="chip">${ico('drop',16)}目標 ${cups} 杯，${fmt(S.set.water)} ml</span><div class="row" style="align-items:flex-end"><div><span class="num" style="font-size:50px;font-weight:700;line-height:1.25" id="wn">${fmt(d.water/S.set.cup,1)}</span> <span class="mut">/ ${cups} 杯</span></div><button class="lnk" id="wm" ${d.water?'':'disabled style="opacity:.4"'}>少一杯</button></div>
-    <div class="mut sm"><b style="color:var(--acc)" id="wl">${fmt(d.water)}</b> / ${fmt(S.set.water)} ml，<span id="wt">${waterLine(d.water)}</span></div>
+  $('#app').innerHTML=`<header><button class="hm" id="hm" aria-label="打開設定"><span class="av">${face()}</span><h1>Diet Tracker</h1></button><button class="pill" id="stk" aria-label="連續記錄 ${streak()} 天，點開看動畫">${ico('fire')}${streak()}</button></header>
+  <div class="week">${wk.map(k=>`<button data-d="${k}" class="${k===cur?'on':''}" aria-label="${k} ${dayWord(k)}"><small>${WD[dt(k).getDay()]}</small><b>${dt(k).getDate()}</b><i class="${day(k).foods.length?reached(k)&&(k!==t||gtOf(k)!=='cut'||ratio(k)>=.95)?'h2':'h1':''}"></i></button>`).join('')}</div>
+  <div class="pager" id="pg"><section><div class="box"><div class="kc"><div><button class="chip" id="ac">${ico('run',16)}活動量：${ACT.find(a=>a[0]===ac)?.[1]||'自訂'}</button>
+    <div class="num" ${over?`style="color:${gtOf(cur)==='cut'?'var(--red)':'#8a6420'}"`:''}><span data-roll>${fmt(Math.abs(left))}</span> <span class="mut" style="font-size:14px;font-weight:400">${left<0?(gtOf(cur)==='gain'?'多吃了':'超過'):'還剩'}</span></div><div class="mut" style="line-height:1.35"><b style="color:var(--acc)" data-roll>${fmt(s.k)}</b> / <span data-roll>${fmt(q)}</span> kcal</div></div>
+    <div class="ckb" id="ck" role="img" aria-label="餅乾還剩 ${10-bites(s.k/q)} 口">${cookie(104,shown?.k===cur?shown.r:s.k/q,gtOf(cur))}</div></div>
+    <div class="met"><span>BMR <b>${fmt(cc.bmr)}</b> kcal</span><span>TDEE <b data-roll>${fmt(cc.tdee)}</b> kcal</span></div></div>${three(['p','c','f'])}</section>
+  <section><div class="box"><span class="chip">${ico('drop',16)}目標 ${cups} 杯，${fmt(S.set.water)} ml</span><div class="row" style="align-items:flex-end"><div><span class="num" style="font-size:44px;font-weight:700;line-height:1.25" id="wn" data-roll>${fmt(d.water/S.set.cup,1)}</span> <span class="mut">/ ${cups} 杯</span></div><button class="lnk" id="wm" ${d.water?'':'disabled style="opacity:.4"'}>少一杯</button></div>
+    <div class="mut sm"><b style="color:var(--acc)" id="wl" data-roll>${fmt(d.water)}</b> / ${fmt(S.set.water)} ml，<span id="wt">${waterLine(d.water)}</span></div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6dc"/><stop offset="1" stop-color="#6fbfae"/></linearGradient></svg><div class="cups">${[...Array(cups)].map((_,i)=>`<svg class="cup" viewBox="0 0 46 58" aria-hidden="true"><rect x="15" y="1" width="16" height="9" rx="3" fill="#5da593"/><clipPath id="w${i}"><rect x="2" y="11" width="42" height="45" rx="11"/></clipPath><g clip-path="url(#w${i})"><rect x="2" y="11" width="42" height="45" fill="#fafcf7"/><rect class="wl" x="2" y="11" width="42" height="45" fill="url(#wg)" style="transform:scaleY(${cupFill(d.water,i)})"/></g><rect x="2" y="11" width="42" height="45" rx="11" fill="none" stroke="#8fb3a6" stroke-width="2"/><path d="M9 21v17" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/></svg>`).join('')}<button class="add" id="wp" aria-label="喝一杯 ${S.set.cup} ml"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></div></div>${three(['s','fi','na'])}</section></div>
   <div class="dots">${[0,1].map(i=>`<button class="${page===i?'on':''}" aria-label="${i?'喝水與其他營養素':'熱量'}"><i></i></button>`).join('')}</div>
-  <h2 style="margin-top:14px">${cur===t?'今日紀錄':`${dd.getMonth()+1}月${dd.getDate()}日的紀錄`}</h2><p class="mut" style="margin:0">${eatLine(cur)}</p>${fbOn()&&(L?L.need||L.dirty&&Date.now()-(L.at||0)>864e5:Object.keys(S.days).length)?`<button class="lnk" id="bk0">${!L?'還沒開自動備份，登入一次就好':L.need?'備份停住了，點這裡重新登入':'超過一天沒備份成功，點這裡查看'}</button>`:''}${MEAL.map((m,i)=>{const f=d.foods.filter(x=>x.m===i);return f.length?`<div class="row sm mut" style="margin-top:14px"><span>${m}</span><span>${fmt(f.reduce((a,x)=>a+x.k,0))} kcal</span></div><div class="list">${f.map(x=>`<button data-f="${esc(x.id)}"><span class="g">${esc(x.n)}<br><span class="mut sm">${esc(x.a)}</span></span><span class="v">${fmt(x.k)}</span></button>`).join('')}</div>`:''}).join('')+(d.ex.length?`<div class="row sm mut" style="margin-top:14px"><span>運動</span><span>${S.set.exAdd?'已加回額度':'不加回額度'}</span></div><div class="list">${d.ex.map(x=>`<div><span class="g">${esc(x.n)}<br><span class="mut sm">${fmt(x.min)} 分鐘</span></span><span class="v">${fmt(x.k)}</span><button class="del sm" data-x="${esc(x.id)}">刪除</button></div>`).join('')}</div>`:'')}`;
+  <div class="row" style="align-items:baseline;margin-top:2px"><h2 style="margin:0;white-space:nowrap">${cur===t?'今日紀錄':`${dd.getMonth()+1}月${dd.getDate()}日的紀錄`}</h2>${d.foods.length?`<span class="mut sm" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${eatLine(cur)}</span>`:''}</div>${L?bkBtn():''}${d.foods.length?'':`<button class="fc" id="fe"><span class="in">${art('plate')}<span class="tx"><span class="nm">${eatLine(cur)}</span><span class="b" style="display:block;color:var(--acc);margin-top:4px">${cur===t?'記一餐':'補記這天'}</span></span></span></button>`}<div id="lg">${[...d.foods].sort((a,b)=>bornAt(b)-bornAt(a)||(a.id<b.id?1:-1)).map(x=>foodCard(x,cur)).join('')}</div>${L?'':bkBtn()}${''+mergeBtns(cur)+(d.ex.length?`<div class="row sm mut" style="margin-top:14px"><span>運動</span><span>${S.set.exAdd?'已加回額度':'不加回額度'}</span></div><div class="list">${d.ex.map(x=>`<div><span class="g">${esc(x.n)}<br><span class="mut sm">${fmt(x.min)} 分鐘</span></span><span class="v">${fmt(x.k)}</span><button class="del sm" data-x="${esc(x.id)}">刪除</button></div>`).join('')}</div>`:'')}`;
   const pg=$('#pg');pg.style.scrollBehavior='auto';pg.scrollLeft=page*pg.clientWidth;pg.style.scrollBehavior='smooth';
   pg.onscroll=()=>{const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n!==page){page=n;$$('.dots button').forEach((b,i)=>b.classList.toggle('on',i===n))}};
   $$('.dots button').forEach((b,i)=>b.onclick=()=>pg.scrollLeft=i*pg.clientWidth);
-  $$('[data-d]').forEach(b=>b.onclick=()=>{cur=b.dataset.d;shown=null;render()});
-  $('#wp').onclick=()=>water(S.set.cup);$('#ac').onclick=actSheet;if($('#bk0'))$('#bk0').onclick=()=>{go('me');$('#ci')?.scrollIntoView({block:'center'})};$('#wm').onclick=()=>water(-S.set.cup);
-  $$('[data-f]').forEach(b=>b.onclick=()=>editFood(b.dataset.f));
+  $$('[data-d]').forEach(b=>b.onclick=()=>pickDay(b.dataset.d));
+  $('#wp').onclick=()=>water(S.set.cup);$('#ac').onclick=actSheet;if($('#bk0'))$('#bk0').onclick=()=>openSet('bk');$('#wm').onclick=()=>water(-S.set.cup);
+  $$('[data-f]').forEach(b=>b.onclick=()=>editFood(b.dataset.f));bindMerge();if($('#fe'))$('#fe').onclick=addSheet;$('#stk').onclick=fireSheet;$('#hm').onclick=()=>openSet('');bindFace();
   $$('[data-x]').forEach(b=>b.onclick=()=>{const w=dayW(cur);w.ex=w.ex.filter(x=>x.id!==b.dataset.x);gone(b.dataset.x);save();render()});
   eat(s.k/q);
 }
 function eat(to){ /* 一口一口吃到新的份量 */
   const e=$('#ck'),k=cur,from=shown?.k===k?shown.r:to;shown={k,r:to};clearTimeout(anim);let b=bites(from);const end=bites(to);
-  if(calm.matches||end<=b){e.innerHTML=cookie(150,to,gtOf(k));return}
-  (function step(){if(!e.isConnected)return;b++;e.innerHTML=cookie(150,b===10?to:b/10,gtOf(k));crumbs(e,[BITES[Math.min(8,b-1)][3][0],120]);e.firstChild.animate([{transform:'scale(.94) rotate(-3deg)'},{transform:'scale(1.03) rotate(1deg)',offset:.5},{transform:'none'}],{duration:220});if(b<end)anim=setTimeout(step,300)})();
+  if(calm.matches||end===b){e.innerHTML=cookie(104,to,gtOf(k));return}
+  if(end<b){(function back(){if(!e.isConnected)return;b--;e.innerHTML=cookie(104,b===end?to:b/10,gtOf(k));if(b>end)anim=setTimeout(back,70)})();return}
+  const fast=k!==today()||end-b>5;
+  (function step(){if(!e.isConnected)return;b++;e.innerHTML=cookie(104,b===10?to:b/10,gtOf(k));crumbs(e,[BITES[Math.min(8,b-1)][3][0],120]);e.firstChild.animate([{transform:'scale(.94) rotate(-3deg)'},{transform:'scale(1.03) rotate(1deg)',offset:.5},{transform:'none'}],{duration:220});if(b<end)anim=setTimeout(step,fast?110:300)})();
 }
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const cupFill=(ml,i)=>Math.max(0,Math.min(1,ml/S.set.cup-i));
@@ -243,6 +319,7 @@ function water(n){
   const d=dayW(cur);d.water=Math.max(0,d.water+n);d.wu=Date.now();save();if(tab!=='home'||!$('#wn'))return render();
   $('#wn').textContent=fmt(d.water/S.set.cup,1);$('#wl').textContent=fmt(d.water);$('#wt').textContent=waterLine(d.water);$('#wm').disabled=!d.water;$('#wm').style.opacity=d.water?1:.4;$$('.wl').forEach((e,i)=>e.style.transform=`scaleY(${cupFill(d.water,i)})`);
 }
+const bkBtn=()=>fbOn()&&(L?L.need||L.dirty&&Date.now()-(L.at||0)>864e5:Object.keys(S.days).length)?`<button class="lnk" id="bk0">${!L?'還沒開自動備份，登入一次就好':L.need?'備份停住了，點這裡重新登入':'超過一天沒備份成功，點這裡查看'}</button>`:'';
 /* 每天可以單獨改活動量，那天的額度跟著變 */
 function actSheet(){
   const d=day(cur),now=d.act||S.profile.act;sheet(cur===today()?'今天的活動量':'那天的活動量',`${S.profile.custom?'<p>你現在用自訂目標，改活動量不會改變額度。</p>':''}<div class="opt" style="margin-top:16px">${ACT.map(a=>`<button data-c="${a[0]}" class="${a[0]===now?'on':''}">${a[1]}<small>${a[2]}</small></button>`).join('')}</div><p class="mut sm">只改這一天。平常的活動量在「個人」頁改。</p>`);
@@ -254,11 +331,11 @@ function crumbs(e,[x,y]){const X=(x-14)/212*150,Y=(y-14)/212*150;for(let i=0;i<7
 function daySum(k){
   const d=day(k),t=today(),x=dt(k),q=quota(k),g=goalOf(k),s=sum(k),pc=(v,m)=>m>0&&v!=null?Math.round(v/m*100)+'%':'—',late=v=>v&&+v.slice(0,2)<S.set.dayStart?'z'+v:v||'zz';
   const f=d.foods.map(e=>({e,t:timeOf(e,k)})).sort((a,b)=>late(a.t)<late(b.t)?-1:late(a.t)>late(b.t)?1:a.e.m-b.e.m);
-  return`<div class="box" id="ds" style="margin-top:16px"><div class="row"><b style="font-size:18px">${x.getMonth()+1}月${x.getDate()}日 <span class="mut" style="font-weight:400">${k===t?'今天':'星期'+WD[x.getDay()]}</span></b><b style="font-size:26px;color:var(--acc)">${d.foods.length?pc(s.k,q):''}</b></div>
+  return`<div class="box" id="ds" style="margin-top:16px"><div class="row"><b style="font-size:16px">${x.getMonth()+1}月${x.getDate()}日 <span class="mut" style="font-weight:400">${k===t?'今天':'星期'+WD[x.getDay()]}</span></b><b style="font-size:22px;color:var(--acc)">${d.foods.length?pc(s.k,q):''}</b></div>
   ${d.foods.length?`<div class="row mut sm"><span><b style="color:var(--ink)">${fmt(s.k)}</b> / ${fmt(q)} kcal</span><span>${dayWord(k)}</span></div><div class="mut sm" style="margin-top:4px">${[['p','蛋白質'],['c','碳水'],['f','脂肪']].map(([n,l])=>`<span style="white-space:nowrap">${l} <b style="color:var(--ink)">${pc(s[n],g[n])}</b></span>`).join('　')}${d.water?`　<span style="white-space:nowrap">水 <b style="color:var(--ink)">${pc(d.water,S.set.water)}</b></span>`:''}</div>
-  <div class="list" style="margin-top:12px">${f.map(({e,t})=>`<button data-f="${esc(e.id)}"><span style="width:44px;flex:none"><b>${t||MEAL[e.m]}</b>${t?`<br><span class="mut sm">${MEAL[e.m]}</span>`:''}</span><span class="g">${esc(e.n)}<br><span class="mut sm">${esc(e.a)}</span></span><span class="v" style="text-align:right">${pc(e.k,q)}<br><span class="mut sm" style="font-weight:400">${fmt(e.k)} kcal</span></span></button>`).join('')}</div>`:`<p class="mut" style="margin:6px 0 0">${k===t?'今天還沒有紀錄。':'這天沒有紀錄。'}</p>`}
-  ${d.ex.length?`<div class="mut sm" style="margin-top:10px">運動：${d.ex.map(e=>`${esc(e.n)} ${fmt(e.min)} 分鐘`).join('、')}</div>`:''}
-  <div class="row" style="margin-top:12px"><button class="lnk" id="da">${k===t?'記一筆':'補記這天'}</button><button class="lnk" id="dh">在首頁打開</button></div></div>`}
+  <div class="list" style="margin-top:12px">${f.map(({e,t})=>`<button data-f="${esc(e.id)}"><span style="width:44px;flex:none"><b>${t||MEAL[e.m]}</b>${t?`<br><span class="mut sm">${MEAL[e.m]}</span>`:''}</span><span class="g">${esc(e.n)}<br><span class="mut sm">${esc(e.a)}${e.pr!=null?'，'+money(e.pr):''}</span></span><span class="v" style="text-align:right">${pc(e.k,q)}<br><span class="mut sm" style="font-weight:400">${fmt(e.k)} kcal</span></span></button>`).join('')}</div>`:`<p class="mut" style="margin:6px 0 0">${k===t?'今天還沒有紀錄。':'這天沒有紀錄。'}</p>`}
+  ${d.foods.some(e=>e.pr!=null)?`<div class="mut sm" style="margin-top:10px">花費 <b style="color:var(--ink)">${money(d.foods.reduce((a,e)=>a+(e.pr||0),0))}</b></div>`:''}${d.ex.length?`<div class="mut sm" style="margin-top:10px">運動：${d.ex.map(e=>`${esc(e.n)} ${fmt(e.min)} 分鐘`).join('、')}</div>`:''}
+  <div style="margin-top:8px">${mergeBtns(k)}</div><div class="row" style="margin-top:4px"><button class="lnk" id="da">${k===t?'記一筆':'補記這天'}</button><button class="lnk" id="dh">在首頁打開</button></div></div>`}
 function cal(){
   if(!cur.startsWith(calM))calM=cur.slice(0,7);
   const[y,m]=calM.split('-').map(Number),n=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7,t=today();
@@ -274,7 +351,7 @@ function cal(){
   $$('[data-d]').forEach(b=>b.onclick=()=>{const y0=scrollY;cur=b.dataset.d;shown=null;render();scrollTo(0,y0);keepUI();
     /* 摘要如果在畫面外，往上捲到看得見，但不要把剛點的日期捲走 */
     const nav=$('#nav').getBoundingClientRect().top,low=$('#ds').getBoundingClientRect().bottom+12-nav,top=$('.sel').getBoundingClientRect().top-12,go=Math.min(low,top);if(go>0)scrollBy({top:go,behavior:'smooth'})});
-  $$('[data-f]').forEach(b=>b.onclick=()=>editFood(b.dataset.f));$('#da').onclick=addSheet;$('#dh').onclick=()=>{shown=null;page=0;go('home')};
+  $$('[data-f]').forEach(b=>b.onclick=()=>editFood(b.dataset.f));bindMerge();$('#da').onclick=addSheet;$('#dh').onclick=()=>{shown=null;page=0;go('home')};
 }
 
 /* ===== 進度 */
@@ -290,40 +367,99 @@ function prog(){
   const spark=a=>{const v=a.slice(-20);if(v.length<2)return'<div class="mut sm">再記一次就有趨勢線</div>';const lo=Math.min(...v.map(x=>x.v)),hi=Math.max(...v.map(x=>x.v)),pt=v.map((x,i)=>[4+i/(v.length-1)*132,hi===lo?18:32-(x.v-lo)/(hi-lo)*28]);return`<svg viewBox="0 0 142 38" width="100%" style="max-width:220px" role="img" aria-label="從 ${v[0].v} 到 ${v.at(-1).v}"><polyline points="${pt.join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round"/><circle cx="${pt.at(-1)[0]}" cy="${pt.at(-1)[1]}" r="4" fill="var(--acc)"/></svg>`};
   const card=(k,nm,u)=>{const a=S.body[k],l=a.at(-1);return`<button class="card" style="text-align:left;display:flex;flex-direction:column" data-b="${k}"><span class="row"><span class="mut">${nm}</span><span class="b" style="color:var(--acc)">記錄</span></span><span><b class="n">${l?l.v:'—'}</b> <span class="mut sm">${l?u:''}</span></span>${k==='w'&&p.goalW?`<div class="mut sm">目標 ${p.goalW}，差 ${Math.abs(p.goalW-p.w).toFixed(1)} kg</div>`:''}${l?spark(a):'<div class="mut sm">還沒有紀錄</div>'}</button>`};
   $('#app').innerHTML=`<h1>進度</h1><div class="seg" style="margin-top:14px">${N.map(x=>`<button data-m="${x[0]}" class="${x[0]===metric?'on':''}">${x[1]}</button>`).join('')}</div>
-  <div class="row" style="margin-top:14px"><div><b style="font-size:30px">${fmt(pv)}</b> <span class="mut">${n[2]}</span><div class="mut sm">${+pick.slice(5,7)}月${+pick.slice(8)}日，目標 ${fmt(g)}</div></div><div class="seg">${[7,30].map(x=>`<button data-s="${x}" class="${x===span?'on':''}">${x} 天</button>`).join('')}</div></div>
+  <div class="row" style="margin-top:14px"><div><b style="font-size:26px">${fmt(pv)}</b> <span class="mut">${n[2]}</span><div class="mut sm">${+pick.slice(5,7)}月${+pick.slice(8)}日，目標 ${fmt(g)}</div></div><div class="seg">${[7,30].map(x=>`<button data-s="${x}" class="${x===span?'on':''}">${x} 天</button>`).join('')}</div></div>
   <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${n[1]}，最近 ${span} 天">${grid}${bars}<path d="M${X} ${Y(g)}H${W}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5" pointer-events="none"/><text x="${W}" y="${Y(g)-6}" text-anchor="end" font-size="12" fill="var(--ink)" stroke="var(--bg)" stroke-width="4" paint-order="stroke" pointer-events="none">目標</text></svg>
   <div class="row"><button class="arrow" id="pv" aria-label="往前">‹</button><span class="mut">${ks[0].slice(5).replace('-','/')} 到 ${end.slice(5).replace('-','/')}</span><button class="arrow" id="nx" aria-label="往後" ${end>=t?'disabled style="opacity:.3"':''}>›</button></div>
   <h2>這週回顧</h2><div class="list">${(()=>{const wk=o=>[...Array(7)].map((_,i)=>shift(t,-1-i-o)).filter(k=>day(k).foods.length),a=wk(0),b=wk(7),av=(l,m)=>l.length?l.reduce((x,k)=>x+(sum(k)[m]||0),0)/l.length:null,df=(m,u)=>{const x=av(a,m),y=av(b,m);return x==null?'—':`${fmt(x)} ${u}${y==null?'':`<br><span class="mut sm" style="font-weight:400">${Math.round(x-y)>=0?'多':'少'} ${fmt(Math.abs(x-y))}</span>`}`};return`<div><span>平均熱量<br><span class="mut sm">和前一週比</span></span><span class="v" style="text-align:right">${df('k','kcal')}</span></div><div><span>平均蛋白質<br><span class="mut sm">目標 ${fmt(goalStd().p)} g</span></span><span class="v" style="text-align:right">${df('p','g')}</span></div><div><span>達到${GOAL[S.profile.goal][0]}目標</span><span class="v">${a.filter(reached).length} / 7 天</span></div>`})()}</div><p class="mut sm">過去 7 天，不含今天。</p>
   <h2>身體</h2><div class="cards">${card('w','體重','kg')}${card('fat','體脂','%')}${card('mus','肌肉率','%')}${card('vis','內臟脂肪','級')}</div>
   <div class="card" style="margin-top:12px"><div class="row"><span class="mut">BMI</span><span>${bm}</span></div><b class="n">${bmi.toFixed(1)}</b><div class="bmi">${[[3.5,'#8fb0bd'],[5.5,'#7fae8c'],[3,'#d0b069'],[8,'#c98573']].map(([w,c])=>`<i style="flex:${w};background:${c}"></i>`).join('')}<u style="left:${Math.max(0,Math.min(99,(bmi-15)/20*100))}%"></u></div></div>
-  <h2>熱量盈餘</h2><p style="margin:0"><b style="font-size:28px">${r14.length?(sur>0?'+':'')+fmt(sur):'—'}</b> <span class="mut">kcal，過去 14 天裡有紀錄的 ${r14.length} 天</span></p><p class="mut sm">吃進的熱量減掉每日消耗 ${fmt(td)}，不含今天。增肌時希望是正的。</p>`;
+  <h2>熱量盈餘</h2><p style="margin:0"><b style="font-size:24px">${r14.length?(sur>0?'+':'')+fmt(sur):'—'}</b> <span class="mut">kcal，過去 14 天裡有紀錄的 ${r14.length} 天</span></p><p class="mut sm">吃進的熱量減掉每日消耗 ${fmt(td)}，不含今天。增肌時希望是正的。</p>`;
   $$('[data-m]').forEach(b=>b.onclick=()=>{metric=b.dataset.m;prog()});$$('[data-s]').forEach(b=>b.onclick=()=>{span=+b.dataset.s;prog()});
   $$('[data-k]').forEach(b=>b.onclick=()=>{pick=b.dataset.k;prog()});$$('[data-b]').forEach(b=>b.onclick=()=>bodySheet(b.dataset.b));
   const mv=o=>{let e=shift(end,o*span);if(e>t)e=t;endK=e===t?null:e;pick=null;prog()};$('#pv').onclick=()=>mv(-1);$('#nx').onclick=()=>mv(1);
 }
 
 /* ===== 個人 */
+/* 可以自己增減的類別。花費分類用編號記，改名後舊紀錄跟著改；拿掉的只是藏起來，舊紀錄還看得到名字 */
+const CATS=[['c1','學餐'],['c2','便利商店'],['c3','早餐店'],['c4','手搖飲'],['c5','外食']].map(([id,n])=>({id,n}));
+const cats=()=>S.set.cats||CATS,catName=id=>cats().find(c=>c.id===id)?.n||'未分類',exs=()=>S.set.exl||EX;
+const SECS={goal:'每日目標',gen:'一般設定',cat:'類別',bk:'雲端與備份',ai:'AI 額度',mine:'我的食物',about:'關於'};
 function me(){
-  const p=S.profile,c=calc(p),g=goalStd(),st=streak();
-  const all=Object.values(S.days).filter(d=>d.foods.length);
-  $('#app').innerHTML=`<h1>個人</h1><div class="tri ctr"><div><b>${st}</b><br><span class="mut sm">連續天數</span></div><div><b>${all.length}</b><br><span class="mut sm">記錄天數</span></div><div><b>${all.reduce((a,d)=>a+d.foods.length,0)}</b><br><span class="mut sm">記錄筆數</span></div></div>
-  <h2>每日目標</h2><div class="list"><div><span>基礎代謝 BMR</span><span class="v">${fmt(c.bmr)} kcal</span></div><div><span>每日消耗 TDEE</span><span class="v">${fmt(c.tdee)} kcal</span></div><div><span>${p.custom?'自訂目標':GOAL[p.goal][0]+'目標'}</span><span class="v">${fmt(g.k)} kcal</span></div>
-  <button id="ep"><span>重新填身體資料</span><span class="mut">›</span></button><button id="eg"><span>自己改營養目標</span><span class="mut">›</span></button></div>
-  <h2>AI 用量</h2>${aiCard()}
-  <h2>設定</h2><label>語氣</label><div class="seg">${Object.entries(TONES).map(([k,v])=>`<button data-tn="${k}" class="${S.set.tone===k?'on':''}">${v}</button>`).join('')}</div><label>每天喝水目標（ml）<input id="sw" inputmode="numeric" value="${S.set.water}"></label><label>一杯是多少（ml）<input id="sc" inputmode="numeric" value="${S.set.cup}"></label>
+  const p=S.profile,c=calc(p),g=goalStd(),all=Object.values(S.days).filter(d=>d.foods.length),A=$('#app'),X='<button class="x" id="cl" aria-label="關閉設定">×</button>';
+  if(!SECS[sec]){sec='';const u=aiUse(),m0=AIL[0],left=u.out[m0]?0:Math.max(0,(u.lim[m0]||AIN[m0][2])-(u.n[m0]||0));
+    const sub={goal:fmt(g.k)+' kcal',gen:TONES[S.set.tone]+'語氣',cat:'運動、花費',bk:!fbOn()?'匯出、匯入':!L?'還沒開啟':L.need?'停住了':L.dirty?'等待備份':'已備份',ai:aiKey()?`約剩 ${left} 次`:'還沒設定',mine:`${S.fav.length+S.mine.length} 樣`,about:'版本 '+VERSION};
+    A.innerHTML=`<div class="row"><h1>設定</h1>${X}</div><div class="row" style="justify-content:flex-start;margin-top:16px"><span class="av" style="width:60px;height:60px">${face()}</span><span style="min-width:0;overflow-wrap:anywhere"><b>${L?esc(L.email):'還沒登入'}</b><br><span class="mut sm">${L?'紀錄會自動備份到這個帳號':'登入後會自動備份'}</span></span></div>
+  <div class="tri ctr"><div><b>${streak()}</b><br><span class="mut sm">連續天數</span></div><div><b>${all.length}</b><br><span class="mut sm">記錄天數</span></div><div><b>${all.reduce((a,d)=>a+d.foods.length,0)}</b><br><span class="mut sm">記錄筆數</span></div></div>
+  <div class="list" style="margin-top:22px">${Object.entries(SECS).map(([k,n])=>`<button data-sec="${k}"><span class="g b">${n}</span><span class="mut sm">${esc(sub[k])}</span><span class="mut">›</span></button>`).join('')}</div>`;
+    bindFace();$('#cl').onclick=()=>{cur=today();go('home')};$$('[data-sec]').forEach(b=>b.onclick=()=>openSet(b.dataset.sec));return}
+  const V={
+  goal:()=>`<div class="list"><div><span>基礎代謝 BMR</span><span class="v">${fmt(c.bmr)} kcal</span></div><div><span>每日消耗 TDEE</span><span class="v">${fmt(c.tdee)} kcal</span></div><div><span>${p.custom?'自訂目標':GOAL[p.goal][0]+'目標'}</span><span class="v">${fmt(g.k)} kcal</span></div>
+  <button id="ep"><span>重新填身體資料</span><span class="mut">›</span></button><button id="eg"><span>自己改營養目標</span><span class="mut">›</span></button></div>`,
+  gen:()=>`<label>語氣</label><div class="seg">${Object.entries(TONES).map(([k,v])=>`<button data-tn="${k}" class="${S.set.tone===k?'on':''}">${v}</button>`).join('')}</div><label>每天喝水目標（ml）<input id="sw" inputmode="numeric" value="${S.set.water}"></label><label>一杯是多少（ml）<input id="sc" inputmode="numeric" value="${S.set.cup}"></label>
   <label>一天從幾點開始<select id="sd">${[0,1,2,3,4,5].map(h=>`<option value="${h}" ${h===S.set.dayStart?'selected':''}>${pad(h)}:00</option>`).join('')}</select></label>
-  <label class="chk" style="margin-top:18px"><input type="checkbox" id="sx" ${S.set.exAdd?'checked':''}>運動消耗加回當天額度</label><p class="mut sm">活動量已經包含平常的運動，再加回會重複算，所以預設關閉。</p>
-  <h2>我的食物</h2>${S.mine.length?`<div class="list">${S.mine.map(f=>`<button data-e="${esc(f.id)}"><span class="g">${esc(f.n)}${f.bc?`<br><span class="mut sm">${esc(f.bc)}</span>`:''}</span><span class="mut">›</span></button>`).join('')}</div>`:'<p class="mut">手動輸入過的食物會出現在這裡。</p>'}
-  <h2>雲端與備份</h2>${cloudCard()}<div class="two"><button class="btn ghost" id="ex">匯出備份</button><button class="btn ghost" id="im">匯入備份</button></div><input type="file" id="fi" accept=".json,application/json" hidden>
-  <h2>資料來源</h2><p class="mut sm">${FDA.length?'食材：衛生福利部食品藥物管理署「食品營養成分資料集」，政府資料開放授權條款第 1 版。':''}包裝商品：<a href="https://world.openfoodfacts.org" style="color:var(--acc)">Open Food Facts</a>（ODbL），由網友填寫，可能有錯。標「估計」的外食和 AI 的結果都是約略值。熱量目標只是估算，不能代替醫師或營養師的建議。</p><div class="row mut sm"><span>版本 ${VERSION}</span><button class="lnk" id="rl">重新載入</button></div>`;
-  bindCloud();$('#rl').onclick=()=>location.reload();if($('#aik'))$('#aik').onclick=keySheet;$$('[data-tn]').forEach(b=>b.onclick=()=>{S.set.tone=b.dataset.tn;save();$$('[data-tn]').forEach(x=>x.classList.toggle('on',x===b));toast(line('gainDone'))});$('#ep').onclick=()=>{quizStep=0;Q={...p};delete Q.custom;quiz()};$('#eg').onclick=goalSheet;
-  const n=(id,k,lo,hi)=>$(id).onchange=e=>{const v=num(e.target.value);if(v==null||v<lo||v>hi){toast(`請填 ${lo} 到 ${hi}`);e.target.value=S.set[k];return}S.set[k]=Math.round(v);save();toast('已儲存')};
-  n('#sw','water',200,8000);n('#sc','cup',50,2000);
-  $('#sd').onchange=e=>{S.set.dayStart=+e.target.value;cur=today();save();toast('已儲存')};$('#sx').onchange=e=>{S.set.exAdd=e.target.checked;save()};
-  $$('[data-e]').forEach(b=>b.onclick=()=>manual(S.mine.find(f=>f.id===b.dataset.e),true));
+  <label class="chk" style="margin-top:18px"><input type="checkbox" id="sx" ${S.set.exAdd?'checked':''}>運動消耗加回當天額度</label><p class="mut sm">活動量已經包含平常的運動，再加回會重複算，所以預設關閉。</p>`,
+  cat:()=>`<h2>花費分類</h2><div class="list">${cats().filter(c=>!c.del).map(c=>`<div><span class="g">${esc(c.n)}</span><button class="lnk" data-rn="${esc(c.id)}">改名</button><button class="del" data-rc="${esc(c.id)}">刪除</button></div>`).join('')}</div><button class="btn ghost" id="ac1">新增花費分類</button>
+  <h2>運動</h2><div class="list">${exs().map((e,i)=>`<div><span class="g">${esc(e[0])}<br><span class="mut sm">${e[1]<4?'輕鬆':e[1]<7?'中等':'激烈'}，30 分鐘約 ${fmt((e[1]-1)*S.profile.w/2)} kcal</span></span><button class="del" data-re="${i}">刪除</button></div>`).join('')}</div><button class="btn ghost" id="ae1">新增運動</button><p class="mut sm">刪除類別不會動到以前的紀錄。</p>`,
+  bk:()=>`${cloudCard()}<div class="two"><button class="btn ghost" id="ex">匯出備份</button><button class="btn ghost" id="im">匯入備份</button></div><input type="file" id="fi" accept=".json,application/json" hidden>`,
+  ai:()=>`${aiCard()}${aiKey()?'<button class="btn ghost" id="aik">更換或移除 Gemini 金鑰</button>':''}`,
+  mine:()=>`<h2>常吃</h2>${S.fav.length?`<div class="list">${S.fav.map((f,i)=>`<div><span class="g">${esc(f.n)}<br><span class="mut sm">${f.parts?f.parts.length+' 樣食材，':''}${fmt(f.k*(f.b!==1&&f.sv?f.sv/f.b:1))} kcal</span></span><button class="del" data-rf="${i}">刪除</button></div>`).join('')}</div>`:'<p class="mut">記錄時勾「存成常吃」，就會出現在這裡。</p>'}<h2>手動輸入和條碼</h2>${S.mine.length?`<div class="list">${S.mine.map(f=>`<button data-e="${esc(f.id)}"><span class="g">${esc(f.n)}${f.bc?`<br><span class="mut sm">${esc(f.bc)}</span>`:''}</span><span class="mut">›</span></button>`).join('')}</div>`:'<p class="mut">手動輸入過的食物會出現在這裡。</p>'}`,
+  about:()=>`<p class="mut sm">${FDA.length?'食材：衛生福利部食品藥物管理署「食品營養成分資料集」，政府資料開放授權條款第 1 版。':''}包裝商品：<a href="https://world.openfoodfacts.org" style="color:var(--acc)">Open Food Facts</a>（ODbL），由網友填寫，可能有錯。標「估計」的外食和 AI 的結果都是約略值。熱量目標只是估算，不能代替醫師或營養師的建議。</p><div class="row mut sm"><span>版本 ${VERSION}</span><button class="lnk" id="rl">重新載入</button></div>`};
+  A.innerHTML=`<div class="row"><button class="arrow" id="bk1" aria-label="回設定" style="margin-left:-10px">‹</button><h1 style="flex:1">${SECS[sec]}</h1>${X}</div><div style="margin-top:14px">${V[sec]()}</div>`;
+  $('#cl').onclick=()=>{sec='';cur=today();go('home')};$('#bk1').onclick=()=>openSet('');
+  if(sec==='about')$('#rl').onclick=()=>location.reload();
+  if(sec==='ai'&&$('#aik'))$('#aik').onclick=keySheet;
+  if(sec==='goal'){$('#ep').onclick=()=>{quizStep=0;Q={...p};delete Q.custom;$('#nav').hidden=true;quiz()};$('#eg').onclick=goalSheet}
+  if(sec==='gen'){$$('[data-tn]').forEach(b=>b.onclick=()=>{S.set.tone=b.dataset.tn;save();$$('[data-tn]').forEach(x=>x.classList.toggle('on',x===b));toast(line('gainDone'))});
+    const n=(id,k,lo,hi)=>$(id).onchange=e=>{const v=num(e.target.value);if(v==null||v<lo||v>hi){toast(`請填 ${lo} 到 ${hi}`);e.target.value=S.set[k];return}S.set[k]=Math.round(v);save();toast('已儲存')};n('#sw','water',200,8000);n('#sc','cup',50,2000);
+    $('#sd').onchange=e=>{S.set.dayStart=+e.target.value;cur=today();save();toast('已儲存')};$('#sx').onchange=e=>{S.set.exAdd=e.target.checked;save()}}
+  if(sec==='mine'){$$('[data-e]').forEach(b=>b.onclick=()=>manual(S.mine.find(f=>f.id===b.dataset.e),true));$$('[data-rf]').forEach(b=>b.onclick=()=>{const f=S.fav[+b.dataset.rf];S.fav=S.fav.filter(x=>x!==f);gone(favId(f));save();render();toast('已刪除')})}
+  if(sec==='cat'){$('#ac1').onclick=()=>catSheet();$('#ae1').onclick=()=>exNew(()=>render());$$('[data-rn]').forEach(b=>b.onclick=()=>catSheet(b.dataset.rn));
+    $$('[data-rc]').forEach(b=>b.onclick=()=>{S.set.cats=cats().map(c=>c.id===b.dataset.rc?{...c,del:1}:c);save();render();toast('已刪除')});
+    $$('[data-re]').forEach(b=>b.onclick=()=>{if(exs().length<2)return toast('至少留一種運動');S.set.exl=exs().filter((_,i)=>i!==+b.dataset.re);save();render();toast('已刪除')})}
+  if(sec==='bk'){bindCloud();
   $('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download=`Diet Tracker備份_${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
   $('#im').onclick=()=>$('#fi').click();
-  $('#fi').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());if(!o.profile||!o.days)throw 0;sheet('匯入備份',`<p>備份裡有 ${Object.keys(o.days).length} 天的紀錄。${L?'匯入後會和雲端上的紀錄合在一起。':`匯入後會蓋掉這台裝置現在的 ${Object.keys(S.days).length} 天。`}</p><button class="btn" id="ok">匯入</button>`);$('#ok').onclick=()=>{const old=S;S=adopt(o);S.pu=S.su=Date.now();for(const f of[...Object.values(S.days).flatMap(d=>[...d.foods,...d.ex]),...S.mine,...S.fav]){f.up=Date.now()}for(const f of S.mine)delete S.del[f.id];for(const f of S.fav)delete S.del[favId(f)];for(const d of Object.values(S.days))for(const f of[...d.foods,...d.ex])delete S.del[f.id];if(L){for(const f of Object.values(S.days).flatMap(d=>[...d.foods,...d.ex]))delete old.del[f.id];for(const f of S.mine)delete old.del[f.id];for(const f of S.fav)delete old.del[favId(f)];S=merge(S,old);L.t=-1}cur=today();save();shut();render();toast('已匯入')}}catch(_){toast('這不是Diet Tracker的備份檔')}e.target.value=''};
+  $('#fi').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());if(!o.profile||!o.days)throw 0;sheet('匯入備份',`<p>備份裡有 ${Object.keys(o.days).length} 天的紀錄。${L?'匯入後會和雲端上的紀錄合在一起。':`匯入後會蓋掉這台裝置現在的 ${Object.keys(S.days).length} 天。`}</p><button class="btn" id="ok">匯入</button>`);$('#ok').onclick=()=>{const old=S;S=adopt(o);S.pu=S.su=Date.now();for(const f of[...Object.values(S.days).flatMap(d=>[...d.foods,...d.ex]),...S.mine,...S.fav]){f.up=Date.now()}for(const f of S.mine)delete S.del[f.id];for(const f of S.fav)delete S.del[favId(f)];for(const d of Object.values(S.days))for(const f of[...d.foods,...d.ex])delete S.del[f.id];if(L){for(const f of Object.values(S.days).flatMap(d=>[...d.foods,...d.ex]))delete old.del[f.id];for(const f of S.mine)delete old.del[f.id];for(const f of S.fav)delete old.del[favId(f)];S=merge(S,old);L.t=-1}cur=today();save();shut();render();toast('已匯入')}}catch(_){toast('這不是Diet Tracker的備份檔')}e.target.value=''};}
+}
+function catSheet(id,done){
+  const c=cats().find(x=>x.id===id);sheet(c?'改名':'新增花費分類',`<label>名稱<input id="cn1" maxlength="12" value="${esc(c?.n||'')}" placeholder="例如：超市"></label><button class="btn" id="ok">儲存</button>`);$('#cn1').focus();
+  $('#ok').onclick=()=>{const n=$('#cn1').value.trim();if(!n)return toast('請填名稱');const same=cats().find(x=>x.n===n&&x.id!==id);if(same&&!same.del)return toast('已經有這個分類了');let k=id;
+    if(c)S.set.cats=cats().map(x=>x.id===id?{...x,n}:x);else if(same){k=same.id;S.set.cats=cats().map(x=>x===same?{id:x.id,n:x.n}:x)}else{k='c'+uid();S.set.cats=[...cats(),{id:k,n}]}save();if(done)return done(k);shut();render();toast('已儲存')}}
+function exNew(done){
+  let m=5;sheet('新增運動',`<label>名稱<input id="xn" maxlength="16" placeholder="例如：羽球"></label><label>強度</label><div class="seg" id="xm">${[[3,'輕鬆，可以聊天'],[5,'中等，會喘'],[8,'激烈，很喘']].map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('')}</div><p class="mut sm">強度只用來估算消耗的熱量，記錄時還可以自己改。</p><button class="btn" id="ok">新增</button>`);
+  const d=()=>$$('#xm button').forEach(b=>b.classList.toggle('on',+b.dataset.v===m));d();$$('#xm button').forEach(b=>b.onclick=()=>{m=+b.dataset.v;d()});$('#xn').focus();
+  $('#ok').onclick=()=>{const n=$('#xn').value.trim();if(!n)return toast('請填名稱');if(exs().some(e=>e[0]===n))return toast('已經有這個運動了');S.set.exl=[...exs(),[n,m]];save();shut();done();toast('已新增')}}
+
+/* ===== 記帳：價錢記在每一筆食物上（pr 是這筆花的錢，沒填就是沒有，不當成 0；ct 是分類） */
+const money=v=>v==null?'—':'$'+fmt(v),wkOf=k=>shift(k,-((dt(k).getDay()+6)%7));
+const perOf=k=>paySpan==='w'?wkOf(k):k.slice(0,7),perMove=(k,n)=>{if(paySpan==='w')return shift(k,n*7);const[y,m]=k.split('-').map(Number);return key(new Date(y,m-1+n,1,12)).slice(0,7)};
+const perName=(k,long)=>paySpan==='w'?`${+k.slice(5,7)}/${+k.slice(8)}${long?` 到 ${+shift(k,6).slice(5,7)}/${+shift(k,6).slice(8)}`:''}`:(long&&k.slice(0,4)!==today().slice(0,4)?k.slice(0,4)+'年 ':'')+`${+k.slice(5,7)}月`;
+/* 同名的上次花多少、記在哪一類，下次先帶出來 */
+function lastPay(n){for(const k of Object.keys(S.days).sort().reverse())for(const f of[...S.days[k].foods].reverse())if(f.n===n&&f.pr!=null)return{pr:R2(f.pr/(f.md==='sv'&&f.q?f.q:1)),ct:f.ct||null};return null}
+function pay(){
+  const now=perOf(today());if(!payAt||perOf(payAt.length>7?payAt:payAt+'-01')!==payAt||payAt>now)payAt=now;
+  const rows=[];for(const k of Object.keys(S.days))for(const f of S.days[k].foods)rows.push({k,f,w:perOf(k)});
+  const paid=rows.filter(x=>x.f.pr!=null),tot=a=>a.reduce((t,x)=>t+x.f.pr,0),ks=[];let e=payAt;while(perMove(e,1)<=now&&ks.length<2){e=perMove(e,1);ks.push(e)}ks.length=0;for(let i=5;i>=0;i--)ks.push(perMove(e,-i));
+  const here=paid.filter(x=>x.w===payAt),sum0=tot(here),days=new Set(here.map(x=>x.k)).size,none=rows.filter(x=>x.w===payAt&&x.f.pr==null),prev=paid.filter(x=>x.w===perMove(payAt,-1));
+  /* 還沒過完的這週、這個月，只和上一期的同一段日子比 */
+  const off=payAt===now?(paySpan==='w'?(dt(today()).getDay()+6)%7:+today().slice(8)-1):99,pv=prev.filter(x=>(paySpan==='w'?(dt(x.k).getDay()+6)%7:+x.k.slice(8)-1)<=off),df=pv.length&&here.length?sum0-tot(pv):null;
+  const vs=ks.map(k=>tot(paid.filter(x=>x.w===k))),raw=Math.max(...vs)*1.1||100,st=[1,2,5].flatMap(a=>[1,10,100,1000,1e4].map(b=>a*b)).sort((a,b)=>a-b).find(x=>raw/x<=4)||raw/4,mx=Math.ceil(raw/st)*st,W=440,H=200,X0=44,bw=(W-X0)/6,Y=v=>H-24-v/mx*(H-44);
+  const grid=[...Array(Math.round(mx/st)+1)].map((_,i)=>`<path d="M${X0} ${Y(i*st)}H${W}" stroke="var(--line)"/><text x="${X0-6}" y="${Y(i*st)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${fmt(i*st)}</text>`).join('');
+  const bars=ks.map((k,i)=>{const v=vs[i],w=30,l=X0+i*bw+(bw-w)/2,h=v?Math.max(2,Y(0)-Y(v)):0,q=Math.min(4,h),on=k===payAt;return`${h?`<path d="M${l} ${Y(0)}V${Y(v)+q}Q${l} ${Y(v)} ${l+q} ${Y(v)}H${l+w-q}Q${l+w} ${Y(v)} ${l+w} ${Y(v)+q}V${Y(0)}Z" fill="${on?'var(--acc)':'var(--edge)'}"/>`:''}${on&&v?`<text x="${l+w/2}" y="${Y(v)-6}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${money(v)}</text>`:''}<text x="${l+w/2}" y="${H-5}" text-anchor="middle" font-size="12" fill="${on?'var(--ink)':'var(--mut)'}" ${on?'font-weight="700"':''}>${perName(k)}</text><rect data-pk="${k}" x="${X0+i*bw}" y="0" width="${bw}" height="${H}" fill="transparent" style="cursor:pointer"><title>${perName(k,1)} ${money(v)}</title></rect>`}).join('');
+  const grp=new Map;for(const x of here){const k=payBy==='m'?x.f.m:x.f.ct||'';grp.set(k,[...(grp.get(k)||[]),x])}const gs=[...grp].map(([k,a])=>[k,a,tot(a)]).sort((a,b)=>b[2]-a[2]),top=gs[0]?.[2]||1;
+  const pro=here.reduce((t,x)=>t+(x.f.p||0),0),kc=here.reduce((t,x)=>t+(x.f.k||0),0),row=x=>`<button data-pf="${esc(x.f.id)}" data-pd="${x.k}"><span class="g">${esc(x.f.n)}<br><span class="mut sm">${+x.k.slice(5,7)}/${+x.k.slice(8)} ${MEAL[x.f.m]}${x.f.ct?'，'+esc(catName(x.f.ct)):''}</span></span><span class="v">${x.f.pr==null?'<span class="mut" style="font-weight:400">沒填</span>':money(x.f.pr)}</span></button>`;
+  const open=el=>$$('[data-pf]',el).forEach(b=>b.onclick=()=>{cur=b.dataset.pd;editFood(b.dataset.pf)}),many=(t,a)=>{sheet(t,`<div class="list" style="margin-top:12px">${a.map(row).join('')}</div>`);open(D)};
+  $('#app').innerHTML=`<div class="row"><h1>食物記帳</h1><div class="seg" style="margin:0">${[['w','每週'],['m','每月']].map(([k,n])=>`<button data-ps="${k}" class="${paySpan===k?'on':''}">${n}</button>`).join('')}</div></div>
+  <div class="box" style="margin-top:14px"><div class="row"><button class="arrow" id="pv" aria-label="往前">‹</button><b>${perName(payAt,1)}</b><button class="arrow" id="nx" aria-label="往後" ${payAt>=now?'disabled style="opacity:.3"':''}>›</button></div>
+  <div class="ctr"><span style="font-size:42px;font-weight:700;line-height:1.2">${money(here.length?sum0:null)}</span><div class="mut">${here.length?`有記帳的 ${days} 天，平均每天 ${money(Math.round(sum0/days))}`:'記食物時填價錢，就會出現在這裡。'}</div>${df==null?'':`<div class="b" style="margin-top:4px">比${paySpan==='w'?'上週':'上個月'}${payAt===now?'同一段日子':''}${df===0?'一樣':`${df>0?'多':'少'} ${money(Math.abs(Math.round(df)))}`}</div>`}</div></div>
+  ${paid.length?`<h2>${paySpan==='w'?'每週':'每月'}比較</h2><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${ks.map((k,i)=>perName(k)+' '+money(vs[i])).join('，')}">${grid}${bars}</svg>`:''}
+  ${here.length?`<div class="row" style="margin-top:26px"><h2 style="margin:0">花在哪裡</h2><div class="seg" style="margin:0">${[['ct','分類'],['m','餐別']].map(([k,n])=>`<button data-pb="${k}" class="${payBy===k?'on':''}">${n}</button>`).join('')}</div></div><div style="margin-top:8px">${gs.map(([k,a,v],i)=>`<button class="hb" data-pg="${i}"><span>${esc(payBy==='m'?MEAL[k]:k?catName(k):'未分類')} <span class="mut sm">${a.length} 筆</span></span><span><b>${money(v)}</b> <span class="mut sm">${sum0?Math.round(v/sum0*100):0}%</span></span><u style="width:${v/top*100}%"></u></button>`).join('')}</div>
+  <h2>划算嗎</h2><div class="list"><div><span>每 10 g 蛋白質</span><span class="v">${pro>0?'$'+fmt(sum0/pro*10,1):'—'}</span></div><div><span>每 100 kcal</span><span class="v">${kc>0?'$'+fmt(sum0/kc*100,1):'—'}</span></div><div><span>平均一筆</span><span class="v">${money(Math.round(sum0/here.length))}</span></div></div>
+  <h2>花最多的</h2><div class="list" id="tp">${[...here].sort((a,b)=>b.f.pr-a.f.pr).slice(0,5).map(row).join('')}</div>${here.length>5?'<button class="lnk" id="pa">看全部</button>':''}`:''}
+  ${none.length?`<button class="lnk" id="pn1" style="display:block;margin-top:10px">有 ${none.length} 筆沒填價錢，點這裡補</button><p class="mut sm" style="margin:0">沒填的沒有算進花費。</p>`:''}`;
+  $$('[data-ps]').forEach(b=>b.onclick=()=>{if(paySpan===b.dataset.ps)return;const d=payAt.length>7?payAt:payAt===today().slice(0,7)?today():payAt+'-01';paySpan=b.dataset.ps;payAt=perOf(d);render()});$$('[data-pb]').forEach(b=>b.onclick=()=>{payBy=b.dataset.pb;render()});
+  $$('[data-pk]').forEach(b=>b.onclick=()=>{payAt=b.dataset.pk;render()});$('#pv').onclick=()=>{payAt=perMove(payAt,-1);render()};$('#nx').onclick=()=>{payAt=perMove(payAt,1);render()};
+  const byDay=a=>[...a].sort((x,y)=>x.k<y.k?1:-1);$$('[data-pg]').forEach(b=>b.onclick=()=>{const[k,a]=gs[+b.dataset.pg];many(payBy==='m'?MEAL[k]:k?catName(k):'未分類',byDay(a))});if($('#tp'))open($('#tp'));if($('#pa'))$('#pa').onclick=()=>many('全部花費',byDay(here));if($('#pn1'))$('#pn1').onclick=()=>many('沒填價錢的',byDay(none));
 }
 function goalSheet(){
   const g=goalStd();sheet('自己改營養目標',`<div class="two">${N.map(n=>`<label>${n[1]}（${n[2]}）<input data-g="${n[0]}" inputmode="decimal" value="${g[n[0]]}"></label>`).join('')}</div><button class="btn" id="ok">儲存</button><button class="btn ghost" id="rs">改回自動計算</button>`);
@@ -361,6 +497,27 @@ function quiz(){
     Object.assign(Q,v);quizStep++;quiz()};
 }
 
+/* ===== 連勝：當天記第一筆就算，點火焰可以重播 */
+function fireSheet(){
+  const n=streak(),t=today(),has=day(t).foods.length>0,FP='M60 4C66 34 100 52 100 94C100 124 82 146 60 146C38 146 20 124 20 96C20 74 32 62 38 44C44 52 48 58 49 66C58 50 62 28 60 4Z';
+  sheet('連續記錄',`<button class="fl" id="fl" aria-label="重播動畫"></button><p class="ctr" style="margin:6px 0 0;font-size:18px">${n?`連續 ${n} 天`:'還沒開始'}</p><p class="ctr mut" style="margin:2px 0 0">${has?'今天已經記了，連勝保住了。':n?'今天還沒記，記一筆就能接上。':'今天記第一筆，就從 1 天開始。'}</p><div class="wkd" id="wk"></div><p class="ctr mut sm">點火焰可以再看一次</p>`);
+  const play=()=>{const g=(c,x,col)=>`<g class="${c}"><path d="${FP}" fill="${col}" transform="translate(${60-60*x} ${146-146*x}) scale(${x})"/></g>`;
+    $('#fl').innerHTML=`<svg viewBox="0 0 120 150" aria-hidden="true" ${n?'':'style="opacity:.35;filter:grayscale(1)"'}>${g('g1',1,'#b98a3c')}${g('g2',.7,'#dcb869')}${g('g3',.4,'#f6ecd0')}</svg>${n&&!calm.matches?[...Array(9)].map((_,i)=>`<i style="--x:${(i*47%130)-65}px;margin-left:${(i*31%60)-30}px;animation-delay:${.5+i*.19}s"></i>`).join(''):''}<span class="n">${n}</span>`;
+    $('#wk').innerHTML=[...Array(7)].map((_,i)=>{const k=shift(t,i-6),y=day(k).foods.length;return`<span class="${y?'y':''}" style="--i:${i}">${WD[dt(k).getDay()]}<b>${y?'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l5 5L19 7"/></svg>':''}</b></span>`}).join('')};
+  play();$('#fl').onclick=play}
+
+/* ===== 左右滑換頁：首頁、月曆、進度、記帳。首頁的卡片先滑到喝水，再滑一次才換頁 */
+const TABS=['home','cal','prog','pay'];let sw=null,swBusy=false;
+document.addEventListener('touchstart',e=>{sw=null;const g=e.target;if(swBusy||e.touches.length>1||D.open||!S.profile||$('#nav').hidden||g.closest?.('nav,input,select,dialog'))return;const t=e.touches[0],pg=g.closest?.('#pg');sw={x:t.clientX,y:t.clientY,at:Date.now(),pg,p:pg?Math.round(pg.scrollLeft/pg.clientWidth):0,lock:0,dx:0,to:null}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!sw)return;if(e.touches.length>1){$('#app').style.transform='';sw=null;return}const t=e.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
+  if(!sw.lock){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;sw.lock=Math.abs(dx)>Math.abs(dy)*1.4&&!(sw.pg&&!(sw.p===1&&dx<0))?1:-1}if(sw.lock<0)return;
+  sw.dx=dx;sw.to=TABS[TABS.indexOf(tab)+(dx<0?1:-1)]||null;$('#app').style.transform=`translateX(${Math.round(dx*(sw.to?.85:.18))}px)`},{passive:true});
+const swEnd=e=>{const w=sw,A=$('#app');sw=null;if(!w||w.lock<1)return;const from=A.style.transform||'none',d=Math.sign(w.dx),fast=Date.now()-w.at<280&&Math.abs(w.dx)>35;A.style.transform='';
+  if(e.type==='touchcancel'||!w.to||!(Math.abs(w.dx)>80||fast)){A.animate([{transform:from},{transform:'none'}],{duration:180,easing:'ease-out'});return}
+  if(calm.matches){if(w.to==='home')cur=today();return go(w.to)}
+  swBusy=true;A.animate([{transform:from,opacity:1},{transform:`translateX(${d*innerWidth}px)`,opacity:.4}],{duration:130,easing:'ease-in'}).onfinish=()=>{if(w.to==='home'){cur=today();page=0}go(w.to);A.animate([{transform:`translateX(${-d*innerWidth*.5}px)`,opacity:.3},{transform:'none',opacity:1}],{duration:200,easing:'ease-out'});swBusy=false}};
+document.addEventListener('touchend',swEnd,{passive:true});document.addEventListener('touchcancel',swEnd,{passive:true});
+
 /* ===== 彈出視窗 */
 const D=$('#dlg');
 function sheet(t,h){stopCam();uiAI=false;D.innerHTML=`<div class="sh"><div class="row"><h3>${esc(t)}</h3><button class="x" aria-label="關閉">×</button></div>${h}</div>`;$('.x',D).onclick=shut;if(!D.open)D.showModal();D.scrollTop=0;arm()}
@@ -368,11 +525,19 @@ function shut(){stopCam();if(D.open)D.close()}
 D.addEventListener('close',()=>stopCam());D.addEventListener('click',e=>{if(e.target===D)shut()});
 function addSheet(){
   if(tab!=='home'&&tab!=='cal')cur=today();
-  sheet(cur===today()?'記一筆':`補記 ${+cur.slice(5,7)}月${+cur.slice(8)}日`,`<div class="two2"><button data-a="scan"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 9V4h5M24 4h5v5M29 23v5h-5M8 28H3v-5M9 10v12M13.5 10v12M18 10v12M23 10v12"/></svg>掃條碼</button><button data-a="find"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="14" cy="14" r="9"/><path d="M21 21l7 7"/></svg>搜尋食物</button></div>
-  <div class="list">${[['ai','拍照或打字問 AI','不知道熱量時用'],['fav','收藏','常吃的食物'],...(day(shift(cur,-1)).foods.length?[['yes','複製前一天','挑幾樣再吃一次']]:[]),['man','手動輸入','照營養標示填'],['ex','運動','記下消耗的熱量'],['wat','喝一杯水',S.set.cup+' ml'],['wt','量體重','更新今天的體重']].map(x=>`<button data-a="${x[0]}"><span class="g">${x[1]}</span><span class="mut sm">${x[2]}</span></button>`).join('')}</div>`);
-  const A={scan,find:()=>find(),ai:()=>askAI(),yes:()=>pickAI(day(shift(cur,-1)).foods.map(e=>({...Object.fromEntries(N.map(([k])=>[k,e[k]??null])),n:e.n,u:'g',b:1,sv:null,src:e.src0?.src||''})),'前一天吃的'),fav:()=>find(true),man:()=>manual(),ex:exSheet,wat:()=>{shut();tab='home';page=1;water(S.set.cup);toast('喝了一杯水')},wt:()=>bodySheet('w')};
+  const rec=recents(),yes=day(shift(cur,-1)).foods.length;let fav=!rec.length&&S.fav.length>0;const I=d=>`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  sheet(cur===today()?'記一餐':`補記 ${+cur.slice(5,7)}月${+cur.slice(8)}日`,`<div class="two2"><button class="wide" data-a="cam">${I('<path d="M4 10h5l2.500-4h9L23 10h5v16H4z"/><circle cx="16" cy="17.500" r="5"/>')}<span>拍照問 AI<small>一張照片記成一份餐點</small></span></button><button class="half" data-a="pic">${I('<rect x="4" y="6" width="24" height="20" rx="3"/><path d="M4 22l7-7 6 6 4-4 7 6"/>')}選照片</button><button class="half" data-a="txt">${I('<path d="M6 8h20M16 8v17M12 25h8"/>')}打字問 AI</button></div>
+  ${rec.length||S.fav.length?'<div class="seg" id="rf" style="margin-top:16px"><button data-r="0">最近吃過</button><button data-r="1">常吃</button></div><div class="list" id="rl1"></div><div id="rm1"></div>':''}
+  <h2 style="margin-top:20px">其他</h2><div class="list">${[['find','搜尋或手動輸入','有營養標示時用'],['scan','掃條碼','包裝商品'],...(yes?[['yes','複製前一天','挑幾樣再吃一次']]:[]),['ex','運動','記下消耗的熱量'],['wat','喝一杯水',S.set.cup+' ml'],['wt','量體重','更新今天的體重']].map(x=>`<button data-a="${x[0]}"><span class="g">${x[1]}</span><span class="mut sm">${x[2]}</span></button>`).join('')}</div>`);
+  const list=()=>{const a=fav?S.fav:rec,l=a.slice(0,4);$$('#rf button').forEach(b=>b.classList.toggle('on',(b.dataset.r==='1')===fav));$('#rl1').innerHTML=l.map(foodRow).join('')||'<p class="mut">記錄時勾「存成常吃」，就會出現在這裡。</p>';$$('#rl1 [data-i]').forEach(b=>b.onclick=()=>portion(l[+b.dataset.i]));$('#rm1').innerHTML=a.length>4?'<button class="lnk">看更多</button>':'';if(a.length>4)$('#rm1 button').onclick=()=>pickList(fav)};
+  if($('#rf')){list();$$('#rf button').forEach(b=>b.onclick=()=>{fav=b.dataset.r==='1';list()})}
+  const A={scan,cam:()=>askAI(false,'#f1'),pic:()=>askAI(false,'#f2'),txt:()=>askAI(false,'#at'),find,yes:copyDay,ex:exSheet,wat:()=>{shut();tab='home';page=1;water(S.set.cup);toast('喝了一杯水')},wt:()=>bodySheet('w')};
   $$('[data-a]',D).forEach(b=>b.onclick=()=>A[b.dataset.a]());
 }
+
+/* 最近吃過的，同名只留最新的一筆 */
+function recents(max=20){const m=new Map;for(const k of Object.keys(S.days).sort().reverse()){for(const f of[...S.days[k].foods].reverse())if(f.src0&&!m.has(f.n))m.set(f.n,f.src0);if(m.size>=max)break}return[...m.values()].slice(0,max)}
+function pickList(fav){const l=fav?S.fav:recents(40);sheet(fav?'常吃':'最近吃過',`<div class="list" style="margin-top:14px">${l.map(foodRow).join('')}</div>`);$$('[data-i]',D).forEach(b=>b.onclick=()=>portion(l[+b.dataset.i]))}
 
 /* ===== 搜尋。食物格式：{n,u:單位,b:基準量,sv:一份幾克,k,p,c,f,s,fi,na,bc,src} */
 const fdaF=a=>({n:a[0],al:a[1],u:'g',b:100,k:a[2],p:a[3],c:a[4],f:a[5],s:a[6],fi:a[7],na:a[8],src:'食藥署'});
@@ -384,13 +549,11 @@ function search(q){
   S.mine.forEach(f=>tryF(f,40));S.fav.forEach(f=>tryF(f,35));COMMON.forEach(a=>tryF(comF(a),8));FDA.forEach(a=>tryF(fdaF(a),0));
   const seen=new Set;return r.sort((a,b)=>b[0]-a[0]).map(x=>x[1]).filter(f=>{const i=f.n+f.k;return!seen.has(i)&&seen.add(i)}).slice(0,50);
 }
-const foodRow=(f,i)=>`<button data-i="${i}"><span class="g">${esc(f.n)}<br><span class="mut sm">${f.b===1?'每份':`每 ${f.b} ${f.u}`}，蛋白質 ${fmt(f.p,1)} g${f.src?'，'+esc(f.src):''}</span></span><span class="v">${fmt(f.k)}</span></button>`;
-function find(fav){
-  sheet(fav?'收藏':'搜尋食物',`${fav?'':'<input id="q" type="search" placeholder="例如：雞胸、白飯、珍珠奶茶" autocomplete="off" aria-label="食物名稱">'}<div class="list" id="rs" style="margin-top:14px"></div><div id="more"></div>`);
+const foodRow=(f,i)=>`<button data-i="${i}"><span class="g">${esc(f.n)}<br><span class="mut sm">${f.parts?`${f.parts.length} 樣食材`:f.b===1?'每份':`每 ${f.b} ${f.u}`}，蛋白質 ${fmt(f.p,1)} g${f.src?'，'+esc(f.src):''}</span></span><span class="v">${fmt(f.k)}</span></button>`;
+function find(){
+  sheet('搜尋或手動輸入',`<input id="q" type="search" placeholder="例如：雞胸、白飯、珍珠奶茶" autocomplete="off" aria-label="食物名稱"><div class="list" id="rs" style="margin-top:14px"></div><div id="more"></div>`);
   const show=(l,el=$('#rs'))=>{el.innerHTML=l.map(foodRow).join('');$$('[data-i]',el).forEach(b=>b.onclick=()=>portion(l[+b.dataset.i]))};
-  if(fav){if(S.fav.length)show(S.fav);else $('#rs').outerHTML='<p class="mut">還沒有收藏。加入食物時按「收藏」，下次就能直接選。</p>';return}
-  const recent=()=>{const m=new Map;for(const k of Object.keys(S.days).sort().reverse()){for(const f of[...S.days[k].foods].reverse())if(f.src0&&!m.has(f.n))m.set(f.n,f.src0);if(m.size>=12)break}return[...m.values()].slice(0,12)};
-  const run=()=>{const q=$('#q').value.trim(),l=q?search(q):recent();show(l);$('#more').innerHTML=q?`${l.length?'':'<p class="mut">內建資料裡沒有找到。</p>'}<button class="btn ghost" id="net">上網查包裝商品</button><button class="btn ghost" id="mk">自己輸入「${esc(q)}」</button>`:l.length?'<p class="mut sm">最近吃過的</p>':'';
+  const run=()=>{const q=$('#q').value.trim(),l=q?search(q):recents(12);show(l);$('#more').innerHTML=q?`${l.length?'':'<p class="mut">內建資料裡沒有找到。</p>'}<button class="btn ghost" id="net">上網查包裝商品</button><button class="btn ghost" id="mk">自己輸入「${esc(q)}」</button>`:'<button class="btn ghost" id="mk0">照營養標示手動輸入</button>';if($('#mk0'))$('#mk0').onclick=()=>manual();
     if(q){$('#mk').onclick=()=>manual({n:q});$('#net').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='查詢中…';try{const r=await offSearch(q);if($('#q')?.value.trim()!==q)return;if(r.length){const d=document.createElement('div');d.className='list';b.replaceWith(d);show(r,d)}else b.textContent='網路上也沒有找到'}catch(_){if(b.isConnected){b.disabled=false;b.textContent='連不上，再試一次'}}}}};
   $('#q').oninput=run;run();$('#q').focus();
 }
@@ -438,13 +601,13 @@ async function lookup(c){
 /* ===== 問 AI：用自己的 Gemini 金鑰（只存在這台），或把照片傳給自己登入的 AI App 再貼回答案 */
 const AIK='cookieDiet.ai',AIL=['gemini-3.5-flash-lite','gemini-3.6-flash','gemini-3.8-flash','gemini-3.5-flash-lite'];
 const aiKey=()=>{try{return localStorage.getItem(AIK)||''}catch(e){return''}};
-const PROMPT='你是熟悉台灣飲食的營養師。請辨識照片或文字裡的每一樣食物，估計實際份量和營養。只回答一個 JSON，不要其他文字，格式：{"items":[{"name":"繁體中文名稱","grams":數字,"kcal":數字,"protein":數字,"carbs":數字,"fat":數字,"sugar":數字,"fiber":數字,"sodium_mg":數字}]}。數值是那一樣食物整份的總量，不是每 100 克。不是食物就回答 {"items":[]}。';
+const PROMPT='你是熟悉台灣飲食的營養師。請辨識照片或文字裡的每一樣食物，估計實際份量和營養。只回答一個 JSON，不要其他文字，格式：{"meal":"這整份餐點常見的繁體中文名稱，例如油雞飯","items":[{"name":"繁體中文名稱","grams":數字,"kcal":數字,"protein":數字,"carbs":數字,"fat":數字,"sugar":數字,"fiber":數字,"sodium_mg":數字}]}。數值是那一樣食物整份的總量，不是每 100 克。不是食物就回答 {"meal":"","items":[]}。';
 const shrink=async f=>{const b=await createImageBitmap(f),k=Math.min(1,1024/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.8))};
 const b64=b=>new Promise((y,n)=>{const r=new FileReader;r.onload=()=>y(r.result.split(',')[1]);r.onerror=n;r.readAsDataURL(b)});
 function readAI(t){
   const i=t.indexOf('{'),j=t.lastIndexOf('}');let o;try{o=JSON.parse(t.slice(i,j+1))}catch(e){return null}if(!Array.isArray(o.items))return null;
   const g=(v,m)=>{v=num(v);return v!=null&&v<=m?v:null};
-  return o.items.slice(0,20).map(x=>{const w=g(x.grams,5000);return{n:String(x.name||'').slice(0,60),u:'g',b:w||1,sv:w||null,k:g(x.kcal,6000),p:g(x.protein,500),c:g(x.carbs,900),f:g(x.fat,500),s:g(x.sugar,900),fi:g(x.fiber,300),na:g(x.sodium_mg,30000),src:'AI 估計'}}).filter(f=>f.n&&f.k!=null)}
+  const l=o.items.slice(0,20).map(x=>{const w=g(x.grams,5000);return{n:String(x.name||'').slice(0,60),u:'g',b:w||1,sv:w||null,k:g(x.kcal,6000),p:g(x.protein,500),c:g(x.carbs,900),f:g(x.fat,500),s:g(x.sugar,900),fi:g(x.fiber,300),na:g(x.sodium_mg,30000),src:'AI 估計'}}).filter(f=>f.n&&f.k!=null);l.meal=String(o.meal||'').trim().slice(0,60);return l}
 /* AI 用量：Google 不提供查剩餘次數的方法，所以自己數（只算這台裝置）。上限先用網友實測值，真的碰到上限時改用 Google 回報的數字。
    每日次數在美國太平洋時間午夜重置，按模型分開算 */
 const AIU='cookieDiet.aiUse',AIN={'gemini-3.5-flash-lite':['3.5 Flash-Lite','主要用這個',500],'gemini-3.6-flash':['3.6 Flash','備用',20],'gemini-3.8-flash':['3.8 Flash','備用',20]};
@@ -481,7 +644,7 @@ async function gemini(blob,txt,stop,say){
       o.p.then(l=>end(y,l),e=>{if(over)return;live.delete(o);if(talk===k)talk=null;if(e.why==='key')return end(n,e);if(i<AIM.length&&talk===null)e.why==='busy'?setTimeout(next,1200):next();else if(!live.size)end(n,e)})};
     if(!AIM.length)return end(n,{why:'quota'});next()})}
 let aiBlob=null,aiTxt='';
-function askAI(keep){
+function askAI(keep,go1){
   if(!keep){aiBlob=null;aiTxt=''}const has=!!aiKey();
   sheet('問 AI',`<div class="two"><button class="btn ghost" id="a1">拍照</button><button class="btn ghost" id="a2">選照片</button></div><input type="file" id="f1" accept="image/*" capture="environment" hidden><input type="file" id="f2" accept="image/*" hidden><div id="pv"></div>
   <label>補充說明，或只打字也可以<input id="at" value="${esc(aiTxt)}" placeholder="例如：滷肉飯小碗加一顆滷蛋" maxlength="300"></label>
@@ -489,6 +652,7 @@ function askAI(keep){
   uiAI=true;const pic=()=>{$('#pv').innerHTML='';if(aiBlob){const i=new Image;i.src=URL.createObjectURL(aiBlob);i.alt='要辨識的照片';i.style.cssText='width:100%;max-height:260px;object-fit:cover;border-radius:14px;margin-top:14px;display:block';$('#pv').append(i)}};pic();
   $('#a1').onclick=()=>$('#f1').click();$('#a2').onclick=()=>$('#f2').click();$('#at').oninput=e=>aiTxt=e.target.value.trim();
   $('#f1').onchange=$('#f2').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{aiBlob=await shrink(f);pic()}catch(_){toast('這張照片打不開，換一張試試')}};
+  if(go1){const e=$(go1);go1==='#at'?e.focus():e.click()}
   const need=()=>{if(aiBlob||aiTxt)return true;toast('請先放照片或打字')};
   $('#ks').onclick=keySheet;$('#sh').onclick=()=>need()&&shareAI();
   if(has)$('#go').onclick=async()=>{
@@ -500,14 +664,14 @@ function askAI(keep){
       const h=L.map((t,i)=>`<li class="${i<n?'ok':i===n?'now':''}">${esc(t)}</li>`).join('');if($('#as').innerHTML!==h)$('#as').innerHTML=h};
     const say=e=>{if('up'in e)up=e.up;if(e.sent)n=Math.max(n,1);if(e.swap){swap=e.swap;n=Math.min(n,1);seen=[]}if(e.text){n=2;seen=[...e.text.matchAll(/"name"\s*:\s*"([^"]{1,60})"/g)].map(x=>x[1])}draw()};
     $('#as').hidden=false;$('#sh').hidden=$('#ks').hidden=true;$('#ks').style.display='none';msg('請先留在這個畫面。');draw();const iv=setInterval(draw,1000);D.addEventListener('close',()=>st.abort(),{once:true});
-    try{const l=await gemini(aiBlob,aiTxt,st.signal,say);if(here()){if(l.length)return pickAI(l);msg('沒有看到食物，換一張或加上說明試試。')}}
+    try{const l=await gemini(aiBlob,aiTxt,st.signal,say);if(here()){if(l.length)return aiMeal(l);msg('沒有看到食物，換一張或加上說明試試。')}}
     catch(e){msg(({key:'金鑰不能用，請檢查或換一把。',quota:`今天的免費次數用完了，${resetAt()} 恢復。可以先改用「傳給我的 AI App」。`,fast:'問得太快了，等一分鐘再試。',read:'AI 的回答看不懂，請再試一次。',busy:'Google 的 AI 現在很忙，請稍後再試，或改用「傳給我的 AI App」。',slow:'等了 2 分鐘還沒有答案，請再試一次，或改用「傳給我的 AI App」。',stop:'已取消。'}[e.why]||'連不上，請檢查網路。')+(e.code?`（代碼 ${e.code}，${sec()} 秒）`:''))}
     finally{clearInterval(iv);g.stop=null;if(g.isConnected){g.textContent='辨識';$('#as').hidden=true;$('#sh').hidden=$('#ks').hidden=false;$('#ks').style.display='block'}}};
 }
 function keySheet(){
   const has=!!aiKey();sheet('Gemini 金鑰',`<p>用你自己的 Google 帳號免費申請：</p><ol style="padding-left:20px;margin:0"><li>打開 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--acc)">Google AI Studio</a>，確認是你自己的帳號。</li><li>按 Create API key，複製那串金鑰。</li><li>貼在下面。</li></ol><label>金鑰<input id="ak" type="password" autocomplete="off" placeholder="${has?'已設定，貼新的可以更換':''}"></label><p class="mut sm">金鑰只存在這台裝置，不會同步，也不會放進備份。不要貼給別人。免費版傳的照片和文字，Google 可能拿去改進產品。</p><button class="btn" id="ok">儲存</button>${has?'<div class="ctr"><button class="del" id="rm">移除金鑰</button></div>':''}`);
-  $('#ok').onclick=()=>{const v=$('#ak').value.trim();if(!/^[\w.-]{20,200}$/.test(v))return toast('金鑰格式不對，請重新複製');try{if(v!==aiKey())localStorage.setItem(AIU,'{}');localStorage.setItem(AIK,v)}catch(e){return toast('這個瀏覽器存不了資料')}askAI(true);toast('金鑰已儲存')};
-  if(has)$('#rm').onclick=()=>{localStorage.removeItem(AIK);askAI(true);toast('金鑰已移除')};
+  $('#ok').onclick=()=>{const v=$('#ak').value.trim();if(!/^[\w.-]{20,200}$/.test(v))return toast('金鑰格式不對，請重新複製');try{if(v!==aiKey())localStorage.setItem(AIU,'{}');localStorage.setItem(AIK,v)}catch(e){return toast('這個瀏覽器存不了資料')}tab==='me'?(shut(),render()):askAI(true);toast('金鑰已儲存')};
+  if(has)$('#rm').onclick=()=>{localStorage.removeItem(AIK);tab==='me'?(shut(),render()):askAI(true);toast('金鑰已移除')};
 }
 async function shareAI(){
   const text=PROMPT+(aiTxt?'\n使用者補充：'+aiTxt:''),files=aiBlob?[new File([aiBlob],'food.jpg',{type:'image/jpeg'})]:[],data=files.length?{files,text}:{text};
@@ -515,16 +679,48 @@ async function shareAI(){
   sheet('傳給我的 AI App',`<ol style="padding-left:20px"><li>選 ChatGPT、Gemini 或 Claude，把照片傳過去。</li><li>問題已經複製好了，如果沒有自動帶入，就貼上再送出。</li><li>複製 AI 的整段回答，回來貼在下面。</li></ol><button class="btn ghost" id="s1">打開分享選單</button><button class="btn ghost" id="s2">再複製一次問題</button><label>AI 的回答<input id="an" autocomplete="off"></label><button class="btn" id="ok">讀取回答</button>`);
   $('#s1').onclick=()=>{if(navigator.canShare?.(data))navigator.share(data).catch(()=>{});else toast('這裡不能分享，請自己打開 AI App 上傳照片')};
   $('#s2').onclick=()=>navigator.clipboard?.writeText(text).then(()=>toast('已複製'),()=>toast('複製不了'));
-  $('#ok').onclick=()=>{const l=readAI($('#an').value);if(!l)return toast('看不懂這段回答，請複製完整的一段');l.length?pickAI(l):toast('AI 沒有找到食物')};
+  $('#ok').onclick=()=>{const l=readAI($('#an').value);if(!l)return toast('看不懂這段回答，請複製完整的一段');l.length?aiMeal(l):toast('AI 沒有找到食物')};
   if(await copy)toast('問題已複製');
 }
-function pickAI(l,title='AI 看到這些'){
-  let meal=mealNow();const on=l.map(()=>true);
-  sheet(title,`<div class="list" style="margin-top:12px">${l.map((f,i)=>`<label class="chk" style="margin:0"><input type="checkbox" data-ck="${i}" checked><span class="g">${esc(f.n)}<br><span class="mut sm">${f.sv?`約 ${fmt(f.sv)} g，`:''}蛋白質 ${fmt(f.p,1)} g</span></span><span class="v">${fmt(f.k)}</span></label>`).join('')}</div><div class="ctr" style="margin:14px 0"><span class="big" id="pk"></span> <span class="mut">kcal</span></div><div class="seg" id="ml" style="justify-content:center">${['早餐','午餐','晚餐','點心'].map((m,i)=>`<button data-m="${i}">${m}</button>`).join('')}</div><button class="btn" id="ok">吃掉</button><p class="mut sm">加入後，點那一筆可以改份量。</p>`);
-  const draw=()=>{$('#pk').textContent=fmt(l.reduce((a,f,i)=>a+(on[i]?f.k:0),0));$('#ok').disabled=!on.some(Boolean);$$('#ml button').forEach(b=>b.classList.toggle('on',+b.dataset.m===meal))};draw();
-  $$('[data-ck]').forEach(c=>c.onchange=()=>{on[+c.dataset.ck]=c.checked;draw()});$$('#ml button').forEach(b=>b.onclick=()=>{meal=+b.dataset.m;draw()});
-  $('#ok').onclick=()=>{const d=dayW(cur);let t=0;l.forEach((f,i)=>{if(!on[i])return;const e={id:uid(),up:Date.now(),n:f.n,m:meal,q:1,md:'sv',a:f.sv?`1 份，${fmt(f.sv)} g`:'1 份',src0:f};for(const[k]of N)e[k]=f[k];t+=f.k;d.foods.push(e)});save();shut();stay();toast(`已記下 ${fmt(t)} kcal`)};
-}
+/* ===== 餐點：一份餐點是一筆紀錄，食材放在 src0.parts（每樣都是一份裡的量），所以每天的加總只算一次 */
+const R2=v=>v==null?null:Math.round(v*100)/100,sumOf=(ps,n)=>ps.every(p=>p[n]==null)?null:R2(ps.reduce((a,p)=>a+(p[n]||0),0));
+const mealName=ps=>{const t=[...ps].sort((a,b)=>b.k-a.k).map(p=>p.n.replace(/[（(].*?[）)]/g,'').trim()||p.n);return(t.slice(0,2).join('、')+(t.length>2?` 等 ${t.length} 樣`:'')).slice(0,60)};
+const mkMeal=(n,parts,src)=>({n,u:'g',b:1,sv:null,...Object.fromEntries(N.map(([k])=>[k,sumOf(parts,k)])),src,parts});
+const scale=(p,x)=>({...p,sv:p.sv?R2(p.sv*x):null,...Object.fromEntries(N.map(([k])=>[k,p[k]==null?null:R2(p[k]*x)]))});
+function aiMeal(l){if(l.length===1)return portion(l[0]);portion(mkMeal(l.meal||mealName(l),l.map(f=>({n:f.n,sv:f.sv,...Object.fromEntries(N.map(([k])=>[k,f[k]]))})),'AI 估計'))}
+/* 看一樣食材，也能改份量或拿掉 */
+function partSheet(f,i,old,st){
+  const p=f.parts[i],back=ps=>portion(ps?mkMeal(f.n,ps,f.src):f,old,st);
+  sheet(p.n,`<div class="ctr" style="margin:14px 0"><span class="big" id="pk"></span> <span class="mut">kcal</span></div><div class="list" id="pn"></div><label>${p.sv?'這樣食材有幾 g':'這樣食材有幾份'}<input id="pg1" inputmode="decimal" value="${p.sv||1}"></label><button class="btn" id="ok">好</button>${f.parts.length>1?'<div class="ctr"><button class="del" id="rm">拿掉這樣食材</button></div>':''}`);
+  const x=()=>{const v=num($('#pg1').value);return v?v/(p.sv||1):0},draw=()=>{const q=scale(p,x());$('#pk').textContent=x()?fmt(q.k):'—';$('#ok').disabled=!x();$('#pn').innerHTML=N.slice(1).map(([k,l,u])=>`<div><span>${l}</span><span class="v">${fmt(q[k],1)}${q[k]==null?'':' '+u}</span></div>`).join('')};draw();
+  $('#pg1').oninput=draw;$('#ok').onclick=()=>x()===1?back():back(f.parts.map((y,j)=>j===i?scale(p,x()):y));if($('#rm'))$('#rm').onclick=()=>back(f.parts.filter((_,j)=>j!==i))}
+/* 合併：把同一餐的幾筆變成一筆。編號由原本幾筆算出來，兩台裝置各按一次也只會有一筆 */
+const bornAt=e=>parseInt(String(e.id).slice(0,-4),36)||0;
+function sameShot(k){const g=[];for(const e of day(k).foods){if(e.src0?.src!=='AI 估計'||e.src0.parts||e.solo)continue;const l=g.at(-1);if(l&&l[0].m===e.m&&Math.abs(bornAt(l.at(-1))-bornAt(e))<2e3)l.push(e);else g.push([e])}return g.filter(l=>l.length>1)}
+const gramsOf=e=>e.md==='g'?e.q:e.src0&&e.src0.b!==1&&e.src0.sv?R2(e.q*e.src0.sv):null;
+const partsOf=l=>l.flatMap(e=>e.src0?.parts?e.src0.parts.map(p=>scale(p,e.q)):[{id:e.id,n:e.n,sv:gramsOf(e),...Object.fromEntries(N.map(([k])=>[k,e[k]??null]))}]);
+function mergeFoods(k,ids,name){
+  const d=dayW(k),l=d.foods.filter(f=>ids.includes(f.id));if(l.length<2)return;const parts=partsOf(l),a=l[0];let h=7;for(const c of l.map(e=>e.id).sort().join())h=(h*31+c.charCodeAt(0))>>>0;
+  const id=String(a.id).slice(0,-4)+(h%1679616).toString(36).padStart(4,'0'),f=mkMeal(name||mealName(parts),parts,l.every(e=>e.src0?.src==='AI 估計')?'AI 估計':'');
+  const e={id,up:Date.now(),n:f.n,m:a.m,t:timeOf(a,k),q:1,md:'sv',a:`1 份，${parts.length} 樣食材`,src0:f};for(const[n]of N)e[n]=f[n];const pd=l.filter(x=>x.pr!=null);if(pd.length){e.pr=R2(pd.reduce((t,x)=>t+x.pr,0));const c=pd.find(x=>x.ct)?.ct;if(c)e.ct=c}
+  for(const x of l)gone(x.id);d.foods=d.foods.flatMap(x=>x.id===a.id?[e]:ids.includes(x.id)?[]:[x]);save();return e}
+function splitFood(k,old){
+  const d=dayW(k),l=old.src0.parts.map(p=>{const q=scale(p,old.q),{id,...f}=q,e={id:id||uid(),up:Date.now()+1,n:p.n,m:old.m,t:timeOf(old,k),q:1,md:'sv',a:q.sv?`1 份，${fmt(q.sv)} g`:'1 份',solo:1,src0:{...f,u:'g',b:q.sv||1,src:old.src0.src}};for(const[n]of N)e[n]=q[n];return e});if(old.pr!=null){l[0].pr=old.pr;if(old.ct)l[0].ct=old.ct}
+  gone(old.id);d.foods=d.foods.flatMap(x=>x.id===old.id?l:[x]);save()}
+function mergeSheet(pre){
+  const l=day(cur).foods,on=new Set(pre||[]);let typed=false;
+  sheet('合併成一餐',`<p class="mut" style="margin:4px 0 0">勾選同一餐的，會變成一筆，熱量不變。</p><div class="list" style="margin-top:12px">${l.map((f,i)=>`<label class="chk" style="margin:0"><input type="checkbox" data-ck="${i}" ${on.has(f.id)?'checked':''}><span class="g">${esc(f.n)}<br><span class="mut sm">${MEAL[f.m]}，${esc(f.a)}</span></span><span class="v">${fmt(f.k)}</span></label>`).join('')}</div><label>餐點名稱<input id="nm" maxlength="60" placeholder="例如：油雞飯"></label><button class="btn" id="ok"></button>`);
+  const pick=()=>l.filter(f=>on.has(f.id)),draw=()=>{const a=pick();if(!typed)$('#nm').value=a.length>1?mealName(partsOf(a)):'';$('#ok').disabled=a.length<2;$('#ok').textContent=a.length<2?'至少選兩筆':`合併 ${a.length} 筆，共 ${fmt(a.reduce((x,f)=>x+f.k,0))} kcal`};draw();
+  $('#nm').oninput=()=>typed=true;$('#nm').onfocus=()=>{if(!typed)$('#nm').select()};$$('[data-ck]').forEach(c=>c.onchange=()=>{const id=l[+c.dataset.ck].id;c.checked?on.add(id):on.delete(id);draw()});
+  $('#ok').onclick=()=>{const e=mergeFoods(cur,[...on],$('#nm').value.trim());shut();render();if(e)toast('已合併成一餐')}}
+const mergeBtns=k=>{const g=sameShot(k);return g.map((l,i)=>`<button class="lnk" data-mg="${i}" style="display:block;text-align:left">這 ${l.length} 樣是同一張照片，合併成一餐</button>`).join('')+(!g.length&&day(k).foods.length>1?'<button class="lnk" data-mg="-1">選幾筆合併成一餐</button>':'')};
+const bindMerge=()=>$$('[data-mg]').forEach(b=>b.onclick=()=>mergeSheet(sameShot(cur)[+b.dataset.mg]?.map(e=>e.id)));
+/* 複製前一天：每筆照原樣，餐點還是餐點 */
+function copyDay(){
+  const l=day(shift(cur,-1)).foods,on=l.map(()=>true);
+  sheet('前一天吃的',`<div class="list" style="margin-top:12px">${l.map((f,i)=>`<label class="chk" style="margin:0"><input type="checkbox" data-ck="${i}" checked><span class="g">${esc(f.n)}<br><span class="mut sm">${MEAL[f.m]}，${esc(f.a)}</span></span><span class="v">${fmt(f.k)}</span></label>`).join('')}</div><button class="btn" id="ok"></button>`);
+  const draw=()=>{const a=l.filter((_,i)=>on[i]);$('#ok').disabled=!a.length;$('#ok').textContent=`加入，共 ${fmt(a.reduce((x,f)=>x+f.k,0))} kcal`};draw();$$('[data-ck]').forEach(c=>c.onchange=()=>{on[+c.dataset.ck]=c.checked;draw()});
+  $('#ok').onclick=()=>{const d=dayW(cur),first=!d.foods.length;l.forEach((f,i)=>{if(on[i]){const{t,...e}=f;d.foods.push({...e,id:uid(),up:Date.now()})}});save();shut();stay(first);toast('已加入')}}
 
 /* ===== 手動輸入 */
 function manual(f,edit,msg){
@@ -548,37 +744,45 @@ function manual(f,edit,msg){
 
 /* ===== 份量 */
 const mealNow=()=>{const h=new Date().getHours();return h>=4&&h<10?0:h>=10&&h<15?1:h>=17&&h<21?2:3};
-function portion(f,old){
-  const byG=f.b!==1,hasSv=byG&&f.sv>0;let mode=old?old.md:hasSv||!byG?'sv':'g',meal=old?old.m:mealNow();
-  const isFav=()=>S.fav.some(x=>x.n===f.n&&x.k===f.k);
-  sheet(old?'修改紀錄':'吃了多少',`<div class="row"><b style="font-size:18px;overflow-wrap:anywhere">${esc(f.n)}</b><button class="lnk" id="fv" style="white-space:nowrap"></button></div>${f.src==='估計'?'<p class="mut sm" style="margin:2px 0 0">外食份量差很多，這是約略估計。</p>':''}
+function portion(f,old,st){
+  const byG=f.b!==1,hasSv=byG&&f.sv>0;let mode=st?st.md:old?old.md:hasSv||!byG?'sv':'g',meal=st?st.m:old?old.m:mealNow(),ps=f.parts;
+  const pay0=st||(old?{pr:old.pr,ct:old.ct}:lastPay(f.n)||{}),was=old?.pr!=null;let ct=pay0.ct||null;
+  let fv=st?st.fv:S.fav.find(x=>x.n===f.n&&x.k===f.k)||null;const cf=()=>ps?{...f,n:($('#nm').value.trim()||f.n).slice(0,60)}:f;
+  sheet(old?'修改紀錄':'吃了多少',`${ps?`<label style="margin-top:4px">餐點名稱<input id="nm" value="${esc(f.n)}" maxlength="60"></label>`:`<b style="font-size:16px;overflow-wrap:anywhere">${esc(f.n)}</b>`}${f.src==='AI 估計'?'<p class="mut sm" style="margin:4px 0 0">AI 估的份量會有誤差，請看一下數字。</p>':''}${f.src==='估計'?'<p class="mut sm" style="margin:2px 0 0">外食份量差很多，這是約略估計。</p>':''}
   ${hasSv?`<div class="seg" id="pm" style="margin-top:12px"><button data-p="sv">幾份（一份 ${fmt(f.sv,1)} ${f.u}）</button><button data-p="g">幾 ${f.u}</button></div>`:''}
-  <label><span id="pl"></span><input id="am" inputmode="decimal" value="${old?old.q:mode==='sv'?1:100}"></label><div class="seg" id="qk"></div>
-  <div class="ctr" style="margin:14px 0"><span class="big" id="pk"></span> <span class="mut">kcal</span><div class="mut" id="px"></div></div>
+  <label><span id="pl"></span><input id="am" inputmode="decimal" value="${st?st.q:old?old.q:mode==='sv'?1:100}"></label><div class="seg" id="qk"></div>
+  <div class="ctr" style="margin:14px 0"><span class="big" id="pk"></span> <span class="mut">kcal</span><div class="mut" id="px"></div></div>${ps?`<div class="row sm mut"><span>${ps.length} 樣食材</span><span>點一樣可以看細節或修改</span></div><div class="list" id="pt" style="margin-bottom:14px"></div>`:''}
   <div class="seg" id="ml" style="justify-content:center">${['早餐','午餐','晚餐','點心'].map((m,i)=>`<button data-m="${i}">${m}</button>`).join('')}</div>
-  <label>幾點吃的，可以不填<input type="time" id="tm" value="${old?timeOf(old,cur):cur===today()?hm(new Date()):''}"></label>
-  <button class="btn" id="ok">${old?'儲存':'吃掉'}</button>${old?'<div class="ctr"><button class="del" id="rm">刪除這筆</button></div>':''}`);
+  <div class="two"><label>價錢（元），可以不填<input id="pr" inputmode="decimal" autocomplete="off" value="${pay0.pr??''}"></label><label>幾點吃的，可以不填<input type="time" id="tm" value="${st?st.t:old?timeOf(old,cur):cur===today()?hm(new Date()):''}"></label></div><div class="seg" id="cg" style="margin-top:10px"></div>
+  <label class="chk" style="margin-top:16px"><input type="checkbox" id="fv" ${fv?'checked':''}>存成常吃，下次直接選</label>
+  <button class="btn" id="ok">${old?'儲存':'吃掉'}</button>${old?`<div class="${ps?'row':'ctr'}">${ps?'<button class="lnk" id="sp">拆成單獨的紀錄</button>':''}<button class="del" id="rm">刪除這筆</button></div>`:''}`);
   const mul=()=>{const q=num($('#am').value);return q?(mode==='sv'?q*(byG?f.sv/f.b:1):q/f.b):null};
-  const draw=()=>{const x=mul();$('#pk').textContent=x?fmt(f.k*x):'—';$('#px').textContent=x?`蛋白質 ${fmt(f.p==null?null:f.p*x,1)} g，碳水 ${fmt(f.c==null?null:f.c*x,1)} g，脂肪 ${fmt(f.f==null?null:f.f*x,1)} g`:'請填份量';$('#pl').textContent=mode==='sv'?'幾份':`幾 ${f.u}`;$('#ok').disabled=!x;$('#fv').textContent=isFav()?'已收藏':'收藏';
+  const draw=()=>{const x=mul();$('#pk').textContent=x?fmt(f.k*x):'—';$('#px').textContent=x?`蛋白質 ${fmt(f.p==null?null:f.p*x,1)} g，碳水 ${fmt(f.c==null?null:f.c*x,1)} g，脂肪 ${fmt(f.f==null?null:f.f*x,1)} g`:'請填份量';$('#pl').textContent=mode==='sv'?'幾份':`幾 ${f.u}`;$('#ok').disabled=!x;if(ps){$('#pt').innerHTML=ps.map((p,i)=>`<button data-pt="${i}"><span class="g">${esc(p.n)}${p.sv?`<br><span class="mut sm">約 ${fmt(p.sv*(x||1))} g</span>`:''}</span><span class="v">${fmt(p.k*(x||1))}</span><span class="mut">›</span></button>`).join('');$$('[data-pt]').forEach(b=>b.onclick=()=>partSheet(cf(),+b.dataset.pt,old,now()))}
     $$('#pm button').forEach(b=>b.classList.toggle('on',b.dataset.p===mode));$$('#ml button').forEach(b=>b.classList.toggle('on',+b.dataset.m===meal));
     $('#qk').innerHTML=(mode==='sv'?[.5,1,1.5,2]:[50,100,150,200]).map(v=>`<button data-v="${v}" class="${num($('#am').value)===v?'on':''}">${v}</button>`).join('');$$('#qk button').forEach(b=>b.onclick=()=>{$('#am').value=b.dataset.v;draw()})};
   $('#am').oninput=draw;$$('#pm button').forEach(b=>b.onclick=()=>{if(mode===b.dataset.p)return;const x=mul();mode=b.dataset.p;$('#am').value=x?+(mode==='g'?x*f.b:x*f.b/f.sv).toFixed(2):'';draw()});
   $$('#ml button').forEach(b=>b.onclick=()=>{meal=+b.dataset.m;draw()});
-  $('#fv').onclick=()=>{if(isFav()){S.fav=S.fav.filter(x=>!(x.n===f.n&&x.k===f.k));gone(favId(f))}else S.fav=[{...f,up:Date.now()},...S.fav];save();draw()};draw();
-  $('#ok').onclick=()=>{const x=mul(),q=num($('#am').value),e={id:old?old.id:uid(),up:Date.now(),n:f.n,m:meal,t:$('#tm').value||'',q,md:mode,a:mode==='sv'?`${q} 份${byG?`，${fmt(q*f.sv,1)} ${f.u}`:''}`:`${q} ${f.u}`,src0:f};for(const[k]of N)e[k]=f[k]==null?null:Math.round(f[k]*x*100)/100;e.k=e.k||0;
-    const d=dayW(cur);if(old)d.foods=d.foods.map(y=>y.id===old.id?e:y);else d.foods.push(e);save();shut();old?render():stay();if(!old)toast('已記下 '+fmt(e.k)+' kcal')};
+  /* 有填價錢才問分類 */
+  const drawC=()=>{const on=$('#pr').value.trim()!=='';$('#cg').innerHTML=on?cats().filter(c=>!c.del||c.id===ct).map(c=>`<button data-ct="${esc(c.id)}" class="${c.id===ct?'on':''}">${esc(c.n)}</button>`).join('')+'<button id="ca">＋ 新增</button>':'';$$('[data-ct]').forEach(b=>b.onclick=()=>{ct=ct===b.dataset.ct?null:b.dataset.ct;drawC()});if($('#ca'))$('#ca').onclick=()=>{const back={...now()};catSheet(null,k=>portion(back.f,old,{...back,ct:k}))}};
+  const now=()=>({f:cf(),q:$('#am').value,m:meal,t:$('#tm').value,fv,pr:$('#pr').value,ct,md:mode});$('#pr').oninput=drawC;drawC();
+  const unFav=()=>{S.fav=S.fav.filter(x=>favId(x)!==favId(fv));gone(favId(fv));fv=null},doFav=o=>{S.fav=[{...o,up:Date.now()+1},...S.fav.filter(x=>favId(x)!==favId(o))];fv=o};
+  $('#fv').onchange=e=>{if(e.target.checked)doFav(cf());else if(fv)unFav();save();toast(e.target.checked?'已存成常吃':'已從常吃移除')};draw();
+  $('#ok').onclick=()=>{const pt=$('#pr').value.trim(),pr=num(pt);if(pt&&(pr==null||pr>99999))return toast('價錢請填 0 到 99999 的數字');const x=mul(),q=num($('#am').value),f0=cf(),e={id:old?old.id:uid(),up:Date.now(),n:f0.n,m:meal,t:$('#tm').value||'',q,md:mode,a:ps?`${q} 份，${ps.length} 樣食材`:mode==='sv'?`${q} 份${byG?`，${fmt(q*f.sv,1)} ${f.u}`:''}`:`${q} ${f.u}`,src0:f0,...(old?.solo?{solo:1}:{}),...(pr==null?{}:{pr,...(ct?{ct}:{})})};if(fv&&favId(fv)!==favId(f0)){unFav();doFav(f0)}for(const[k]of N)e[k]=f[k]==null?null:Math.round(f[k]*x*100)/100;e.k=e.k||0;
+    const d=dayW(cur),first=!d.foods.length;if(old)d.foods=d.foods.map(y=>y.id===old.id?e:y);else d.foods.push(e);save();shut();old?render():stay(first);if(!old)toast('已記下 '+fmt(e.k)+' kcal')};
+  if($('#sp'))$('#sp').onclick=()=>{splitFood(cur,old);shut();render();toast('已拆開')};
   if(old)$('#rm').onclick=()=>{const d=dayW(cur);d.foods=d.foods.filter(y=>y.id!==old.id);gone(old.id);save();shut();render();toast('已刪除')};
 }
-const stay=()=>{if(tab==='cal')return render();tab='home';page=0;render();scrollTo(0,0)};
+const keepTab=()=>['cal','pay'].includes(tab);
+const stay=first=>{if(first&&cur===today())setTimeout(()=>{if(!D.open&&cur===today()&&day(cur).foods.length)fireSheet()},2200);if(keepTab())return render();tab='home';page=0;render();scrollTo(0,0)};
 function editFood(id){const e=day(cur).foods.find(x=>x.id===id);if(e)portion(e.src0,e)}
 
 /* ===== 運動、身體數據 */
 const EX=[['重量訓練',5],['快走',4.3],['慢跑',8],['騎腳踏車',6.8],['籃球',6.5],['足球',7],['棒球、壘球',5],['跳舞',6],['游泳',6],['伸展、瑜伽',2.5]];
-function exSheet(){
-  let i=0;sheet('運動',`<div class="seg" id="ek" style="margin-top:14px">${EX.map((e,j)=>`<button data-j="${j}">${e[0]}</button>`).join('')}</div><label>做了幾分鐘<input id="em" inputmode="numeric" value="60"></label><label>消耗熱量（kcal），可以自己改<input id="ec" inputmode="numeric"></label><p class="mut sm">依體重估算，只算比休息時多消耗的部分。</p><button class="btn" id="ok">加入</button>`);
-  const d=()=>{$$('#ek button').forEach(b=>b.classList.toggle('on',+b.dataset.j===i));$('#ec').value=Math.round((EX[i][1]-1)*S.profile.w*(num($('#em').value)||0)/60)};d();
-  $$('#ek button').forEach(b=>b.onclick=()=>{i=+b.dataset.j;d()});$('#em').oninput=d;
-  $('#ok').onclick=()=>{const m=num($('#em').value),k=num($('#ec').value);if(!m||m>1440)return toast('請填運動幾分鐘');if(k==null)return toast('請填消耗熱量');dayW(cur).ex.push({id:uid(),up:Date.now(),n:EX[i][0],min:m,k});save();shut();if(tab!=='cal')tab='home';render();toast('已記下運動')};
+function exSheet(sel){
+  let i=Number.isInteger(sel)?sel:0;sheet('運動',`<div class="seg" id="ek" style="margin-top:14px">${exs().map((e,j)=>`<button data-j="${j}">${esc(e[0])}</button>`).join('')}<button id="xa">＋ 新增</button></div><label>做了幾分鐘<input id="em" inputmode="numeric" value="60"></label><label>消耗熱量（kcal），可以自己改<input id="ec" inputmode="numeric"></label><p class="mut sm">依體重估算，只算比休息時多消耗的部分。</p><button class="btn" id="ok">加入</button>`);
+  const d=()=>{$$('#ek [data-j]').forEach(b=>b.classList.toggle('on',+b.dataset.j===i));$('#ec').value=Math.round((exs()[i][1]-1)*S.profile.w*(num($('#em').value)||0)/60)};d();
+  $('#xa').onclick=()=>exNew(()=>exSheet(exs().length-1));$$('#ek [data-j]').forEach(b=>b.onclick=()=>{i=+b.dataset.j;d()});$('#em').oninput=d;
+  $('#ok').onclick=()=>{const m=num($('#em').value),k=num($('#ec').value);if(!m||m>1440)return toast('請填運動幾分鐘');if(k==null)return toast('請填消耗熱量');dayW(cur).ex.push({id:uid(),up:Date.now(),n:exs()[i][0],min:m,k});save();shut();if(!keepTab())tab='home';render();toast('已記下運動')};
 }
 const BODY={w:['體重','kg',30,250],fat:['體脂率','%',3,60],mus:['肌肉率','%',10,90],vis:['內臟脂肪','級',1,60]};
 function logBody(k,v,d=today()){S.body[k]=[...S.body[k].filter(x=>x.d!==d),{d,v,up:Date.now()}].sort((a,b)=>a.d<b.d?-1:1);if(k==='w'||k==='fat')S.profile[k]=S.body[k].at(-1).v}
@@ -611,7 +815,7 @@ async function db(path,opt){const u=auth?.currentUser;if(!u||u.uid!==L?.uid)thro
 function sync(){if(!L||!fbOn())return Promise.resolve();return syncing||(syncing=doSync().finally(()=>{syncing=null}))}
 async function doSync(){
   clearTimeout(cTimer);say('同步中…');
-  try{await loadSDK();
+  try{await loadSDK();const ph=auth.currentUser?.uid===L.uid&&auth.currentUser.photoURL;if(ph&&/^https:/.test(ph)&&ph!==L.photo){L.photo=ph;keepL();$$('.av').forEach(e=>e.innerHTML=face());bindFace()}
     for(let i=0;i<4;i++){
       const t=await db('/t');let cloud=null;
       if(t&&t!==L.t){const c=await db('');cloud=c;const m=merge(S,JSON.parse(c.d));if(canon(m)!==canon(S)){S=m;seenP=JSON.stringify(S.profile);seenS=JSON.stringify(S.set);store();if(!D.open||!S.profile){shown=null;render()}else D.addEventListener('close',()=>render(),{once:true})}
@@ -635,7 +839,7 @@ async function signIn(){
 }
 const cloudCard=()=>!fbOn()?'<p class="mut sm">紀錄只存在這台裝置的瀏覽器。清除瀏覽資料或換手機前，記得先匯出。</p>':L?`<div class="list"><div><span class="g">${esc(L.email)}<br><span class="mut sm" id="cs">${esc(cState||'已登入')}</span></span><button class="lnk" id="cn">立刻同步</button></div></div><button class="btn ghost" id="ck1">檢查備份</button><div class="row" style="margin-top:12px"><button class="lnk" id="ci">重新登入或換帳號</button><button class="del" id="co">登出</button></div>`:'<p class="mut sm">登入一次，之後每次記錄都會自動備份，手機和電腦看到同一份。</p><button class="btn" id="ci">用 Google 登入</button>';
 /* 把雲端那份抓下來，一類一類和這台比 */
-const KINDS=[['食物紀錄',o=>Object.entries(o.days).flatMap(([k,d])=>d.foods.map(f=>[k,f])),'筆'],['喝水',o=>Object.entries(o.days).filter(([,d])=>d.water).map(([k,d])=>[k,d.water]),'天'],['運動',o=>Object.entries(o.days).flatMap(([k,d])=>d.ex.map(f=>[k,f])),'筆'],['每天的目標和活動量',o=>Object.entries(o.days).filter(([,d])=>d.goal).map(([k,d])=>[k,d.goal,d.gt,d.act||0]),'天'],['體重、體脂、肌肉、內臟脂肪',o=>Object.entries(o.body).flatMap(([k,a])=>a.map(x=>[k,x])),'筆'],['收藏',o=>o.fav,'樣'],['我的食物和條碼',o=>o.mine,'樣'],['身體資料和目標',o=>o.profile?[o.profile]:[],'份'],['設定',o=>[o.set],'份']];
+const KINDS=[['食物紀錄',o=>Object.entries(o.days).flatMap(([k,d])=>d.foods.map(f=>[k,f])),'筆'],['喝水',o=>Object.entries(o.days).filter(([,d])=>d.water).map(([k,d])=>[k,d.water]),'天'],['運動',o=>Object.entries(o.days).flatMap(([k,d])=>d.ex.map(f=>[k,f])),'筆'],['每天的目標和活動量',o=>Object.entries(o.days).filter(([,d])=>d.goal).map(([k,d])=>[k,d.goal,d.gt,d.act||0]),'天'],['體重、體脂、肌肉、內臟脂肪',o=>Object.entries(o.body).flatMap(([k,a])=>a.map(x=>[k,x])),'筆'],['常吃餐點',o=>o.fav,'樣'],['餐點裡的食材',o=>Object.entries(o.days).flatMap(([k,d])=>d.foods.flatMap(f=>(f.src0?.parts||[]).map(x=>[k,f.id,x]))),'樣'],['我的食物和條碼',o=>o.mine,'樣'],['身體資料和目標',o=>o.profile?[o.profile]:[],'份'],['價錢和花費分類',o=>Object.entries(o.days).flatMap(([k,d])=>d.foods.filter(f=>f.pr!=null).map(f=>[k,f.id,f.pr,f.ct||''])),'筆'],['自訂的類別',o=>[...(o.set.cats||[]),...(o.set.exl||[])],'樣'],['設定',o=>[o.set],'份']];
 async function checkBackup(){
   sheet('檢查備份','<p class="mut" id="cb">正在下載雲端那份來比對…</p>');const bad=t=>{if($('#cb'))$('#cb').textContent=t};
   try{await sync();const c=await db('');if(!$('#cb'))return;if(!c?.d)return bad('雲端還沒有備份，請按「立刻同步」。');
