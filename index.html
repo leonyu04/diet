@@ -257,7 +257,7 @@ function push_(sub, msg) {
 <dialog id="dlg" aria-label="視窗"></dialog><dialog id="T" aria-label="使用導覽"></dialog><div id="toast" role="status" popover="manual"></div>
 <script>
 'use strict';
-const VERSION='2.6.0';
+const VERSION='2.7.0';
 /* ===== 食物資料：FDA 每 100 克 [名稱,俗名,kcal,蛋白,碳水,脂肪,糖,纖維,鈉]；COMMON 一份 [名稱,克,kcal,蛋白,碳水,脂肪]，約略估計 */
 const FDA=/*FDA*/[]/*END*/;
 const COMMON=[["白飯 一碗",200,366,6.2,80,0.6],["白飯 半碗",100,183,3.1,40,0.3],["糙米飯 一碗",200,350,7.6,74,2.6],["五穀飯 一碗",200,350,8,72,3],["雞腿便當",650,880,38,100,35],["排骨便當",650,920,34,105,39],["控肉便當",650,950,30,102,46],["雞胸肉便當",550,600,45,72,14],["烤鯖魚便當",600,850,33,92,38],["滷肉飯 小碗",220,420,11,55,20],["雞肉飯",250,420,18,60,12],["炒飯 蛋炒飯",400,700,18,100,25],["咖哩雞飯",500,750,28,105,24],["牛肉燴飯",500,720,27,100,23],["牛肉麵",700,650,35,75,23],["陽春麵",450,350,11,62,6],["乾麵 麻醬麵",300,550,16,72,22],["炒麵",400,600,18,80,23],["鍋燒意麵",650,600,24,70,25],["水餃 10顆",200,450,18,50,20],["鍋貼 5顆",175,400,14,42,20],["小籠包 8顆",200,420,18,45,19],["肉圓",180,330,8,48,12],["蚵仔煎",300,500,13,58,24],["肉粽",200,400,11,55,15],["火雞肉飯",250,430,19,60,12],["滷味 一份",300,350,22,30,16],["鹽酥雞",200,560,30,32,34],["炸雞排",250,650,45,42,34],["漢堡 牛肉",180,450,22,38,23],["薯條 中",115,340,4,43,17],["披薩 一片",110,280,12,32,11],["蛋餅 原味",130,280,9,30,14],["鮪魚蛋餅",170,360,17,31,18],["蘿蔔糕 3片",180,270,6,38,10],["燒餅油條",130,430,10,50,21],["飯糰 傳統",220,480,12,70,17],["御飯糰 鮪魚",110,210,5,37,5],["火腿蛋三明治",130,300,12,31,14],["火腿蛋吐司",140,330,14,34,15],["饅頭",100,280,8,57,2],["肉包",100,240,9,34,8],["白吐司 一片",35,95,3,17,1.5],["地瓜 蒸",150,180,2,42,0.3],["茶葉蛋",55,75,7,0.8,5],["水煮蛋",55,78,7,0.6,5.3],["荷包蛋",55,105,7,0.6,8.3],["即食雞胸肉",100,115,24,2,1.3],["無糖豆漿 400ml",400,140,14,7,6.5],["含糖豆漿 400ml",400,230,13,32,6],["鮮奶 全脂 400ml",400,250,12.5,19,14],["低脂鮮奶 400ml",400,180,12.5,20,5.5],["乳清蛋白 一匙",30,120,24,3,1.8],["花生醬 一匙",16,95,4,3,8],["燕麥片 40g",40,155,5,27,3],["香蕉 一根",100,85,1.5,22,0.1],["蘋果 一顆",200,105,0.4,28,0.2],["珍珠奶茶 全糖 700ml",700,650,6,115,18],["珍珠奶茶 半糖 700ml",700,560,6,93,18],["珍珠鮮奶茶 微糖 700ml",700,450,9,72,14],["紅茶拿鐵 無糖 500ml",500,190,9,15,10],["綠茶 無糖 700ml",700,0,0,0,0],["拿鐵 中杯",360,180,9.5,14,9.5],["美式咖啡",360,10,0.5,1.5,0],["可樂 330ml",330,139,0,35,0],["運動飲料 580ml",580,145,0,36,0],["啤酒 330ml",330,140,1.2,11,0],["堅果 一把",30,180,5,7,15.5],["泡麵 一包",90,420,9,55,21],["雞胸沙拉",300,300,28,15,14]];
@@ -1273,13 +1273,21 @@ async function lookup(c){
 /* ===== 問 AI：用自己的 Gemini 金鑰（只存在這台），或把照片傳給自己登入的 AI App 再貼回答案 */
 const AIK='cookieDiet.ai',AIL=['gemini-3.5-flash-lite','gemini-3.6-flash','gemini-3.8-flash','gemini-3.5-flash-lite'];
 const aiKey=()=>{try{return localStorage.getItem(AIK)||''}catch(e){return''}};
-const PROMPT='你是熟悉台灣飲食的營養師。請辨識照片或文字裡的每一樣食物，估計實際份量和營養。只回答一個 JSON，不要其他文字，格式：{"meal":"這整份餐點常見的繁體中文名稱，例如油雞飯","kind":"這份餐點主要是哪一類，從 rice飯 noodle麵 soup湯或鍋 bento便當 bread麵包三明治蛋餅 meat肉或海鮮 egg蛋 veg青菜沙拉 fruit水果 sweet甜點 drink飲料 boba珍珠奶茶 shake蛋白飲 plate其他 選一個英文","eaten":這一份實際吃掉的比例，0 到 1，沒有特別說就填 1,"items":[{"name":"繁體中文名稱","grams":數字,"kcal":數字,"protein":數字,"carbs":數字,"fat":數字,"sugar":數字,"fiber":數字,"sodium_mg":數字}]}。數值是那一樣食物整份的總量，不是每 100 克。如果使用者說只吃一部分，例如吃一半、剩三分之一，items 仍然填整份的數字，只在 eaten 填吃掉的比例，不要自己先減；只有其中一樣沒吃完時，eaten 填 1，那一樣直接填吃掉的量。不是食物就回答 {"meal":"","items":[]}。';
+const PROMPT='你是熟悉台灣飲食的營養師。請辨識照片或文字裡的每一樣食物，估計實際份量和營養。每一樣都照這個順序估：先數有幾個（count，碗、杯、片、顆都算一個，數不出來填 1）；再估一個的可食部分有幾克（unit_g，用餐具、手、包裝或台灣常見的份量當比例尺）；最後填這種食物每 100 克的營養（per100）。per100 用台灣食品成分資料或一般常見的平均值，烹調後的狀態，不要取偏高或偏低的極端值；總熱量由程式去乘，不用你算。照片裡有營養標示，就照標示換算成每 100 克，from 填 label；使用者寫了克數、毫升或熱量，就以他寫的為準；其他 from 都填 guess，不要說你查過資料。per100 的 kcal 要接近 protein×4＋carbs×4＋fat×9。name 用最常見的繁體中文名稱，看得到品牌就寫在前面，不要寫數量、大小和括號。只回答一個 JSON，不要其他文字，格式：{"meal":"這整份餐點常見的繁體中文名稱，例如油雞飯","kind":"這份餐點主要是哪一類，從 rice飯 noodle麵 soup湯或鍋 bento便當 bread麵包三明治蛋餅 meat肉或海鮮 egg蛋 veg青菜沙拉 fruit水果 sweet甜點 drink飲料 boba珍珠奶茶 shake蛋白飲 plate其他 選一個英文","eaten":這一份實際吃掉的比例，0 到 1，沒有特別說就填 1,"items":[{"name":"名稱","count":數字,"unit_g":數字,"from":"label 或 guess","per100":{"kcal":數字,"protein":數字,"carbs":數字,"fat":數字,"sugar":數字,"fiber":數字,"sodium_mg":數字}}]}。如果使用者說只吃一部分，例如吃一半、剩三分之一，count 仍然填整份的數量，只在 eaten 填吃掉的比例，不要自己先減；只有其中一樣沒吃完時，eaten 填 1，那一樣的 count 直接填吃掉的量。不是食物就回答 {"meal":"","items":[]}。';
+/* 傳給能上網的 AI App 時多這一句：免費金鑰不能用 Google 搜尋，但 App 可以 */
+const PWEB='\n你可以上網的話，先查品牌官網、店家或包裝的營養標示，查到就照著填，from 填 web；查不到再估計。';
 const shrink=async f=>{const b=await createImageBitmap(f),k=Math.min(1,1024/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.8))};
 const b64=b=>new Promise((y,n)=>{const r=new FileReader;r.onload=()=>y(r.result.split(',')[1]);r.onerror=n;r.readAsDataURL(b)});
+/* 熱量和三大營養素對不起來就用營養素算（蛋白 4、碳水 4、脂肪 9，纖維可以少算 2）。酒的熱量來自酒精，不改 */
+function fixK(q,n){if(q.k==null||q.p==null||q.c==null||q.f==null||/酒|啤|威士忌|高粱|清酒/.test(n||''))return q.k;const e=q.p*4+q.c*4+q.f*9,t=Math.max(15,e*.15);return e>0&&(q.k>e+t||q.k<e-(q.fi||0)*2-t)?e:q.k}
 function readAI(t){
   const i=t.indexOf('{'),j=t.lastIndexOf('}');let o;try{o=JSON.parse(t.slice(i,j+1))}catch(e){return null}if(!Array.isArray(o.items))return null;
   const g=(v,m)=>{v=num(v);return v!=null&&v<=m?v:null};
-  const l=o.items.slice(0,20).map(x=>{const w=g(x.grams,5000);return{n:String(x.name||'').slice(0,60),u:'g',b:w||1,sv:w||null,k:g(x.kcal,6000),p:g(x.protein,500),c:g(x.carbs,900),f:g(x.fat,500),s:g(x.sugar,900),fi:g(x.fiber,300),na:g(x.sodium_mg,30000),src:'AI 估計'}}).filter(f=>f.n&&f.k!=null);l.meal=String(o.meal||'').trim().slice(0,60);const c=String(o.kind||'').match(/[a-z]+/)?.[0];if(KNAME[c])l.ic=c;const w=+o.eaten;if(w>0&&w<.995)l.eat=Math.round(w*1000)/1000;return l}
+  const l=o.items.slice(0,20).map(x=>{const h=x.per100,ct=h?g(x.count,200)||1:null,ug=h?g(x.unit_g,5000):null,w=h?ug&&g(ct*ug,10000):g(x.grams,5000),v=h||x,fr={label:'label',web:'web'}[x.from];
+    let q={k:g(v.kcal,6000),p:g(v.protein,900),c:g(v.carbs,900),f:g(v.fat,900),s:g(v.sugar,900),fi:g(v.fiber,300),na:g(v.sodium_mg,40000)};if(h){if(!w)return{};const t=(q.p||0)+(q.c||0)+(q.f||0);
+      /* 每 100 克不可能超過 100 克的營養、900 大卡：代表它填成整份的總量了 */
+      const m=t>105||q.k>920?1:w/100;for(const k in q)if(q[k]!=null)q[k]*=m}
+    if(!fr)q.k=fixK(q,x.name);for(const k in q)q[k]=R2(q[k]);return{n:String(x.name||'').slice(0,60),u:'g',b:w||1,sv:w||null,...q,src:'AI 估計',...(h?{ct,ug}:{}),...(fr?{fr}:{})}}).filter(f=>f.n&&f.k!=null);l.meal=String(o.meal||'').trim().slice(0,60);const c=String(o.kind||'').match(/[a-z]+/)?.[0];if(KNAME[c])l.ic=c;const w=+o.eaten;if(w>0&&w<.995)l.eat=Math.round(w*1000)/1000;return l}
 /* AI 用量：Google 不提供查剩餘次數的方法，所以自己數（只算這台裝置）。上限先用網友實測值，真的碰到上限時改用 Google 回報的數字。
    每日次數在美國太平洋時間午夜重置，按模型分開算 */
 const AIU='cookieDiet.aiUse',AIN={'gemini-3.5-flash-lite':['3.5 Flash-Lite','主要用這個',500],'gemini-3.6-flash':['3.6 Flash','備用',20],'gemini-3.8-flash':['3.8 Flash','備用',20]};
@@ -1302,7 +1310,7 @@ function askOne(m,parts,on,think=true,rd=readAI){let x,sent=false;const p=new Pr
     if(/API_KEY|API key/i.test(x.responseText)||c===401||c===403)return n({why:'key',code:c});
     if(c===400&&think){const o=askOne(m,parts,on,false,rd);x=o.x;return o.p.then(y,n)}n({why:c!==429?'busy':aiFull(m,x.responseText)?'quota':'fast',code:c})};
   x.onerror=()=>n({why:'net'});x.onabort=()=>n({why:'stop'});
-  x.send(JSON.stringify({contents:[{parts}],generationConfig:{responseMimeType:'application/json',...(think?{thinkingConfig:{thinkingLevel:m.includes('3.8')?'low':'minimal'}}:{})}}))});return{p,stop:()=>x.abort(),get x(){return x}}}
+  x.send(JSON.stringify({contents:[{parts}],generationConfig:{responseMimeType:'application/json',...(think?{thinkingConfig:{thinkingLevel:rd===readAI||m.includes('3.8')?'low':'minimal'}}:{})}}))});return{p,stop:()=>x.abort(),get x(){return x}}}
 /* 先問最快的；失敗就馬上換下一個，10 秒還沒開始回答就多問一個，誰先答完用誰。開始回答後不會中斷，全部最多 2 分鐘 */
 async function gemini(blob,txt,stop,say,ask=PROMPT,rd=readAI){
   const parts=[{text:ask+(txt?'\n使用者補充：'+txt:'')}];if(blob)parts.push({inline_data:{mime_type:'image/jpeg',data:await b64(blob)}});if(stop.aborted)throw{why:'stop'};
@@ -1316,7 +1324,7 @@ async function gemini(blob,txt,stop,say,ask=PROMPT,rd=readAI){
       o.p.then(l=>end(y,l),e=>{if(over)return;live.delete(o);if(talk===k)talk=null;if(e.why==='key')return end(n,e);if(i<AIM.length&&talk===null)e.why==='busy'?setTimeout(next,1200):next();else if(!live.size)end(n,e)})};
     if(!AIM.length)return end(n,{why:'quota'});next()})}
 let aiBlob=null,aiTxt='';
-function askAI(keep,go1){
+function askAI(keep,go1,go1f){
   if(!keep){aiBlob=null;aiTxt=''}const has=!!aiKey();
   sheet(tt('ai'),`<div class="two"><button class="btn ghost" id="a1">拍照</button><button class="btn ghost" id="a2">選照片</button></div><input type="file" id="f1" accept="image/*" capture="environment" hidden><input type="file" id="f2" accept="image/*" hidden><div id="pv"></div>
   <label>補充說明，或只打字也可以<input id="at" value="${esc(aiTxt)}" placeholder="例如：滷肉飯小碗加一顆滷蛋" maxlength="300"></label>
@@ -1324,7 +1332,7 @@ function askAI(keep,go1){
   uiAI=true;const pic=()=>{$('#pv').innerHTML='';if(aiBlob){const i=new Image;i.src=URL.createObjectURL(aiBlob);i.alt='要辨識的照片';i.style.cssText='width:100%;max-height:260px;object-fit:cover;border-radius:14px;margin-top:14px;display:block';$('#pv').append(i)}};pic();
   $('#a1').onclick=()=>$('#f1').click();$('#a2').onclick=()=>$('#f2').click();$('#at').oninput=e=>aiTxt=e.target.value.trim();
   $('#f1').onchange=$('#f2').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{aiBlob=await shrink(f);pic()}catch(_){toast('這張照片打不開，換一張試試')}};
-  if(go1){const e=$(go1);go1==='#at'?e.focus():e.click()}
+  if(go1&&go1!=='#go'){const e=$(go1);go1==='#at'?e.focus():e.click()}
   const need=()=>{if(aiBlob||aiTxt)return true;toast('請先放照片或打字')};
   $('#ks').onclick=keySheet;$('#sh').onclick=()=>need()&&shareAI();
   if(has)$('#go').onclick=async()=>{
@@ -1336,9 +1344,10 @@ function askAI(keep,go1){
       const h=L.map((t,i)=>`<li class="${i<n?'ok':i===n?'now':''}">${esc(t)}</li>`).join('');if($('#as').innerHTML!==h)$('#as').innerHTML=h};
     const say=e=>{if('up'in e)up=e.up;if(e.sent)n=Math.max(n,1);if(e.swap){swap=e.swap;n=Math.min(n,1);seen=[]}if(e.text){n=2;seen=[...e.text.matchAll(/"name"\s*:\s*"([^"]{1,60})"/g)].map(x=>x[1])}draw()};
     $('#as').hidden=false;$('#sh').hidden=$('#ks').hidden=true;$('#ks').style.display='none';msg(tt('aiW'));draw();const iv=setInterval(draw,1000);D.addEventListener('close',()=>st.abort(),{once:true});
-    try{const l=await gemini(aiBlob,aiTxt,st.signal,say);if(here()){if(l.length)return aiMeal(l);msg('沒有看到食物，換一張或加上說明試試。')}}
+    try{const qk=await askKey(),old=!go1f&&aiSeen(qk),l=old||await gemini(aiBlob,aiTxt,st.signal,say,PROMPT+aiKnown());if(here()){if(l.length){if(!old)aiKeep(qk,l);return aiMeal(l,old?1:0)}msg('沒有看到食物，換一張或加上說明試試。')}}
     catch(e){msg(({key:'金鑰不能用，請檢查或換一把。',quota:`今天的免費次數用完了，${resetAt()} 恢復。可以先改用「傳給我的 AI App」。`,fast:'問得太快了，等一分鐘再試。',read:'AI 的回答看不懂，請再試一次。',busy:'Google 的 AI 現在很忙，請稍後再試，或改用「傳給我的 AI App」。',slow:'等了 2 分鐘還沒有答案，請再試一次，或改用「傳給我的 AI App」。',stop:'已取消。'}[e.why]||'連不上，請檢查網路。')+(e.code?`（代碼 ${e.code}，${sec()} 秒）`:''))}
     finally{clearInterval(iv);g.stop=null;if(g.isConnected){hold=false;g.textContent='辨識';$('#as').hidden=true;$('#sh').hidden=$('#ks').hidden=false;$('#ks').style.display='block'}}};
+  if(go1==='#go'&&has)$('#go').click();
 }
 function keySheet(){
   const has=!!aiKey();sheet('Gemini 金鑰',`<p>用你自己的 Google 帳號免費申請：</p><ol style="padding-left:20px;margin:0"><li>打開 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--acc)">Google AI Studio</a>，確認是你自己的帳號。</li><li>按 Create API key，複製那串金鑰。</li><li>貼在下面。</li></ol><label>金鑰<input id="ak" type="password" autocomplete="off" placeholder="${has?'已設定，貼新的可以更換':''}"></label><p class="mut sm">金鑰只存在這台裝置，不會同步，也不會放進備份。不要貼給別人。免費版傳的照片和文字，Google 可能拿去改進產品。</p><button class="btn" id="ok">儲存</button>${has?'<div class="ctr"><button class="del" id="rm">移除金鑰</button></div>':''}`);
@@ -1346,7 +1355,7 @@ function keySheet(){
   if(has)$('#rm').onclick=()=>{localStorage.removeItem(AIK);tab==='me'?(shut(),render()):askAI(true);toast('金鑰已移除')};
 }
 async function shareAI(){
-  const text=PROMPT+(aiTxt?'\n使用者補充：'+aiTxt:''),files=aiBlob?[new File([aiBlob],'food.jpg',{type:'image/jpeg'})]:[],data=files.length?{files,text}:{text};
+  const text=PROMPT+PWEB+aiKnown()+(aiTxt?'\n使用者補充：'+aiTxt:''),files=aiBlob?[new File([aiBlob],'food.jpg',{type:'image/jpeg'})]:[],data=files.length?{files,text}:{text};
   const copy=navigator.clipboard?.writeText(text).then(()=>true,()=>false);
   sheet('傳給我的 AI App',`<ol style="padding-left:20px"><li>選 ChatGPT、Gemini 或 Claude，把照片傳過去。</li><li>問題已經複製好了，如果沒有自動帶入，就貼上再送出。</li><li>複製 AI 的整段回答，回來貼在下面。</li></ol><button class="btn ghost" id="s1">打開分享選單</button><button class="btn ghost" id="s2">再複製一次問題</button><label>AI 的回答<input id="an" autocomplete="off"></label><button class="btn" id="ok">讀取回答</button>`);
   $('#s1').onclick=()=>{if(navigator.canShare?.(data))navigator.share(data).catch(()=>{});else toast('這裡不能分享，請自己打開 AI App 上傳照片')};
@@ -1358,8 +1367,31 @@ async function shareAI(){
 const R2=v=>v==null?null:Math.round(v*100)/100,sumOf=(ps,n)=>ps.every(p=>p[n]==null)?null:R2(ps.reduce((a,p)=>a+(p[n]||0),0));
 const mealName=ps=>{const t=[...ps].sort((a,b)=>b.k-a.k).map(p=>p.n.replace(/[（(].*?[）)]/g,'').trim()||p.n);return(t.slice(0,2).join('、')+(t.length>2?` 等 ${t.length} 樣`:'')).slice(0,60)};
 const mkMeal=(n,parts,src)=>({n,u:'g',b:1,sv:null,...Object.fromEntries(N.map(([k])=>[k,sumOf(parts,k)])),src,parts});
-const scale=(p,x)=>({...p,sv:p.sv?R2(p.sv*x):null,...Object.fromEntries(N.map(([k])=>[k,p[k]==null?null:R2(p[k]*x)]))});
-function aiMeal(l){const id=uid(),go=f=>portion(f,null,l.eat?{f,q:l.eat,m:mealNow(),t:cur===today()?hm(new Date()):'',pr:lastPay(f.n)?.pr??'',ct:lastPay(f.n)?.ct,md:'sv',fv:null}:null,id);const ic=l.ic?{ic:l.ic}:{};if(l.length===1)return go({...l[0],...ic});go({...mkMeal(l.meal||mealName(l),l.map(f=>({n:f.n,sv:f.sv,...Object.fromEntries(N.map(([k])=>[k,f[k]]))})),'AI 估計'),...ic})}
+const scale=(p,x)=>({...p,sv:p.sv?R2(p.sv*x):null,...(p.ct?{ct:R2(p.ct*x)}:{}),...Object.fromEntries(N.map(([k])=>[k,p[k]==null?null:R2(p[k]*x)]))});
+/* ===== 同一樣食物不亂跳：記過的沿用上次每 100 克的數值和一個的克重；包裝標示、網路查到的一定用新的 */
+const nameK=n=>norm(n).replace(/[（(].*?[）)]/g,''),PF=N.map(([k])=>k);
+function pastFood(n){const K=nameK(n);if(!K)return null;const per=(o,w)=>Object.fromEntries(PF.map(k=>[k,o[k]==null?null:o[k]/w*100]));
+  const m=S.mine.find(f=>nameK(f.n)===K&&f.b>1&&f.k!=null);if(m)return{q:per(m,m.b),mine:1};
+  for(const k of Object.keys(S.days).sort().reverse())for(const e of[...day(k).foods].reverse()){const o=e.src0;if(o?.src!=='AI 估計')continue;const x=(o.parts||[{...o,sv:o.b>1?o.b:null}]).find(p=>p.sv>0&&p.k!=null&&nameK(p.n)===K);if(x)return{q:per(x,x.sv),ug:x.ug,d:k}}
+  return null}
+/* 食藥署資料裡名字一樣、熱量也接近（差 25% 內）才用，免得把生的當成熟的 */
+const refFood=(n,k)=>{const K=nameK(n),a=FDA.find(a=>norm(a[0])===K||String(a[1]||'').split(/[,，、;；]/).some(x=>x&&norm(x)===K));return a&&a[2]>0&&Math.abs(a[2]-k)/a[2]<=.25?fdaF(a):null};
+const saidG=()=>/\d\s*(g|克|公克|ml|毫升|cc|kcal|大卡|卡)/i.test(aiTxt);
+function steady(l){let from=null;const r=l.map(f=>{if(f.fr||!(f.sv>0)||/\d\s*(kcal|大卡|卡)/i.test(aiTxt))return f;const p=pastFood(f.n),set=(q,w,o)=>({...f,b:w,sv:w,...Object.fromEntries(PF.map(k=>[k,q[k]==null?f[k]==null?null:R2(f[k]/f.sv*w):R2(q[k]*w/100)])),...o});
+    if(p){const ug=p.ug&&f.ct&&!saidG()?p.ug:f.ug,w=f.ct&&ug?R2(f.ct*ug):f.sv,x=set(p.q,w,{ug,fr:p.mine?'mine':'past'});if(Math.abs(x.k-f.k)>=Math.max(5,f.k*.03))from=from||{d:p.d||'',mine:p.mine};return x}
+    const a=refFood(f.n,f.k/f.sv*100);return a?set(a,f.sv,{fr:'fda'}):f});return{l:r,from}}
+/* 以前 AI 記過的名稱給它參考，同一樣東西才會叫同一個名字 */
+function aiKnown(){const a=new Set(S.mine.slice(0,15).map(f=>f.n));for(const k of Object.keys(S.days).sort().reverse().slice(0,60)){for(const e of day(k).foods)if(e.src0?.src==='AI 估計')for(const p of e.src0.parts||[e.src0])a.add(p.n);if(a.size>=40)break}
+  return a.size?'\n使用者以前記過這些食物，如果是同一樣東西，name 就用一模一樣的名稱，不是就不用管：'+[...a].slice(0,40).map(n=>String(n).replace(/[\n"]/g,' ')).join('、'):''}
+/* 同一張照片、同一句話問過，直接用上次的答案，也不花額度。只存這台，最多 30 筆 */
+const AQK='cookieDiet.aiq',aqAll=()=>{try{const a=JSON.parse(localStorage.getItem(AQK));return Array.isArray(a)?a:[]}catch(e){return[]}};
+async function askKey(){let h='';if(aiBlob)try{h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await aiBlob.arrayBuffer()))].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return''}return h+'|'+norm(aiTxt)}
+function aiSeen(k){const x=k&&aqAll().find(a=>a.k===k);return x?Object.assign(x.l.map(f=>({...f})),x.o):null}
+function aiKeep(k,l){if(!k)return;const{meal,ic,eat}=l;try{localStorage.setItem(AQK,JSON.stringify([{k,l:[...l],o:{meal,ic,eat}},...aqAll().filter(a=>a.k!==k)].slice(0,30)))}catch(e){}}
+const bare=({alt,note,again,...f})=>f;
+function aiMeal(l,again){const id=uid(),ic=l.ic?{ic:l.ic}:{},mk=a=>a.length===1?{...a[0],...ic}:{...mkMeal(l.meal||mealName(a),a.map(f=>({n:f.n,sv:f.sv,...(f.ct?{ct:f.ct,ug:f.ug}:{}),...(f.fr?{fr:f.fr}:{}),...Object.fromEntries(N.map(([k])=>[k,f[k]]))})),'AI 估計'),...ic};
+  const z=steady(l),f=mk(z.l);if(z.from){f.alt=mk(l);f.note=z.from.mine?'用你存過的數值':`沿用 ${md(z.from.d)} 記過的數值`}if(again)f.note=(f.note?f.note+'；':'')+'和上次問的一樣，沒有重問';if(again)f.again=1;
+  portion(f,null,l.eat?{f,q:l.eat,m:mealNow(),t:cur===today()?hm(new Date()):'',pr:lastPay(f.n)?.pr??'',ct:lastPay(f.n)?.ct,md:'sv',fv:null}:null,id)}
 /* AI 辨識完先暫存在這台，存好或丟掉才會消失，跳出去也不用重問 */
 const DRK='cookieDiet.draft';
 const drafts=()=>{try{const a=JSON.parse(localStorage.getItem(DRK));return Array.isArray(a)?a.filter(x=>x?.id&&x.f?.n):[]}catch(e){return[]}};
@@ -1424,12 +1456,16 @@ function manual(f,edit,msg){
 
 /* ===== 份量 */
 const mealNow=()=>{const h=new Date().getHours();return h>=4&&h<10?0:h>=10&&h<15?1:h>=17&&h<21?2:3};
+/* 讓他看得到 AI 猜幾個、一個幾克、每 100 克幾大卡 */
+const FRN={label:'照包裝標示',web:'網路查到的',past:'沿用上次',mine:'用你存過的',fda:'食藥署資料'};
+const gTxt=p=>p.ct&&p.ug&&p.ct!==1?`${fmt(p.ct,1)} × ${fmt(p.ug)} g`:`${fmt(p.sv)} g`,per100=p=>p.sv>0?`每 100 g ${fmt(p.k/p.sv*100)} kcal`:'';
+const aiHow=f=>`${!f.parts&&f.sv>0?`<p class="sm" style="margin:6px 0 0" id="hw">${gTxt(f)}，${per100(f)}${f.fr&&!(f.note&&f.alt)?`，${FRN[f.fr]}`:''}</p>`:''}${f.note?`<p class="mut sm" style="margin:4px 0 0" id="hn">${esc(f.note)}。${f.alt?` <button class="lnk" id="al" style="padding:0">改用這次估的 ${fmt(f.alt.k)} kcal</button>`:''}${f.again?' <button class="lnk" id="ag" style="padding:0">重新問</button>':''}</p>`:''}`;
 function portion(f,old,st,did){
   if(f.shk)return shakeSheet(f,old);if(old?.ls&&leftOf(old.ls))return leftSheet(leftOf(old.ls),old);
   const byG=f.b!==1,hasSv=byG&&f.sv>0;let mode=st?st.md:old?old.md:hasSv||!byG?'sv':'g',meal=st?st.m:old?old.m:mealNow(),ps=f.parts;
   const pay0=st||(old?{pr:old.pr,ct:old.ct}:shows('pay')&&lastPay(f.n)||{}),was=old?.pr!=null;let ct=pay0.ct||null;
   let fv=st?st.fv:S.fav.find(x=>x.n===f.n&&x.k===f.k)||null;const cf=()=>ps?{...f,n:($('#nm').value.trim()||f.n).slice(0,60)}:f;
-  sheet(tt(old?'edit':'much'),`<div style="display:flex;gap:12px;align-items:center;margin-top:6px"><button id="ib" aria-label="換插圖" style="flex:none;text-align:center;line-height:1.2"><span id="ig" style="display:block;width:56px;height:56px">${art(kindOf(f))}</span><span class="sm" style="color:var(--acc);font-weight:700">換圖</span></button><div style="flex:1;min-width:0">${ps?`<label style="margin:0">餐點名稱<input id="nm" value="${esc(f.n)}" maxlength="60"></label>`:`<b style="font-size:16px;overflow-wrap:anywhere">${esc(f.n)}</b>`}</div></div><div id="ip" class="ipk" hidden></div>${f.src==='AI 估計'?`<p class="mut sm" style="margin:4px 0 0">${tt('aiN2')}</p>`:''}${f.src==='估計'?'<p class="mut sm" style="margin:2px 0 0">外食份量差很多，這是約略估計。</p>':''}
+  sheet(tt(old?'edit':'much'),`<div style="display:flex;gap:12px;align-items:center;margin-top:6px"><button id="ib" aria-label="換插圖" style="flex:none;text-align:center;line-height:1.2"><span id="ig" style="display:block;width:56px;height:56px">${art(kindOf(f))}</span><span class="sm" style="color:var(--acc);font-weight:700">換圖</span></button><div style="flex:1;min-width:0">${ps?`<label style="margin:0">餐點名稱<input id="nm" value="${esc(f.n)}" maxlength="60"></label>`:`<b style="font-size:16px;overflow-wrap:anywhere">${esc(f.n)}</b>`}</div></div><div id="ip" class="ipk" hidden></div>${f.src==='AI 估計'?`<p class="mut sm" style="margin:4px 0 0">${tt('aiN2')} <a class="lnk" style="padding:0;text-decoration:none;white-space:nowrap" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=${encodeURIComponent(f.n+' 熱量 營養標示')}">上網查標示 ›</a></p>${aiHow(f)}`:''}${f.src==='估計'?'<p class="mut sm" style="margin:2px 0 0">外食份量差很多，這是約略估計。</p>':''}
   ${hasSv?`<div class="seg" id="pm" style="margin-top:12px"><button data-p="sv">幾份（一份 ${fmt(f.sv,1)} ${f.u}）</button><button data-p="g">幾 ${f.u}</button></div>`:''}
   <label><span id="pl"></span><input id="am" inputmode="decimal" value="${st?st.q:old?old.q:mode==='sv'?1:100}"></label><div class="seg" id="qk"></div>
   <div class="ctr" style="margin:14px 0"><span class="big" id="pk"></span> <span class="mut">kcal</span><div class="mut" id="px"></div><div class="lim over sm" id="pw" role="status" hidden></div></div>${old?whyCard(old):''}${ps?`<div class="row sm mut"><span>${ps.length} 樣食材</span><span>點一樣可以看細節或修改</span></div><div class="list" id="pt" style="margin-bottom:14px"></div>`:''}
@@ -1438,6 +1474,7 @@ function portion(f,old,st,did){
   <div id="lvw" hidden><label class="chk" style="margin-top:14px;background:#dbe6d3;border-radius:12px;padding:10px 12px"><input type="checkbox" id="lv" ${st?.lv?'checked':''}><span id="lvt"></span></label><p class="mut sm" id="lvp" style="margin:6px 0 0"></p></div>
   <label class="chk" style="margin-top:16px"><input type="checkbox" id="fv" ${fv?'checked':''}>存成常吃，下次直接選</label>
   <button class="btn" id="ok">${old?'儲存':tt('bEat')}</button>${old?`<div class="${ps?'row':'ctr'}">${ps?'<button class="lnk" id="sp">拆成單獨的紀錄</button>':''}<button class="del" id="rm">刪除這筆</button></div>`:''}`);
+  if($('#al'))$('#al').onclick=()=>portion({...f.alt},old,{...now(),f:f.alt},did);if($('#ag'))$('#ag').onclick=()=>{if(did)dropDraft(did);askAI(true,'#go',1)};
   $('#ib').onclick=()=>{const I=$('#ip');I.hidden=!I.hidden;if(I.hidden)return;const on=kindOf(cf());I.innerHTML=Object.entries(KNAME).map(([k,n])=>`<button data-ik="${k}" class="${k===on?'on':''}">${art(k)}<span>${n}</span></button>`).join('');$$('[data-ik]').forEach(b=>b.onclick=()=>{const n=cf().n,a={...S.set.arts};delete a[n];if(b.dataset.ik!==kindRaw({...f,n}))a[n]=b.dataset.ik;S.set.arts=a;save();$('#ig').innerHTML=art(b.dataset.ik);I.hidden=true;if(tab==='home')render();toast('同名的餐點都會用這張圖')})};
   const mul=()=>{const q=num($('#am').value);return q?(mode==='sv'?q*(byG?f.sv/f.b:1):q/f.b):null};
   /* 只吃不到一份的時候，問剩下的要不要留著。WX 是一整份的倍數，價錢這時候填整份的 */
@@ -1445,7 +1482,7 @@ function portion(f,old,st,did){
   const drawL=()=>{const a=part(),on=a&&$('#lv').checked,pr=num($('#pr').value);$('#lvw').hidden=!a;$('#prl').textContent=on?'整份價錢，可以不填':'價錢（元），可以不填';if(a)$('#lvt').innerHTML=`剩下的 <b>${frac(1-a)}</b>（${fmt(f.k*WX*(1-a))} kcal）放進「還沒吃完」`;$('#lvp').textContent=on?pr?`今天算 ${money(Math.round(pr*a))}，剩下的 ${money(pr-Math.round(pr*a))} 等吃的時候再算。`:tt('lvT'):''};
   const keep=()=>{if(did)putDraft({id:did,at:Date.now(),day:cur,...now()})};if(did){openD=did;hold=true}
   const warn=x=>{const a=LIM.map(([n,l,u])=>{if(!x||f[n]==null)return'';const b=sum(cur)[n]||0,v=b-(old?.[n]||0)+f[n]*x,g=goalOf(cur)[n];return v>g?`${l}會超過${cur===today()?'今天':'當天'}上限 ${fmt(v-g)} ${u}`:''}).filter(Boolean);$('#pw').textContent=a.join('，');$('#pw').hidden=!!old||!a.length};
-  const draw=()=>{const x=mul();$('#pk').textContent=x?fmt(f.k*x):'—';$('#px').textContent=x?`蛋白質 ${fmt(f.p==null?null:f.p*x,1)} g，碳水 ${fmt(f.c==null?null:f.c*x,1)} g，脂肪 ${fmt(f.f==null?null:f.f*x,1)} g`:'請填份量';$('#pl').textContent=mode==='sv'?'幾份':`幾 ${f.u}`;$('#ok').disabled=!x;if(ps){$('#pt').innerHTML=ps.map((p,i)=>`<button data-pt="${i}"><span class="g">${esc(p.n)}${p.sv?`<br><span class="mut sm">約 ${fmt(p.sv*(x||1))} g</span>`:''}</span><span class="v">${fmt(p.k*(x||1))}</span><span class="mut">›</span></button>`).join('');$$('[data-pt]').forEach(b=>b.onclick=()=>partSheet(cf(),+b.dataset.pt,old,now(),did))}
+  const draw=()=>{const x=mul();$('#pk').textContent=x?fmt(f.k*x):'—';$('#px').textContent=x?`蛋白質 ${fmt(f.p==null?null:f.p*x,1)} g，碳水 ${fmt(f.c==null?null:f.c*x,1)} g，脂肪 ${fmt(f.f==null?null:f.f*x,1)} g`:'請填份量';$('#pl').textContent=mode==='sv'?'幾份':`幾 ${f.u}`;$('#ok').disabled=!x;if(ps){$('#pt').innerHTML=ps.map((p,i)=>`<button data-pt="${i}"><span class="g">${esc(p.n)}${p.sv?`<br><span class="mut sm">約 ${gTxt(scale(p,x||1))}${f.src==='AI 估計'?`，${per100(p)}${p.fr?`，${FRN[p.fr]}`:''}`:''}</span>`:''}</span><span class="v">${fmt(p.k*(x||1))}</span><span class="mut">›</span></button>`).join('');$$('[data-pt]').forEach(b=>b.onclick=()=>partSheet(cf(),+b.dataset.pt,old,now(),did))}
     $$('#pm button').forEach(b=>b.classList.toggle('on',b.dataset.p===mode));$$('#ml button').forEach(b=>b.classList.toggle('on',+b.dataset.m===meal));
     $('#qk').innerHTML=(mode==='sv'?[.5,1,1.5,2]:[50,100,150,200]).map(v=>`<button data-v="${v}" class="${num($('#am').value)===v?'on':''}">${v}</button>`).join('');$$('#qk button').forEach(b=>b.onclick=()=>{$('#am').value=b.dataset.v;draw()});warn(x);drawL();keep()};
   $('#am').oninput=draw;$$('#pm button').forEach(b=>b.onclick=()=>{if(mode===b.dataset.p)return;const x=mul();mode=b.dataset.p;$('#am').value=x?+(mode==='g'?x*f.b:x*f.b/f.sv).toFixed(2):'';draw()});
@@ -1455,8 +1492,8 @@ function portion(f,old,st,did){
   $('#cn3').onclick=()=>{const id=addCat($('#cn2').value);if(id){ct=id;adding=false;$('#cn2').value='';drawC()}};$('#cn2').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#cn3').click()}};
   const now=()=>({f:cf(),q:$('#am').value,m:meal,t:$('#tm').value,fv,pr:$('#pr').value,ct,md:mode,lv:$('#lv').checked});$('#lv').onchange=()=>{drawL();keep()};$('#pr').oninput=drawC;if($('#nm'))$('#nm').oninput=keep;$('#tm').onchange=keep;
   const unFav=()=>{S.fav=S.fav.filter(x=>favId(x)!==favId(fv));gone(favId(fv));fv=null},doFav=o=>{S.fav=[{...o,up:Date.now()+1},...S.fav.filter(x=>favId(x)!==favId(o))];fv=o};
-  $('#fv').onchange=e=>{if(e.target.checked)doFav(cf());else if(fv)unFav();save();toast(e.target.checked?'已存成常吃':'已從常吃移除');keep()};drawC();draw();
-  $('#ok').onclick=()=>{const pt=$('#pr').value.trim(),pr=num(pt);if(pt&&(pr==null||pr>99999))return toast('價錢請填 0 到 99999 的數字');const x=mul(),q=num($('#am').value),f0=cf(),pa=$('#lv').checked&&part();if(pa){if(fv&&favId(fv)!==favId(f0)){unFav();doFav(f0)}const first=!day(cur).foods.length,L=newLeft(f0,WX,pr,ct),e=putLeft(L,pa,{m:meal,t:$('#tm').value||''},cur,old);if(did)dropDraft(did);save();shut();old?render():stay(first);if(!old)ntFood(e);return toast(`記下 ${fmt(e.k)} kcal，剩下的 ${frac(1-pa)} 在「還沒吃完」`)}const e={id:old?old.id:uid(),up:Date.now(),n:f0.n,m:meal,t:$('#tm').value||'',q,md:mode,a:ps?`${q} 份，${ps.length} 樣食材`:mode==='sv'?`${q} 份${byG?`，${fmt(q*f.sv,1)} ${f.u}`:''}`:`${q} ${f.u}`,src0:f0,...(old?.solo?{solo:1}:{}),...(old?.wa?{wa:old.wa}:{}),...(old?.lf?{lf:old.lf}:{}),...(pr==null?{}:{pr,...(ct?{ct}:{})})};if(fv&&favId(fv)!==favId(f0)){unFav();doFav(f0)}for(const[k]of N)e[k]=f[k]==null?null:Math.round(f[k]*x*100)/100;e.k=e.k||0;
+  $('#fv').onchange=e=>{if(e.target.checked)doFav(bare(cf()));else if(fv)unFav();save();toast(e.target.checked?'已存成常吃':'已從常吃移除');keep()};drawC();draw();
+  $('#ok').onclick=()=>{const pt=$('#pr').value.trim(),pr=num(pt);if(pt&&(pr==null||pr>99999))return toast('價錢請填 0 到 99999 的數字');const x=mul(),q=num($('#am').value),f0=bare(cf()),pa=$('#lv').checked&&part();if(pa){if(fv&&favId(fv)!==favId(f0)){unFav();doFav(f0)}const first=!day(cur).foods.length,L=newLeft(f0,WX,pr,ct),e=putLeft(L,pa,{m:meal,t:$('#tm').value||''},cur,old);if(did)dropDraft(did);save();shut();old?render():stay(first);if(!old)ntFood(e);return toast(`記下 ${fmt(e.k)} kcal，剩下的 ${frac(1-pa)} 在「還沒吃完」`)}const e={id:old?old.id:uid(),up:Date.now(),n:f0.n,m:meal,t:$('#tm').value||'',q,md:mode,a:ps?`${q} 份，${ps.length} 樣食材`:mode==='sv'?`${q} 份${byG?`，${fmt(q*f.sv,1)} ${f.u}`:''}`:`${q} ${f.u}`,src0:f0,...(old?.solo?{solo:1}:{}),...(old?.wa?{wa:old.wa}:{}),...(old?.lf?{lf:old.lf}:{}),...(pr==null?{}:{pr,...(ct?{ct}:{})})};if(fv&&favId(fv)!==favId(f0)){unFav();doFav(f0)}for(const[k]of N)e[k]=f[k]==null?null:Math.round(f[k]*x*100)/100;e.k=e.k||0;
     const d=dayW(cur),first=!d.foods.length;if(old)d.foods=d.foods.map(y=>y.id===old.id?e:y);else d.foods.push(e);if(did)dropDraft(did);save();shut();old?render():stay(first);if(!old)ntFood(e);if(!old)toast(`已記下 ${fmt(e.k)} kcal。${line('ate',e.id)}`)};
   if($('#sp'))$('#sp').onclick=()=>{splitFood(cur,old);shut();render();toast('已拆開')};
   if(old)$('#rm').onclick=()=>{const d=dayW(cur);d.foods=d.foods.filter(y=>y.id!==old.id);if(old.wa){d.water=Math.max(0,d.water-old.wa);d.wu=Date.now()}gone(old.id);offLeft(old);save();shut();render();toast('已刪除')};
