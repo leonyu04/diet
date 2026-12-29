@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#e6ecdf"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>Diet Tracker</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e6ecdf'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23a9bd77'/%3E%3Cg fill='%234a3322'%3E%3Ccircle cx='24' cy='26' r='4'/%3E%3Ccircle cx='38' cy='24' r='3'/%3E%3Ccircle cx='36' cy='40' r='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23c4c4c4'/%3E%3Cg fill='%23383838'%3E%3Ccircle cx='24' cy='26' r='4'/%3E%3Ccircle cx='38' cy='24' r='3'/%3E%3Ccircle cx='36' cy='40' r='4'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&family=Noto+Serif+TC:wght@400;700&display=swap">
 <style>
@@ -50,7 +50,7 @@ nav .plus{width:56px;height:56px;border-radius:50%;background:var(--acc);justify
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:10px 0;text-align:center;font-size:13px;margin-top:14px}.cal button{line-height:1.3}.cal svg{display:block;margin:0 auto 2px}.cal .now{color:var(--acc);font-weight:700}
 .cal button:disabled{opacity:.4;cursor:default}
 .lg{display:flex;justify-content:space-around;margin-top:18px;font-size:14px}.lg span{display:flex;gap:6px;align-items:center}
-.btn{display:block;width:100%;background:var(--acc);color:#fff;border-radius:12px;padding:13px;font-weight:700;text-align:center;margin-top:18px}
+.aist{list-style:none;margin:16px 0 0;padding:0}.aist li{display:flex;gap:10px;padding:5px 0;color:var(--mut);opacity:.6}.aist li::before{content:'○';width:1.1em;flex:none;text-align:center}.aist .ok{opacity:1}.aist .ok::before{content:'✓';color:var(--acc)}.aist .now{opacity:1;color:var(--ink);font-weight:700}.aist .now::before{content:'●';color:var(--acc);animation:pls 1.1s ease-in-out infinite alternate}@keyframes pls{to{opacity:.2}}[hidden]{display:none!important}.btn{display:block;width:100%;background:var(--acc);color:#fff;border-radius:12px;padding:13px;font-weight:700;text-align:center;margin-top:18px}
 .btn.ghost{background:none;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}.btn:disabled{opacity:.45}
 .lnk{color:var(--acc);font-weight:700;padding:8px 0}.del{color:var(--red);font-weight:700;padding:10px 0}
 .arrow{width:44px;height:44px;font-size:22px;color:var(--acc)}
@@ -78,7 +78,7 @@ video{width:100%;aspect-ratio:4/3;object-fit:cover;background:#1a2a20;border-rad
 <dialog id="dlg" aria-label="視窗"></dialog><div id="toast" role="status"></div>
 <script>
 'use strict';
-const VERSION='1.4.0';
+const VERSION='1.5.2';
 /* ===== 食物資料：FDA 每 100 克 [名稱,俗名,kcal,蛋白,碳水,脂肪,糖,纖維,鈉]；COMMON 一份 [名稱,克,kcal,蛋白,碳水,脂肪]，約略估計 */
 const FDA=/*FDA*/[]/*END*/;
 const COMMON=[["白飯 一碗",200,366,6.2,80,0.6],["白飯 半碗",100,183,3.1,40,0.3],["糙米飯 一碗",200,350,7.6,74,2.6],["五穀飯 一碗",200,350,8,72,3],["雞腿便當",650,880,38,100,35],["排骨便當",650,920,34,105,39],["控肉便當",650,950,30,102,46],["雞胸肉便當",550,600,45,72,14],["烤鯖魚便當",600,850,33,92,38],["滷肉飯 小碗",220,420,11,55,20],["雞肉飯",250,420,18,60,12],["炒飯 蛋炒飯",400,700,18,100,25],["咖哩雞飯",500,750,28,105,24],["牛肉燴飯",500,720,27,100,23],["牛肉麵",700,650,35,75,23],["陽春麵",450,350,11,62,6],["乾麵 麻醬麵",300,550,16,72,22],["炒麵",400,600,18,80,23],["鍋燒意麵",650,600,24,70,25],["水餃 10顆",200,450,18,50,20],["鍋貼 5顆",175,400,14,42,20],["小籠包 8顆",200,420,18,45,19],["肉圓",180,330,8,48,12],["蚵仔煎",300,500,13,58,24],["肉粽",200,400,11,55,15],["火雞肉飯",250,430,19,60,12],["滷味 一份",300,350,22,30,16],["鹽酥雞",200,560,30,32,34],["炸雞排",250,650,45,42,34],["漢堡 牛肉",180,450,22,38,23],["薯條 中",115,340,4,43,17],["披薩 一片",110,280,12,32,11],["蛋餅 原味",130,280,9,30,14],["鮪魚蛋餅",170,360,17,31,18],["蘿蔔糕 3片",180,270,6,38,10],["燒餅油條",130,430,10,50,21],["飯糰 傳統",220,480,12,70,17],["御飯糰 鮪魚",110,210,5,37,5],["火腿蛋三明治",130,300,12,31,14],["火腿蛋吐司",140,330,14,34,15],["饅頭",100,280,8,57,2],["肉包",100,240,9,34,8],["白吐司 一片",35,95,3,17,1.5],["地瓜 蒸",150,180,2,42,0.3],["茶葉蛋",55,75,7,0.8,5],["水煮蛋",55,78,7,0.6,5.3],["荷包蛋",55,105,7,0.6,8.3],["即食雞胸肉",100,115,24,2,1.3],["無糖豆漿 400ml",400,140,14,7,6.5],["含糖豆漿 400ml",400,230,13,32,6],["鮮奶 全脂 400ml",400,250,12.5,19,14],["低脂鮮奶 400ml",400,180,12.5,20,5.5],["乳清蛋白 一匙",30,120,24,3,1.8],["花生醬 一匙",16,95,4,3,8],["燕麥片 40g",40,155,5,27,3],["香蕉 一根",100,85,1.5,22,0.1],["蘋果 一顆",200,105,0.4,28,0.2],["珍珠奶茶 全糖 700ml",700,650,6,115,18],["珍珠奶茶 半糖 700ml",700,560,6,93,18],["珍珠鮮奶茶 微糖 700ml",700,450,9,72,14],["紅茶拿鐵 無糖 500ml",500,190,9,15,10],["綠茶 無糖 700ml",700,0,0,0,0],["拿鐵 中杯",360,180,9.5,14,9.5],["美式咖啡",360,10,0.5,1.5,0],["可樂 330ml",330,139,0,35,0],["運動飲料 580ml",580,145,0,36,0],["啤酒 330ml",330,140,1.2,11,0],["堅果 一把",30,180,5,7,15.5],["泡麵 一包",90,420,9,55,21],["雞胸沙拉",300,300,28,15,14]];
@@ -152,7 +152,17 @@ const reached=k=>{const r=ratio(k),g=gtOf(k);return g==='gain'?r>=.95:g==='cut'?
 
 /* ===== 畫面切換 */
 let tab='home',cur=today(),calM=cur.slice(0,7),page=0,metric='k',span=7,endK=null,pick=null,shown=null,anim=0;
-function go(t){tab=t;scrollTo(0,0);render()}
+/* 重新整理後回到同一個畫面（只在這個分頁裡記住；整個關掉再開會回首頁） */
+let uiAI=false,guard=!!history.state?.g;
+function keepUI(){try{sessionStorage.setItem('cookieDiet.ui',JSON.stringify({tab,cur:cur===today()?null:cur,calM,page,metric,span,endK,pick,y:scrollY,ai:uiAI&&D.open?{t:aiTxt}:null,q:S.profile&&!$('#nav').hidden?null:{quizStep,Q}}))}catch(e){}}
+function backUI(){let u;try{u=JSON.parse(sessionStorage.getItem('cookieDiet.ui'))}catch(e){}if(!u)return;
+  if(['home','cal','prog','me'].includes(u.tab))tab=u.tab;if(u.cur)cur=u.cur;if(u.calM)calM=u.calM;page=u.page?1:0;if(N.some(n=>n[0]===u.metric))metric=u.metric;if(u.span===30)span=30;endK=u.endK||null;pick=u.pick||null;
+  if(u.q){quizStep=u.q.quizStep||0;Q=u.q.Q||{}}return u}
+/* 手機返回鍵：先關視窗，再回首頁，最後才離開 */
+function arm(){if(!guard&&S.profile&&(D.open||tab!=='home')){try{history.pushState({g:1},'');guard=true}catch(e){}}}
+addEventListener('popstate',()=>{guard=!!history.state?.g;if(D.open)shut();else if(tab!=='home'&&S.profile){cur=today();go('home')}arm()});
+addEventListener('pagehide',keepUI);
+function go(t){tab=t;scrollTo(0,0);render();arm();keepUI()}
 function render(){
   $('#nav').hidden=!S.profile;
   if(!S.profile)return quiz();
@@ -208,12 +218,12 @@ function home(){
     <div class="mut sm"><b style="color:var(--acc)" id="wl">${fmt(d.water)}</b> / ${fmt(S.set.water)} ml，<span id="wt">${waterLine(d.water)}</span></div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6dc"/><stop offset="1" stop-color="#6fbfae"/></linearGradient></svg><div class="cups">${[...Array(cups)].map((_,i)=>`<svg class="cup" viewBox="0 0 46 58" aria-hidden="true"><rect x="15" y="1" width="16" height="9" rx="3" fill="#5da593"/><clipPath id="w${i}"><rect x="2" y="11" width="42" height="45" rx="11"/></clipPath><g clip-path="url(#w${i})"><rect x="2" y="11" width="42" height="45" fill="#fafcf7"/><rect class="wl" x="2" y="11" width="42" height="45" fill="url(#wg)" style="transform:scaleY(${cupFill(d.water,i)})"/></g><rect x="2" y="11" width="42" height="45" rx="11" fill="none" stroke="#8fb3a6" stroke-width="2"/><path d="M9 21v17" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/></svg>`).join('')}<button class="add" id="wp" aria-label="喝一杯 ${S.set.cup} ml"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></div></div>${three(['s','fi','na'])}</section></div>
   <div class="dots">${[0,1].map(i=>`<button class="${page===i?'on':''}" aria-label="${i?'喝水與其他營養素':'熱量'}"><i></i></button>`).join('')}</div>
-  <h2 style="margin-top:14px">${cur===t?'今日紀錄':`${dd.getMonth()+1}月${dd.getDate()}日的紀錄`}</h2><p class="mut" style="margin:0">${eatLine(cur)}</p>${MEAL.map((m,i)=>{const f=d.foods.filter(x=>x.m===i);return f.length?`<div class="row sm mut" style="margin-top:14px"><span>${m}</span><span>${fmt(f.reduce((a,x)=>a+x.k,0))} kcal</span></div><div class="list">${f.map(x=>`<button data-f="${esc(x.id)}"><span class="g">${esc(x.n)}<br><span class="mut sm">${esc(x.a)}</span></span><span class="v">${fmt(x.k)}</span></button>`).join('')}</div>`:''}).join('')+(d.ex.length?`<div class="row sm mut" style="margin-top:14px"><span>運動</span><span>${S.set.exAdd?'已加回額度':'不加回額度'}</span></div><div class="list">${d.ex.map(x=>`<div><span class="g">${esc(x.n)}<br><span class="mut sm">${fmt(x.min)} 分鐘</span></span><span class="v">${fmt(x.k)}</span><button class="del sm" data-x="${esc(x.id)}">刪除</button></div>`).join('')}</div>`:'')}`;
+  <h2 style="margin-top:14px">${cur===t?'今日紀錄':`${dd.getMonth()+1}月${dd.getDate()}日的紀錄`}</h2><p class="mut" style="margin:0">${eatLine(cur)}</p>${fbOn()&&!L&&Object.keys(S.days).length?'<button class="lnk" id="bk0">還沒開自動備份，登入一次就好</button>':''}${MEAL.map((m,i)=>{const f=d.foods.filter(x=>x.m===i);return f.length?`<div class="row sm mut" style="margin-top:14px"><span>${m}</span><span>${fmt(f.reduce((a,x)=>a+x.k,0))} kcal</span></div><div class="list">${f.map(x=>`<button data-f="${esc(x.id)}"><span class="g">${esc(x.n)}<br><span class="mut sm">${esc(x.a)}</span></span><span class="v">${fmt(x.k)}</span></button>`).join('')}</div>`:''}).join('')+(d.ex.length?`<div class="row sm mut" style="margin-top:14px"><span>運動</span><span>${S.set.exAdd?'已加回額度':'不加回額度'}</span></div><div class="list">${d.ex.map(x=>`<div><span class="g">${esc(x.n)}<br><span class="mut sm">${fmt(x.min)} 分鐘</span></span><span class="v">${fmt(x.k)}</span><button class="del sm" data-x="${esc(x.id)}">刪除</button></div>`).join('')}</div>`:'')}`;
   const pg=$('#pg');pg.style.scrollBehavior='auto';pg.scrollLeft=page*pg.clientWidth;pg.style.scrollBehavior='smooth';
   pg.onscroll=()=>{const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n!==page){page=n;$$('.dots button').forEach((b,i)=>b.classList.toggle('on',i===n))}};
   $$('.dots button').forEach((b,i)=>b.onclick=()=>pg.scrollLeft=i*pg.clientWidth);
   $$('[data-d]').forEach(b=>b.onclick=()=>{cur=b.dataset.d;shown=null;render()});
-  $('#wp').onclick=()=>water(S.set.cup);$('#ac').onclick=actSheet;$('#wm').onclick=()=>water(-S.set.cup);
+  $('#wp').onclick=()=>water(S.set.cup);$('#ac').onclick=actSheet;if($('#bk0'))$('#bk0').onclick=()=>{go('me');$('#ci')?.scrollIntoView({block:'center'})};$('#wm').onclick=()=>water(-S.set.cup);
   $$('[data-f]').forEach(b=>b.onclick=()=>editFood(b.dataset.f));
   $$('[data-x]').forEach(b=>b.onclick=()=>{const w=dayW(cur);w.ex=w.ex.filter(x=>x.id!==b.dataset.x);gone(b.dataset.x);save();render()});
   eat(s.k/q);
@@ -335,14 +345,14 @@ function quiz(){
 
 /* ===== 彈出視窗 */
 const D=$('#dlg');
-function sheet(t,h){stopCam();D.innerHTML=`<div class="sh"><div class="row"><h3>${esc(t)}</h3><button class="x" aria-label="關閉">×</button></div>${h}</div>`;$('.x',D).onclick=shut;if(!D.open)D.showModal();D.scrollTop=0}
+function sheet(t,h){stopCam();uiAI=false;D.innerHTML=`<div class="sh"><div class="row"><h3>${esc(t)}</h3><button class="x" aria-label="關閉">×</button></div>${h}</div>`;$('.x',D).onclick=shut;if(!D.open)D.showModal();D.scrollTop=0;arm()}
 function shut(){stopCam();if(D.open)D.close()}
 D.addEventListener('close',()=>stopCam());D.addEventListener('click',e=>{if(e.target===D)shut()});
 function addSheet(){
   if(tab!=='home')cur=today();
   sheet(cur===today()?'記一筆':`補記 ${+cur.slice(5,7)}月${+cur.slice(8)}日`,`<div class="two2"><button data-a="scan"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 9V4h5M24 4h5v5M29 23v5h-5M8 28H3v-5M9 10v12M13.5 10v12M18 10v12M23 10v12"/></svg>掃條碼</button><button data-a="find"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="14" cy="14" r="9"/><path d="M21 21l7 7"/></svg>搜尋食物</button></div>
-  <div class="list">${[['ai','拍照或打字問 AI','不知道熱量時用'],['fav','收藏','常吃的食物'],['man','手動輸入','照營養標示填'],['ex','運動','記下消耗的熱量'],['wat','喝一杯水',S.set.cup+' ml'],['wt','量體重','更新今天的體重']].map(x=>`<button data-a="${x[0]}"><span class="g">${x[1]}</span><span class="mut sm">${x[2]}</span></button>`).join('')}</div>`);
-  const A={scan,find:()=>find(),ai:()=>askAI(),fav:()=>find(true),man:()=>manual(),ex:exSheet,wat:()=>{shut();tab='home';page=1;water(S.set.cup);toast('喝了一杯水')},wt:()=>bodySheet('w')};
+  <div class="list">${[['ai','拍照或打字問 AI','不知道熱量時用'],['fav','收藏','常吃的食物'],...(day(shift(cur,-1)).foods.length?[['yes','複製前一天','挑幾樣再吃一次']]:[]),['man','手動輸入','照營養標示填'],['ex','運動','記下消耗的熱量'],['wat','喝一杯水',S.set.cup+' ml'],['wt','量體重','更新今天的體重']].map(x=>`<button data-a="${x[0]}"><span class="g">${x[1]}</span><span class="mut sm">${x[2]}</span></button>`).join('')}</div>`);
+  const A={scan,find:()=>find(),ai:()=>askAI(),yes:()=>pickAI(day(shift(cur,-1)).foods.map(e=>({...Object.fromEntries(N.map(([k])=>[k,e[k]??null])),n:e.n,u:'g',b:1,sv:null,src:e.src0?.src||''})),'前一天吃的'),fav:()=>find(true),man:()=>manual(),ex:exSheet,wat:()=>{shut();tab='home';page=1;water(S.set.cup);toast('喝了一杯水')},wt:()=>bodySheet('w')};
   $$('[data-a]',D).forEach(b=>b.onclick=()=>A[b.dataset.a]());
 }
 
@@ -408,36 +418,60 @@ async function lookup(c){
 }
 
 /* ===== 問 AI：用自己的 Gemini 金鑰（只存在這台），或把照片傳給自己登入的 AI App 再貼回答案 */
-const AIK='cookieDiet.ai',AIM=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite'];
+const AIK='cookieDiet.ai',AIM=['gemini-3.5-flash-lite','gemini-3.6-flash','gemini-3.8-flash','gemini-3.5-flash-lite'];
 const aiKey=()=>{try{return localStorage.getItem(AIK)||''}catch(e){return''}};
 const PROMPT='你是熟悉台灣飲食的營養師。請辨識照片或文字裡的每一樣食物，估計實際份量和營養。只回答一個 JSON，不要其他文字，格式：{"items":[{"name":"繁體中文名稱","grams":數字,"kcal":數字,"protein":數字,"carbs":數字,"fat":數字,"sugar":數字,"fiber":數字,"sodium_mg":數字}]}。數值是那一樣食物整份的總量，不是每 100 克。不是食物就回答 {"items":[]}。';
-const shrink=async f=>{const b=await createImageBitmap(f),k=Math.min(1,1024/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.85))};
+const shrink=async f=>{const b=await createImageBitmap(f),k=Math.min(1,1024/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.8))};
 const b64=b=>new Promise((y,n)=>{const r=new FileReader;r.onload=()=>y(r.result.split(',')[1]);r.onerror=n;r.readAsDataURL(b)});
 function readAI(t){
   const i=t.indexOf('{'),j=t.lastIndexOf('}');let o;try{o=JSON.parse(t.slice(i,j+1))}catch(e){return null}if(!Array.isArray(o.items))return null;
   const g=(v,m)=>{v=num(v);return v!=null&&v<=m?v:null};
   return o.items.slice(0,20).map(x=>{const w=g(x.grams,5000);return{n:String(x.name||'').slice(0,60),u:'g',b:w||1,sv:w||null,k:g(x.kcal,6000),p:g(x.protein,500),c:g(x.carbs,900),f:g(x.fat,500),s:g(x.sugar,900),fi:g(x.fiber,300),na:g(x.sodium_mg,30000),src:'AI 估計'}}).filter(f=>f.n&&f.k!=null)}
-async function gemini(blob,txt){
-  const parts=[{text:PROMPT+(txt?'\n使用者補充：'+txt:'')}];if(blob)parts.push({inline_data:{mime_type:'image/jpeg',data:await b64(blob)}});let last;
-  for(const m of AIM){const c=new AbortController,t=setTimeout(()=>c.abort(),45e3);try{
-    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json','x-goog-api-key':aiKey()},body:JSON.stringify({contents:[{parts}],generationConfig:{responseMimeType:'application/json'}})}),j=await r.json().catch(()=>null);
-    if(r.ok){const l=readAI((j?.candidates?.[0]?.content?.parts||[]).filter(x=>!x.thought).map(x=>x.text||'').join(''));if(l)return l;last='read';continue}
-    if(/API_KEY|API key/i.test(JSON.stringify(j))||r.status===401||r.status===403)throw{why:'key'};last=r.status===429?'quota':'busy'}
-    catch(e){if(e.why)throw e;last='net'}finally{clearTimeout(t)}}
-  throw{why:last}}
+/* 問一個模型，邊收邊回報：up 上傳比例、sent 傳完、text 目前收到的字。XHR 才看得到上傳進度 */
+function askOne(m,parts,on,think=true){let x;const p=new Promise((y,n)=>{
+  x=new XMLHttpRequest;x.open('POST',`https://generativelanguage.googleapis.com/v1beta/models/${m}:streamGenerateContent?alt=sse`);x.setRequestHeader('Content-Type','application/json');x.setRequestHeader('x-goog-api-key',aiKey());
+  const got=()=>x.responseText.split(/\r?\n/).filter(l=>l.startsWith('data:')).map(l=>{try{return(JSON.parse(l.slice(5)).candidates?.[0]?.content?.parts||[]).filter(q=>!q.thought).map(q=>q.text||'').join('')}catch(e){return''}}).join('');
+  x.upload.onprogress=e=>e.lengthComputable&&on.up(e.loaded/e.total);x.upload.onload=()=>on.sent();x.onprogress=()=>{if(x.status===200){const t=got();if(t)on.text(t)}};
+  x.onload=()=>{const c=x.status;if(c===200){const l=readAI(got());return l?y(l):n({why:'read'})}
+    if(/API_KEY|API key/i.test(x.responseText)||c===401||c===403)return n({why:'key',code:c});
+    if(c===400&&think){const o=askOne(m,parts,on,false);x=o.x;return o.p.then(y,n)}n({why:c===429?'quota':'busy',code:c})};
+  x.onerror=()=>n({why:'net'});x.onabort=()=>n({why:'stop'});
+  x.send(JSON.stringify({contents:[{parts}],generationConfig:{responseMimeType:'application/json',...(think?{thinkingConfig:{thinkingLevel:m.includes('3.8')?'low':'minimal'}}:{})}}))});return{p,stop:()=>x.abort(),get x(){return x}}}
+/* 先問最快的；失敗就馬上換下一個，10 秒還沒開始回答就多問一個，誰先答完用誰。開始回答後不會中斷，全部最多 2 分鐘 */
+async function gemini(blob,txt,stop,say){
+  const parts=[{text:PROMPT+(txt?'\n使用者補充：'+txt:'')}];if(blob)parts.push({inline_data:{mime_type:'image/jpeg',data:await b64(blob)}});if(stop.aborted)throw{why:'stop'};
+  return new Promise((y,n)=>{
+    const live=new Set;let i=0,hedge,over=false,talk=null,best=0;
+    const end=(f,v)=>{if(over)return;over=true;clearTimeout(hedge);clearTimeout(cap);live.forEach(o=>o.stop());f(v)},cap=setTimeout(()=>end(n,{why:'slow'}),12e4);
+    stop.addEventListener('abort',()=>end(n,{why:'stop'}),{once:true});
+    const next=()=>{clearTimeout(hedge);if(over||i>=AIM.length)return;const k=i++;if(k)say({swap:k});
+      const o=askOne(AIM[k],parts,{up:v=>{if(!best)say({up:v})},sent:()=>{if(!best){best=1;say({sent:1})}},text:t=>{if(talk===null)talk=k;if(talk===k){clearTimeout(hedge);say({text:t})}}});live.add(o);
+      hedge=setTimeout(()=>{if(talk===null)next()},1e4);
+      o.p.then(l=>end(y,l),e=>{if(over)return;live.delete(o);if(talk===k)talk=null;if(e.why==='key')return end(n,e);if(i<AIM.length&&talk===null)e.why==='busy'?setTimeout(next,1200):next();else if(!live.size)end(n,e)})};
+    next()})}
 let aiBlob=null,aiTxt='';
 function askAI(keep){
   if(!keep){aiBlob=null;aiTxt=''}const has=!!aiKey();
   sheet('問 AI',`<div class="two"><button class="btn ghost" id="a1">拍照</button><button class="btn ghost" id="a2">選照片</button></div><input type="file" id="f1" accept="image/*" capture="environment" hidden><input type="file" id="f2" accept="image/*" hidden><div id="pv"></div>
   <label>補充說明，或只打字也可以<input id="at" value="${esc(aiTxt)}" placeholder="例如：滷肉飯小碗加一顆滷蛋" maxlength="300"></label>
-  ${has?'<button class="btn" id="go">辨識</button>':''}<button class="btn ${has?'ghost':''}" id="sh">傳給我的 AI App</button><button class="lnk" id="ks" style="display:block;margin:12px auto 0">${has?'更換或移除 Gemini 金鑰':'設定 Gemini 金鑰，在這裡直接辨識'}</button><p class="mut sm" id="am" role="status">AI 看照片估的份量會有誤差，加入前請看一下數字。</p>`);
-  const pic=()=>{$('#pv').innerHTML='';if(aiBlob){const i=new Image;i.src=URL.createObjectURL(aiBlob);i.alt='要辨識的照片';i.style.cssText='width:100%;max-height:260px;object-fit:cover;border-radius:14px;margin-top:14px;display:block';$('#pv').append(i)}};pic();
+  ${has?'<button class="btn" id="go">辨識</button><ol class="aist" id="as" role="status" hidden></ol>':''}<button class="btn ${has?'ghost':''}" id="sh">傳給我的 AI App</button><button class="lnk" id="ks" style="display:block;margin:12px auto 0">${has?'更換或移除 Gemini 金鑰':'設定 Gemini 金鑰，在這裡直接辨識'}</button><p class="mut sm" id="am" role="status">AI 看照片估的份量會有誤差，加入前請看一下數字。</p>`);
+  uiAI=true;const pic=()=>{$('#pv').innerHTML='';if(aiBlob){const i=new Image;i.src=URL.createObjectURL(aiBlob);i.alt='要辨識的照片';i.style.cssText='width:100%;max-height:260px;object-fit:cover;border-radius:14px;margin-top:14px;display:block';$('#pv').append(i)}};pic();
   $('#a1').onclick=()=>$('#f1').click();$('#a2').onclick=()=>$('#f2').click();$('#at').oninput=e=>aiTxt=e.target.value.trim();
   $('#f1').onchange=$('#f2').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{aiBlob=await shrink(f);pic()}catch(_){toast('這張照片打不開，換一張試試')}};
   const need=()=>{if(aiBlob||aiTxt)return true;toast('請先放照片或打字')};
   $('#ks').onclick=keySheet;$('#sh').onclick=()=>need()&&shareAI();
-  if(has)$('#go').onclick=async()=>{if(!need())return;const g=$('#go');g.disabled=true;g.textContent='辨識中…';try{const l=await gemini(aiBlob,aiTxt);if(g.isConnected&&D.open)l.length?pickAI(l):($('#am').textContent='沒有看到食物，換一張或加上說明試試。')}
-    catch(e){if($('#am')&&g.isConnected)$('#am').textContent={key:'金鑰不能用，請檢查或換一把。',quota:'今天的免費次數用完了，可以改用「傳給我的 AI App」。',read:'AI 的回答看不懂，請再試一次。',busy:'AI 現在很忙，請稍後再試。'}[e.why]||'連不上，請檢查網路。'}if(g.isConnected){g.disabled=false;g.textContent='辨識'}};
+  if(has)$('#go').onclick=async()=>{
+    const g=$('#go');if(g.stop)return g.stop.abort();if(!need())return;
+    const st=g.stop=new AbortController,t0=Date.now(),here=()=>g.isConnected&&D.open,sec=()=>Math.round((Date.now()-t0)/1000),msg=t=>{if(here())$('#am').textContent=t};
+    let n=0,up=0,swap=0,seen=[];const kb=aiBlob?Math.round(aiBlob.size/1024):0;
+    const draw=()=>{if(!here())return;g.textContent=`取消（${sec()} 秒）`;
+      const L=[aiBlob?`上傳照片（${kb} KB）${n===0&&up?' '+Math.round(up*100)+'%':''}`:'送出文字',(aiBlob?'AI 正在看照片':'AI 正在看文字')+(n===1&&swap?'，比較慢，已多找一個 AI 幫忙':''),'AI 正在算熱量'+(seen.length?'：'+seen.join('、'):'')];
+      const h=L.map((t,i)=>`<li class="${i<n?'ok':i===n?'now':''}">${esc(t)}</li>`).join('');if($('#as').innerHTML!==h)$('#as').innerHTML=h};
+    const say=e=>{if('up'in e)up=e.up;if(e.sent)n=Math.max(n,1);if(e.swap){swap=e.swap;n=Math.min(n,1);seen=[]}if(e.text){n=2;seen=[...e.text.matchAll(/"name"\s*:\s*"([^"]{1,60})"/g)].map(x=>x[1])}draw()};
+    $('#as').hidden=false;$('#sh').hidden=$('#ks').hidden=true;$('#ks').style.display='none';msg('請先留在這個畫面。');draw();const iv=setInterval(draw,1000);D.addEventListener('close',()=>st.abort(),{once:true});
+    try{const l=await gemini(aiBlob,aiTxt,st.signal,say);if(here()){if(l.length)return pickAI(l);msg('沒有看到食物，換一張或加上說明試試。')}}
+    catch(e){msg(({key:'金鑰不能用，請檢查或換一把。',quota:'免費次數暫時用完了，等一下再試，或改用「傳給我的 AI App」。',read:'AI 的回答看不懂，請再試一次。',busy:'Google 的 AI 現在很忙，請稍後再試，或改用「傳給我的 AI App」。',slow:'等了 2 分鐘還沒有答案，請再試一次，或改用「傳給我的 AI App」。',stop:'已取消。'}[e.why]||'連不上，請檢查網路。')+(e.code?`（代碼 ${e.code}，${sec()} 秒）`:''))}
+    finally{clearInterval(iv);g.stop=null;if(g.isConnected){g.textContent='辨識';$('#as').hidden=true;$('#sh').hidden=$('#ks').hidden=false;$('#ks').style.display='block'}}};
 }
 function keySheet(){
   const has=!!aiKey();sheet('Gemini 金鑰',`<p>用你自己的 Google 帳號免費申請：</p><ol style="padding-left:20px;margin:0"><li>打開 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--acc)">Google AI Studio</a>，確認是你自己的帳號。</li><li>按 Create API key，複製那串金鑰。</li><li>貼在下面。</li></ol><label>金鑰<input id="ak" type="password" autocomplete="off" placeholder="${has?'已設定，貼新的可以更換':''}"></label><p class="mut sm">金鑰只存在這台裝置，不會同步，也不會放進備份。不要貼給別人。免費版傳的照片和文字，Google 可能拿去改進產品。</p><button class="btn" id="ok">儲存</button>${has?'<div class="ctr"><button class="del" id="rm">移除金鑰</button></div>':''}`);
@@ -453,9 +487,9 @@ async function shareAI(){
   $('#ok').onclick=()=>{const l=readAI($('#an').value);if(!l)return toast('看不懂這段回答，請複製完整的一段');l.length?pickAI(l):toast('AI 沒有找到食物')};
   if(await copy)toast('問題已複製');
 }
-function pickAI(l){
+function pickAI(l,title='AI 看到這些'){
   let meal=mealNow();const on=l.map(()=>true);
-  sheet('AI 看到這些',`<div class="list" style="margin-top:12px">${l.map((f,i)=>`<label class="chk" style="margin:0"><input type="checkbox" data-ck="${i}" checked><span class="g">${esc(f.n)}<br><span class="mut sm">${f.sv?`約 ${fmt(f.sv)} g，`:''}蛋白質 ${fmt(f.p,1)} g</span></span><span class="v">${fmt(f.k)}</span></label>`).join('')}</div><div class="ctr" style="margin:14px 0"><span class="big" id="pk"></span> <span class="mut">kcal</span></div><div class="seg" id="ml" style="justify-content:center">${['早餐','午餐','晚餐','點心'].map((m,i)=>`<button data-m="${i}">${m}</button>`).join('')}</div><button class="btn" id="ok">吃掉</button><p class="mut sm">加入後，點那一筆可以改份量。</p>`);
+  sheet(title,`<div class="list" style="margin-top:12px">${l.map((f,i)=>`<label class="chk" style="margin:0"><input type="checkbox" data-ck="${i}" checked><span class="g">${esc(f.n)}<br><span class="mut sm">${f.sv?`約 ${fmt(f.sv)} g，`:''}蛋白質 ${fmt(f.p,1)} g</span></span><span class="v">${fmt(f.k)}</span></label>`).join('')}</div><div class="ctr" style="margin:14px 0"><span class="big" id="pk"></span> <span class="mut">kcal</span></div><div class="seg" id="ml" style="justify-content:center">${['早餐','午餐','晚餐','點心'].map((m,i)=>`<button data-m="${i}">${m}</button>`).join('')}</div><button class="btn" id="ok">吃掉</button><p class="mut sm">加入後，點那一筆可以改份量。</p>`);
   const draw=()=>{$('#pk').textContent=fmt(l.reduce((a,f,i)=>a+(on[i]?f.k:0),0));$('#ok').disabled=!on.some(Boolean);$$('#ml button').forEach(b=>b.classList.toggle('on',+b.dataset.m===meal))};draw();
   $$('[data-ck]').forEach(c=>c.onchange=()=>{on[+c.dataset.ck]=c.checked;draw()});$$('#ml button').forEach(b=>b.onclick=()=>{meal=+b.dataset.m;draw()});
   $('#ok').onclick=()=>{const d=dayW(cur);let t=0;l.forEach((f,i)=>{if(!on[i])return;const e={id:uid(),up:Date.now(),n:f.n,m:meal,q:1,md:'sv',a:f.sv?`1 份，${fmt(f.sv)} g`:'1 份',src0:f};for(const[k]of N)e[k]=f[k];t+=f.k;d.foods.push(e)});save();shut();tab='home';page=0;render();scrollTo(0,0);toast(`已記下 ${fmt(t)} kcal`)};
@@ -565,14 +599,16 @@ async function signIn(){
   $('#no').onclick=async()=>{await b.signOut(auth);shut();if(L)say('登入過期，請重新登入')};
   $('#ok').onclick=async()=>{if(other){S=blank();seenP='null';seenS=JSON.stringify(S.set);store();quizStep=0;Q={}}if(!L||other)L={uid:u.uid,email:u.email,t:0,dirty:true};keepL();shut();render();await sync();render()};
 }
-const cloudCard=()=>!fbOn()?'<p class="mut sm">紀錄只存在這台裝置的瀏覽器。清除瀏覽資料或換手機前，記得先匯出。</p>':L?`<div class="list"><div><span class="g">${esc(L.email)}<br><span class="mut sm" id="cs">${esc(cState||'已登入')}</span></span><button class="lnk" id="cn">立刻同步</button></div></div><div class="row"><button class="lnk" id="ci">重新登入或換帳號</button><button class="del" id="co">登出</button></div>`:'<p class="mut sm">登入後會自動存到雲端，手機和電腦看到同一份紀錄。</p><button class="btn" id="ci">用 Google 登入</button>';
+const cloudCard=()=>!fbOn()?'<p class="mut sm">紀錄只存在這台裝置的瀏覽器。清除瀏覽資料或換手機前，記得先匯出。</p>':L?`<div class="list"><div><span class="g">${esc(L.email)}<br><span class="mut sm" id="cs">${esc(cState||'已登入')}</span></span><button class="lnk" id="cn">立刻同步</button></div></div><div class="row"><button class="lnk" id="ci">重新登入或換帳號</button><button class="del" id="co">登出</button></div>`:'<p class="mut sm">登入一次，之後每次記錄都會自動備份，手機和電腦看到同一份。</p><button class="btn" id="ci">用 Google 登入</button>';
 function bindCloud(){if(!fbOn())return;loadSDK().catch(()=>{});if($('#ci'))$('#ci').onclick=signIn;if($('#cn'))$('#cn').onclick=()=>sync();
   if($('#co'))$('#co').onclick=()=>{sheet('登出',`<p>${L.dirty?'<b>還有紀錄沒同步完，現在清掉會不見。</b>':'紀錄都在雲端，再登入就會回來。'}</p><button class="btn" id="o1">登出，紀錄留在這台</button><button class="btn ghost" id="o2">登出並清掉這台的紀錄</button>`);const out=async()=>{try{(await loadSDK()).signOut(auth)}catch(e){}shut();render()};$('#o1').onclick=()=>{clearTimeout(cTimer);cState='';L=null;keepL();out()};$('#o2').onclick=()=>{clearTimeout(cTimer);cState='';L=null;keepL();S=blank();seenP='null';seenS=JSON.stringify(S.set);store();quizStep=0;Q={};tab='home';out()}}}
 
 /* ===== 啟動：換日時自動跳到新的一天 */
 let lastDay=today();
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stopCam();if(L?.dirty)sync();return}sync();const t=today();if(t!==lastDay){if(cur===lastDay)cur=t;lastDay=t;if(!D.open)render()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){keepUI();stopCam();if(L?.dirty)sync();return}sync();const t=today();if(t!==lastDay){if(cur===lastDay)cur=t;lastDay=t;if(!D.open)render()}});
 addEventListener('online',()=>sync());setInterval(()=>{if(!document.hidden)sync()},3e5);
-render();sync();if(!saveOK)toast('這個瀏覽器存不了資料');
+const ui=backUI();render();if(ui){scrollTo(0,ui.y||0);if(ui.ai&&S.profile){aiTxt=ui.ai.t||'';askAI(true)}}arm();sync();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!saveOK)toast('這個瀏覽器存不了資料');
 navigator.storage?.persist?.().catch(()=>{});
 </script></body></html>
