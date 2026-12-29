@@ -762,6 +762,9 @@ function cal(){
 }
 
 /* ===== 進度 */
+/* 直條從底線往上長，一根接一根；換類別、換天數才播，點某一天不播 */
+function growBars(){if(calm.matches)return;const a=$$('#app svg [data-k]').map(r=>r.previousElementSibling).filter(e=>e?.matches('path[fill="var(--acc)"]')),st=Math.min(35,220/(a.length||1));
+  a.forEach((e,i)=>{e.style.transformBox='fill-box';e.style.transformOrigin='50% 100%';e.animate([{transform:'scaleY(0)'},{transform:'scaleY(1.05)',offset:.72},{transform:'none'}],{duration:480,delay:i*st,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'})})}
 function prog(){
   const t=today(),end=endK||t,ks=[...Array(span)].map((_,i)=>shift(end,i-span+1)),n=N.find(x=>x[0]===metric);
   const vs=ks.map(k=>day(k).foods.length?sum(k)[metric]:null),g=goalNow()[metric];if(!ks.includes(pick))pick=ks.at(-1);
@@ -774,14 +777,14 @@ function prog(){
   const spark=a=>{const v=a.slice(-20);if(v.length<2)return`<div class="mut sm">${tt('b1')}</div>`;const lo=Math.min(...v.map(x=>x.v)),hi=Math.max(...v.map(x=>x.v)),pt=v.map((x,i)=>[4+i/(v.length-1)*132,hi===lo?18:32-(x.v-lo)/(hi-lo)*28]);return`<svg viewBox="0 0 142 38" width="100%" style="max-width:220px" role="img" aria-label="從 ${v[0].v} 到 ${v.at(-1).v}"><polyline points="${pt.join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round"/><circle cx="${pt.at(-1)[0]}" cy="${pt.at(-1)[1]}" r="4" fill="var(--acc)"/></svg>`};
   const card=(k,nm,u)=>{const a=S.body[k],l=a.at(-1);return`<button class="card" style="text-align:left;display:flex;flex-direction:column" data-b="${k}"><span class="row"><span class="mut">${nm}</span><span class="b" style="color:var(--acc)">記錄</span></span><span><b class="n">${l?l.v:'—'}</b> <span class="mut sm">${l?u:''}</span></span>${k==='w'&&p.goalW?`<div class="mut sm">目標 ${p.goalW}，差 ${Math.abs(p.goalW-p.w).toFixed(1)} kg</div>`:''}${l?spark(a):``}</button>`};
   $('#app').innerHTML=`<h1>進度</h1><p class="rs" style="font-size:12.5px">${line(!r14.length?'progNone':r14.length<7?'progFew':gtOf(t)==='gain'?sur>0?'progUp':'progDown':'progOk')}</p><div class="seg sc">${N.map(x=>`<button data-m="${x[0]}" class="${x[0]===metric?'on':''}">${x[1]}</button>`).join('')}</div>
-  <div class="row" style="margin-top:14px"><div><b style="font-size:38px;line-height:1.2">${fmt(pv)}</b> <span class="mut">${n[2]}</span><div class="mut sm">${+pick.slice(5,7)}月${+pick.slice(8)}日，${['s','na'].includes(metric)?'上限':'目標'} ${fmt(g)}</div></div><div class="seg">${[7,30].map(x=>`<button data-s="${x}" class="${x===span?'on':''}">${x} 天</button>`).join('')}</div></div>
+  <div class="row" style="margin-top:14px"><div><b style="font-size:38px;line-height:1.2">${fmt(pv)}</b> <span class="mut">${n[2]}</span><div class="mut sm">${+pick.slice(5,7)}月${+pick.slice(8)}日，${['s','na'].includes(metric)?'上限':'目標'} ${fmt(g)} ${n[2]}</div></div><div class="seg">${[7,30].map(x=>`<button data-s="${x}" class="${x===span?'on':''}">${x} 天</button>`).join('')}</div></div>
   <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${n[1]}，最近 ${span} 天">${grid}${bars}<path d="M${X} ${Y(g)}H${W}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5" pointer-events="none"/><text x="${W}" y="${Y(g)-6}" text-anchor="end" font-size="12" fill="var(--ink)" stroke="var(--bg)" stroke-width="4" paint-order="stroke" pointer-events="none">${['s','na'].includes(metric)?'上限':'目標'}</text></svg>
   <div class="row"><button class="arrow" id="pv" aria-label="往前">‹</button><span class="mut">${ks[0].slice(5).replace('-','/')} 到 ${end.slice(5).replace('-','/')}</span><button class="arrow" id="nx" aria-label="往後" ${end>=t?'disabled style="opacity:.3"':''}>›</button></div>
   ${lately()}<h2>每週回顧</h2>${rcList()}
   <h2>${tt('hBody')}</h2><div class="cards">${card('w','體重','kg')}${card('fat','體脂','%')}${card('mus','肌肉率','%')}${card('vis','內臟脂肪','級')}</div>
   <div class="card" style="margin-top:12px"><div class="row"><span class="mut">BMI</span><span>${bm}</span></div><b class="n">${bmi.toFixed(1)}</b><div class="bmi">${[[3.5,'#8fb0bd'],[5.5,'#7fae8c'],[3,'#d0b069'],[8,'#c98573']].map(([w,c])=>`<i style="flex:${w};background:${c}"></i>`).join('')}<u style="left:${Math.max(0,Math.min(99,(bmi-15)/20*100))}%"></u></div></div>
   <h2>${tt('hSur')}</h2><p style="margin:0"><b style="font-size:24px">${r14.length?(sur>0?'+':'')+fmt(sur):'—'}</b> <span class="mut">kcal，過去 14 天裡有紀錄的 ${r14.length} 天</span></p><details class="how"><summary>怎麼算的</summary><p class="mut sm" style="margin:0">吃進的熱量減掉每日消耗 ${fmt(td)}，不含今天。${tt('sur')}</p></details>`;
-  $$('[data-m]').forEach(b=>b.onclick=()=>{metric=b.dataset.m;prog()});$$('[data-s]').forEach(b=>b.onclick=()=>{span=+b.dataset.s;prog()});
+  $$('[data-m]').forEach(b=>b.onclick=()=>{metric=b.dataset.m;prog();growBars()});$$('[data-s]').forEach(b=>b.onclick=()=>{span=+b.dataset.s;prog();growBars()});
   bindRc();$$('[data-k]').forEach(b=>b.onclick=()=>{pick=b.dataset.k;prog()});$$('[data-b]').forEach(b=>b.onclick=()=>bodySheet(b.dataset.b));
   const mv=o=>{let e=shift(end,o*span);if(e>t)e=t;endK=e===t?null:e;pick=null;prog()};$('#pv').onclick=()=>mv(-1);$('#nx').onclick=()=>mv(1);
 }
