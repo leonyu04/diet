@@ -257,7 +257,7 @@ function push_(sub, msg) {
 <dialog id="dlg" aria-label="視窗"></dialog><dialog id="T" aria-label="使用導覽"></dialog><div id="toast" role="status" popover="manual"></div>
 <script>
 'use strict';
-const VERSION='2.13.3';
+const VERSION='2.13.4';
 const FEEDBACK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScUQ6VhOK_eUiE5yqw9-3Ges-WnaffQXfsghG6egy9MtGELOQ/viewform";      /* Google 表單的完整 /viewform 網址，或 forms.gle 短網址。空的就不顯示按鈕 */
 const FEEDBACK_PREFILL_ENTRY = "entry.264480549"; /* 選填，例如 "entry.123456789"。空的就直接開原網址 */
 /* 回饋表單的網址。預填只有版本和裝置類型，不可以放金鑰、紀錄、信箱或 localStorage 的內容 */
@@ -934,7 +934,7 @@ function quiz(){
     $('#ok').onclick=()=>{const was=S.profile;S.profile={...Q};const n=today();for(const k of['w','fat'])if(Q[k]&&was?.[k]!==Q[k])logBody(k,Q[k]);/* 新使用者：記帳、健身先收起來；nw 是開始用的時間，合併時舊帳號的設定優先 */
       if(!was){S.set.nw=Date.now();S.set.hide=['pay','gym']}if(S.set.tr!==1)S.set.tr=0;cur=n;save();go('home')};$('#bk').onclick=()=>{quizStep--;quiz()};return}
   const s=steps[quizStep];
-  $('#app').innerHTML=`<div class="bar"><u style="width:${(quizStep+1)/steps.length*100}%"></u></div><h1 style="margin:34px 0 6px">${s[0]}</h1>${s[1]()}${s[2]?'':'<button class="btn" id="ok">下一步</button>'}${quizStep||re?`<button class="btn ghost" id="bk">${quizStep?'上一步':'取消'}</button>`:fbOn()&&!L?'<button class="btn ghost" id="ci">已經有紀錄，用 Google 登入</button>':''}`;if(!re)bindCloud();
+  $('#app').innerHTML=`<div class="bar"><u style="width:${(quizStep+1)/steps.length*100}%"></u></div><h1 style="margin:34px 0 6px">${s[0]}</h1>${s[1]()}${s[2]?'':'<button class="btn" id="ok">下一步</button>'}${quizStep||re?`<button class="btn ghost" id="bk">${quizStep?'上一步':'取消'}</button>`:fbOn()&&!L?'<button class="btn ghost" id="ci">已經有紀錄，用 Google 登入</button>':''}${!re&&L?`<div class="ctr" style="margin-top:18px"><p class="mut sm" style="margin:0;overflow-wrap:anywhere">已登入 ${esc(L.email)}</p><button class="lnk" id="qf">找我的備份</button><button class="lnk" id="qo" style="margin-left:22px">登出</button></div>`:''}`;if(!re){bindCloud();bindQuizAcc()};
   $$('[data-o]').forEach(b=>b.onclick=()=>{Q[s[2]]=s[2]==='act'?+b.dataset.o:b.dataset.o;quizStep++;quiz()});
   if($('#bk'))$('#bk').onclick=()=>{if(quizStep){quizStep--;quiz()}else go('me')};
   if($('#ok'))$('#ok').onclick=()=>{
@@ -2115,6 +2115,10 @@ async function fbFind(){
   if(!t)return no('舊網址也沒有備份',`${esc(u.email)} 在那裡沒有備份，照原本的方式用就好。`);
   try{localStorage.setItem(FBK,'1')}catch(e){}L={uid:u.uid,email:u.email,t:0,dirty:true};gSet(null);gHold=gDiff=false;keepL();shut();toast('正在拿回備份…');await sync();render();if(L)foundSheet()}
 const oldBtn=()=>FB.apiKey&&!fbU()?'<div class="ctr" style="margin-top:8px"><button class="lnk" id="obk">以前用舊網址備份過</button></div>':'';
+/* 問卷還沒填完、但已經登入：看得到帳號，可以再找一次備份或登出 */
+function bindQuizAcc(){
+  if($('#qf'))$('#qf').onclick=async()=>{const b=$('#qf');b.disabled=true;b.textContent='正在找…';if(L.g&&!gOk()){const u=await gAuth(L.email);if(!u||!L||u.uid!==L.uid){render();if(u&&L)sureAcc(u);return}gSet(u.tk)}gHold=false;L.at=0;await sync();render();if(L)foundSheet()};
+  if($('#qo'))$('#qo').onclick=async()=>{const g=L.g;clearTimeout(cTimer);cState='';L=null;keepL();if(g){gSet(null);gHold=gDiff=false}else try{(await loadSDK()).signOut(auth)}catch(e){}render();toast('已登出')}}
 function foundSheet(){
   if(S.profile){const d=Object.values(S.days).filter(x=>x.foods.length);sheet('備份還原好了',`<p>找到 ${esc(L.email)} 的備份，已經放回這台。</p><div class="list"><div><span>記錄天數</span><span class="v">${fmt(d.length)} 天</span></div><div><span>食物</span><span class="v">${fmt(d.reduce((a,x)=>a+x.foods.length,0))} 筆</span></div></div><button class="btn" id="ok">開始使用</button>`);$('#ok').onclick=shut;return}
   if(!L.at){sheet('還沒查到備份',`<p>現在連不上雲端，不確定有沒有備份。先不要重新填，等一下再試一次。</p><button class="btn" id="ok">再試一次</button><button class="btn ghost" id="no">先繼續填</button>`);$('#no').onclick=shut;$('#ok').onclick=async()=>{const b=$('#ok');b.disabled=true;b.textContent='正在找…';if(L.g&&!gOk())await gSync();else await sync();if(!L)return;render();foundSheet()};return}
