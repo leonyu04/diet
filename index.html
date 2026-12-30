@@ -257,7 +257,7 @@ function push_(sub, msg) {
 <dialog id="dlg" aria-label="視窗"></dialog><dialog id="T" aria-label="使用導覽"></dialog><div id="toast" role="status" popover="manual"></div>
 <script>
 'use strict';
-const VERSION='2.13.2';
+const VERSION='2.13.3';
 const FEEDBACK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScUQ6VhOK_eUiE5yqw9-3Ges-WnaffQXfsghG6egy9MtGELOQ/viewform";      /* Google 表單的完整 /viewform 網址，或 forms.gle 短網址。空的就不顯示按鈕 */
 const FEEDBACK_PREFILL_ENTRY = "entry.264480549"; /* 選填，例如 "entry.123456789"。空的就直接開原網址 */
 /* 回饋表單的網址。預填只有版本和裝置類型，不可以放金鑰、紀錄、信箱或 localStorage 的內容 */
@@ -862,8 +862,9 @@ function me(){
   if(sec==='bk'){bindCloud();
   $('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(outS())],{type:'application/json'}));a.download=`Diet Tracker備份_${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
   $('#im').onclick=()=>$('#fi').click();
-  $('#fi').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());if(!o.profile||!o.days)throw 0;sheet('匯入備份',`<p>備份裡有 ${Object.keys(o.days).length} 天的紀錄。${L?'匯入後會和雲端上的紀錄合在一起。':`匯入後會蓋掉這台裝置現在的 ${Object.keys(S.days).length} 天。`}</p><button class="btn" id="ok">匯入</button>`);$('#ok').onclick=()=>{const old=S;S=adopt(o);S.pu=S.su=Date.now();for(const k of['rm','wk']){delete S.set[k];if(old.set[k])S.set[k]=old.set[k]}for(const f of S.inb){f.up=Date.now();delete S.del[f.id];delete old.del[f.id]}for(const f of[...Object.values(S.days).flatMap(d=>[...d.foods,...d.ex]),...S.mine,...S.shk,...S.left,...S.fav]){f.up=Date.now()}for(const f of[...S.mine,...S.shk,...S.left])delete S.del[f.id];for(const f of S.fav)delete S.del[favId(f)];for(const d of Object.values(S.days))for(const f of[...d.foods,...d.ex])delete S.del[f.id];if(L){for(const f of Object.values(S.days).flatMap(d=>[...d.foods,...d.ex]))delete old.del[f.id];for(const f of[...S.mine,...S.shk,...S.left])delete old.del[f.id];for(const f of S.fav)delete old.del[favId(f)];S=merge(S,old);L.t=-1}cur=today();save();shut();render();toast('已匯入')}}catch(_){toast('這不是Diet Tracker的備份檔')}e.target.value=''};}
+  $('#fi').onchange=readBackup;}
 }
+async function readBackup(e){try{const o=JSON.parse(await e.target.files[0].text());if(!o.profile||!o.days)throw 0;sheet('匯入備份',`<p>備份裡有 ${Object.keys(o.days).length} 天的紀錄。${L?'匯入後會和雲端上的紀錄合在一起。':`匯入後會蓋掉這台裝置現在的 ${Object.keys(S.days).length} 天。`}</p><button class="btn" id="ok">匯入</button>`);$('#ok').onclick=()=>{const old=S;S=adopt(o);S.pu=S.su=Date.now();for(const k of['rm','wk']){delete S.set[k];if(old.set[k])S.set[k]=old.set[k]}for(const f of S.inb){f.up=Date.now();delete S.del[f.id];delete old.del[f.id]}for(const f of[...Object.values(S.days).flatMap(d=>[...d.foods,...d.ex]),...S.mine,...S.shk,...S.left,...S.fav]){f.up=Date.now()}for(const f of[...S.mine,...S.shk,...S.left])delete S.del[f.id];for(const f of S.fav)delete S.del[favId(f)];for(const d of Object.values(S.days))for(const f of[...d.foods,...d.ex])delete S.del[f.id];if(L){for(const f of Object.values(S.days).flatMap(d=>[...d.foods,...d.ex]))delete old.del[f.id];for(const f of[...S.mine,...S.shk,...S.left])delete old.del[f.id];for(const f of S.fav)delete old.del[favId(f)];S=merge(S,old);L.t=-1}cur=today();save();shut();render();toast('已匯入')}}catch(_){toast('這不是Diet Tracker的備份檔')}e.target.value=''}
 function addCat(t){const n=String(t||'').trim();if(!n){toast('請填名稱');return null}const same=cats().find(x=>x.n===n);let k;if(same){k=same.id;if(same.del)S.set.cats=cats().map(x=>x===same?{id:x.id,n:x.n}:x)}else{k='c'+uid();S.set.cats=[...cats(),{id:k,n}]}save();return k}
 /* 匯出的檔案可能會傳給別人：提醒和小工具的鑰匙不放進去。Gemini 金鑰本來就不在 S 裡 */
 const outS=()=>{const{rm,wk,...set}=S.set;return{...S,set}};
@@ -2006,7 +2007,7 @@ const FB=/*FB*/{apiKey:'AIzaSyCiq4nEjXATSCf5Q0CSd4FFoWtHEbswezI',authDomain:'die
    主人換新裝置時，網址後面加 #firebase 打開一次，登入才會走 Firebase。真正擋住別人的是資料庫規則 */
 const GID=/*GID*/'398109231751-nb529pt87qj6760plgu7rt66pjtu5ht1.apps.googleusercontent.com'/*END*/,CK='cookieDiet.cloud',FBK='cookieDiet.fb';
 let L=null,syncing=null,cTimer=0,cState='',auth=null,sdk=null;try{L=JSON.parse(localStorage.getItem(CK))}catch(e){}
-try{if(location.hash==='#firebase'){localStorage.setItem(FBK,'1');history.replaceState(history.state,'',location.pathname+location.search)}if(L&&!L.g)localStorage.setItem(FBK,'1')}catch(e){}
+try{if(location.hash==='#firebase'){localStorage.setItem(FBK,'1');history.replaceState(history.state,'',location.pathname+location.search);if(L?.g){L=null;localStorage.removeItem(CK)}}if(L&&!L.g)localStorage.setItem(FBK,'1')}catch(e){}
 const own=()=>{try{return localStorage.getItem(FBK)==='1'}catch(e){return false}},fbU=()=>!!(FB.apiKey&&FB.authDomain&&FB.databaseURL)&&(L?!L.g:own()),fbOn=()=>fbU()||!!GID;
 if(L&&!S.profile)L.t=0; /* 這台的紀錄不見了：先從雲端拿回來，不能拿空的去蓋 */
 const keepL=()=>{try{L?localStorage.setItem(CK,JSON.stringify(L)):localStorage.removeItem(CK)}catch(e){}};
@@ -2017,7 +2018,7 @@ const newer=(a,b)=>(b.up||0)>(a.up||0)?b:a;
 function union(a,b,id,del){const m=new Map;for(const x of[...(a||[]),...(b||[])]){const i=id(x);m.set(i,m.has(i)?newer(m.get(i),x):x)}return[...m].filter(([i,x])=>!(del[i]>=(x.up||0))).map(x=>x[1])}
 function merge(a,b){ /* 兩台的紀錄合在一起：每一筆各自比時間，刪掉的不會跑回來 */
   a=adopt(a);b=adopt(b);const r={...a,...b,...blank()},del=r.del={...a.del};for(const k in b.del)del[k]=Math.max(del[k]||0,b.del[k]);
-  const P=!a.profile||(b.profile&&(b.pu||0)>(a.pu||0))?b:a,na=a.set.nw||0,nb=b.set.nw||0,T=a.profile&&b.profile&&na!==nb?na<nb?a:b:(b.su||0)>(a.su||0)?b:a;r.profile=P.profile;r.pu=P.pu||0;r.set=T.set;r.su=T.su||0;
+  const P=!a.profile||(b.profile&&(b.pu||0)>(a.pu||0))?b:a,na=a.set.nw||0,nb=b.set.nw||0,T=a.profile&&b.profile&&na!==nb?na<nb?a:b:(b.su||0)>(a.su||0)?b:a;const Q0=a.profile&&b.profile&&na!==nb?T:P;/* 新網址或新手機剛填的問卷，不蓋掉原本帳號的身體資料 */r.profile=Q0.profile;r.pu=Math.max(a.pu||0,b.pu||0);r.set=T.set;r.su=T.su||0;
   const byId=(x,y)=>x.id<y.id?-1:x.id>y.id?1:0;
   for(const k of new Set([...Object.keys(a.days),...Object.keys(b.days)].sort())){const x=a.days[k]||{foods:[],ex:[],water:0},y=b.days[k]||{foods:[],ex:[],water:0},w=(y.wu||0)>(x.wu||0)||(!a.days[k])?y:x,g=(y.gu||0)>(x.gu||0)||!x.goal?y:x;
     r.days[k]={...x,...y,foods:union(x.foods,y.foods,f=>f.id,del).sort(byId),ex:union(x.ex,y.ex,f=>f.id,del).sort(byId),water:w.water||0,wu:w.wu||0,goal:g.goal,gt:g.gt,gu:g.gu||0,...(g.act||x.act||y.act?{act:g.act||x.act||y.act}:{})}}
@@ -2101,9 +2102,25 @@ function sureAcc(u){
   const other=L&&L.uid!==u.uid;
   sheet('確認帳號',`<p>你登入的是 <b>${esc(u.email)}</b>。</p>${other?`<p>這台的紀錄屬於 ${esc(L.email)}。換帳號會清掉這台的紀錄，改用新帳號雲端上的。${L.dirty?'<b>這台還有沒同步的紀錄，會不見。</b>':''}</p>`:S.profile?'<p>這台的紀錄會存進這個帳號。如果雲端已經有紀錄，兩邊會合在一起。</p>':''}${u.tk?'<p class="mut sm">備份存在你自己的雲端硬碟，開發者看不到，App 也看不到你其他檔案。</p>':''}<button class="btn" id="ok">${other?'清掉並換帳號':'就用這個帳號'}</button><button class="btn ghost" id="no">不是我，登出</button>`);
   $('#no').onclick=async()=>{if(!u.tk)await(await loadSDK()).signOut(auth);shut();if(L&&!L.g)say('登入過期，請重新登入')};
-  $('#ok').onclick=async()=>{if(other){S=blank();seenP='null';seenS=JSON.stringify(S.set);store();quizStep=0;Q={}}if(!L||other)L={uid:u.uid,email:u.email,t:0,dirty:true,...(u.tk?{g:1,photo:u.photo}:{})};if(u.tk){gSet(u.tk);gHold=gDiff=false}keepL();shut();render();await sync();render()};
+  $('#ok').onclick=async()=>{if(other){S=blank();seenP='null';seenS=JSON.stringify(S.set);store();quizStep=0;Q={}}if(!L||other)L={uid:u.uid,email:u.email,t:0,dirty:true,...(u.tk?{g:1,photo:u.photo}:{})};if(u.tk){gSet(u.tk);gHold=gDiff=false}keepL();const empty=!S.profile;shut();render();if(empty)toast('正在找你的備份…');await sync();render();if(empty&&L)foundSheet()};
 }
-const cloudCard=()=>!fbOn()?'<p class="mut sm">紀錄只存在這台裝置的瀏覽器。清除瀏覽資料或換手機前，記得先匯出。</p>':L?`<div class="list"><div><span class="g">${esc(L.email)}<br><span class="mut sm" id="cs">${esc(cState||'已登入')}</span></span><button class="lnk" id="cn">立刻同步</button></div></div><button class="btn ghost" id="ck1">檢查備份</button><div class="row" style="margin-top:12px"><button class="lnk" id="ci">重新登入或換帳號</button><button class="del" id="co">登出</button></div>`:`<p class="mut sm">${fbU()?'登入一次，之後每次記錄都會自動備份，手機和電腦看到同一份。':'備份會存到你自己的 Google 雲端硬碟，開發者看不到。Google 的授權約一小時就過期，之後有新紀錄時，首頁會有一行小字，點一下就好。'}</p><button class="btn" id="ci">用 Google 登入</button>${loginTip()}`;
+/* 看帳號：這個帳號在 Firebase 本來就有備份，才改走 Firebase；沒有就登出，什麼都不寫進去 */
+async function fbFind(){
+  if(inApp())return;let b,u;try{b=await loadSDK()}catch(e){return toast('登入程式載不下來，請檢查網路')}
+  try{const g=new b.GoogleAuthProvider;g.setCustomParameters(L?.email?{login_hint:L.email}:{prompt:'select_account'});u=(await b.signInWithPopup(auth,g)).user}catch(e){return logErr(e)}
+  const old=L,no=async(h,t)=>{try{await b.signOut(auth)}catch(e){}sheet(h,`<p>${t}</p><button class="btn" id="ok">知道了</button>`);$('#ok').onclick=()=>{shut();if(!S.profile&&L)foundSheet()}};
+  if(old&&old.email!==u.email)return no('帳號不一樣',`這台登入的是 ${esc(old.email)}，請選同一個帳號。`);
+  let t; /* 先只看有沒有，還不換 L，免得背景同步把紀錄寫進去 */
+  try{const r=await fetch(`${FB.databaseURL.replace(/\/+$/,'')}/users/${u.uid}/t.json?auth=${await u.getIdToken()}`);if(!r.ok&&r.status!==401)throw 0;t=r.ok?await r.json():null}catch(e){return no('現在連不上','等一下再試一次。')}
+  if(!t)return no('舊網址也沒有備份',`${esc(u.email)} 在那裡沒有備份，照原本的方式用就好。`);
+  try{localStorage.setItem(FBK,'1')}catch(e){}L={uid:u.uid,email:u.email,t:0,dirty:true};gSet(null);gHold=gDiff=false;keepL();shut();toast('正在拿回備份…');await sync();render();if(L)foundSheet()}
+const oldBtn=()=>FB.apiKey&&!fbU()?'<div class="ctr" style="margin-top:8px"><button class="lnk" id="obk">以前用舊網址備份過</button></div>':'';
+function foundSheet(){
+  if(S.profile){const d=Object.values(S.days).filter(x=>x.foods.length);sheet('備份還原好了',`<p>找到 ${esc(L.email)} 的備份，已經放回這台。</p><div class="list"><div><span>記錄天數</span><span class="v">${fmt(d.length)} 天</span></div><div><span>食物</span><span class="v">${fmt(d.reduce((a,x)=>a+x.foods.length,0))} 筆</span></div></div><button class="btn" id="ok">開始使用</button>`);$('#ok').onclick=shut;return}
+  if(!L.at){sheet('還沒查到備份',`<p>現在連不上雲端，不確定有沒有備份。先不要重新填，等一下再試一次。</p><button class="btn" id="ok">再試一次</button><button class="btn ghost" id="no">先繼續填</button>`);$('#no').onclick=shut;$('#ok').onclick=async()=>{const b=$('#ok');b.disabled=true;b.textContent='正在找…';if(L.g&&!gOk())await gSync();else await sync();if(!L)return;render();foundSheet()};return}
+  sheet('這個帳號還沒有備份',`<p>${L.g?`${esc(L.email)} 的雲端硬碟裡找不到 Diet Tracker 的備份。`:`${esc(L.email)} 還沒有備份。`}</p><p class="mut sm">第一次用的話，繼續填就好，填完會自動開始備份。</p><button class="btn" id="ok">第一次用，繼續填</button><button class="btn ghost" id="im">匯入備份檔</button><input type="file" id="fi" accept=".json,application/json" hidden>${oldBtn()}<div class="ctr" style="margin-top:8px"><button class="lnk" id="no">換一個帳號</button></div>`);
+  if($('#obk')){loadSDK().catch(()=>{});$('#obk').onclick=fbFind}$('#ok').onclick=shut;$('#im').onclick=()=>$('#fi').click();$('#fi').onchange=readBackup;$('#no').onclick=()=>{shut();signIn()}}
+const cloudCard=()=>!fbOn()?'<p class="mut sm">紀錄只存在這台裝置的瀏覽器。清除瀏覽資料或換手機前，記得先匯出。</p>':L?`<div class="list"><div><span class="g">${esc(L.email)}<br><span class="mut sm" id="cs">${esc(cState||'已登入')}</span></span><button class="lnk" id="cn">立刻同步</button></div></div><button class="btn ghost" id="ck1">檢查備份</button><div class="row" style="margin-top:12px"><button class="lnk" id="ci">重新登入或換帳號</button><button class="del" id="co">登出</button></div>${oldBtn()}`:`<p class="mut sm">${fbU()?'登入一次，之後每次記錄都會自動備份，手機和電腦看到同一份。':'備份會存到你自己的 Google 雲端硬碟，開發者看不到。Google 的授權約一小時就過期，之後有新紀錄時，首頁會有一行小字，點一下就好。'}</p><button class="btn" id="ci">用 Google 登入</button>${oldBtn()}${loginTip()}`;
 /* 把雲端那份抓下來，一類一類和這台比 */
 const KINDS=[['食物紀錄',o=>Object.entries(o.days).flatMap(([k,d])=>d.foods.map(f=>[k,f])),'筆'],['喝水',o=>Object.entries(o.days).filter(([,d])=>d.water).map(([k,d])=>[k,d.water]),'天'],['運動',o=>Object.entries(o.days).flatMap(([k,d])=>d.ex.map(f=>[k,f])),'筆'],['每天的目標和活動量',o=>Object.entries(o.days).filter(([,d])=>d.goal).map(([k,d])=>[k,d.goal,d.gt,d.act||0]),'天'],['體重、體脂、肌肉、內臟脂肪',o=>Object.entries(o.body).flatMap(([k,a])=>a.map(x=>[k,x])),'筆'],['InBody 報告',o=>o.inb,'份'],['常吃餐點',o=>o.fav,'樣'],['餐點裡的食材',o=>Object.entries(o.days).flatMap(([k,d])=>d.foods.flatMap(f=>(f.src0?.parts||[]).map(x=>[k,f.id,x]))),'樣'],['我的食物和條碼',o=>o.mine,'樣'],['蛋白飲和健康飲品',o=>o.shk,'款'],['還沒吃完的食物',o=>o.left,'份'],['健身動作',o=>Object.entries(o.days).flatMap(([k,d])=>d.ex.filter(e=>e.w).flatMap(e=>e.w.l.map(m=>[k,e.id,m]))),'個'],['身體資料和目標',o=>o.profile?[o.profile]:[],'份'],['價錢和花費分類',o=>Object.entries(o.days).flatMap(([k,d])=>d.foods.filter(f=>f.pr!=null).map(f=>[k,f.id,f.pr,f.ct||''])),'筆'],['自訂的類別',o=>[...(o.set.cats||[]),...(o.set.exl||[])],'樣'],['設定',o=>[o.set],'份']];
 async function checkBackup(){
@@ -2112,7 +2129,7 @@ async function checkBackup(){
     const o=adopt(JSON.parse(c.d)),set=a=>a.map(canon).sort().join('\n'),rows=KINDS.map(([n,f,u])=>{const a=f(S),b=f(o);return[n,a.length,b.length,u,set(a)===set(b)]}),all=rows.every(x=>x[4]),d=new Date(c.t);
     $('#cb').outerHTML=`<p><b>${all?'全部一樣，備份是完整的。':'有地方不一樣，請按「立刻同步」後再檢查一次。'}</b></p><div class="list">${rows.map(([n,a,b,u,y])=>`<div><span class="g">${n}<br><span class="mut sm">${a===b?`${fmt(a)} ${u}`:`這台 ${fmt(a)} ${u}，雲端 ${fmt(b)} ${u}`}</span></span><span class="v">${y?'✓':'不一樣'}</span></div>`).join('')}</div><p class="mut sm">雲端這份存於 ${d.getMonth()+1}月${d.getDate()}日 ${hm(d)}${L.g?'':`，用了 ${fmt(Math.max(1,c.d.length/3e4))}% 的空間`}。不會備份的有：Gemini 金鑰、AI 用量、拍的照片。</p>`;
   }catch(e){bad(e.login?'登入過期了，請重新登入後再檢查。':'現在連不上雲端，等一下再試。')}}
-function bindCloud(){if(!fbOn())return;if($('#ck1'))$('#ck1').onclick=async()=>{if(L?.g&&(gHold||!gOk())&&!await gSync())return;checkBackup()};(fbU()?loadSDK:loadG)().catch(()=>{});if($('#ci'))$('#ci').onclick=signIn;if($('#cn'))$('#cn').onclick=()=>L?.g?gSync():sync();
+function bindCloud(){if(!fbOn())return;if($('#ck1'))$('#ck1').onclick=async()=>{if(L?.g&&(gHold||!gOk())&&!await gSync())return;checkBackup()};(fbU()?loadSDK:loadG)().catch(()=>{});if($('#ci'))$('#ci').onclick=signIn;if($('#obk'))$('#obk').onclick=fbFind;if($('#cn'))$('#cn').onclick=()=>L?.g?gSync():sync();
   if($('#co'))$('#co').onclick=()=>{sheet('登出',`<p>${L.dirty?'<b>還有紀錄沒同步完，現在清掉會不見。</b>':'紀錄都在雲端，再登入就會回來。'}</p><button class="btn" id="o1">登出，紀錄留在這台</button><button class="btn ghost" id="o2">登出並清掉這台的紀錄</button>`);const gg=L.g,out=async()=>{if(gg){gSet(null);gHold=gDiff=false}else try{(await loadSDK()).signOut(auth)}catch(e){}shut();render()};$('#o1').onclick=()=>{clearTimeout(cTimer);cState='';L=null;keepL();out()};$('#o2').onclick=()=>{clearTimeout(cTimer);cState='';L=null;keepL();S=blank();seenP='null';seenS=JSON.stringify(S.set);store();quizStep=0;Q={};tab='home';out()}}}
 
 /* ===== 手機小工具（Android App）：同步成功後把今天的幾個數字放到 w/<鑰匙>，小工具只讀得到那一包。
