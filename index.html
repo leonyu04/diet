@@ -107,7 +107,7 @@ dialog::backdrop,.gb{background:#1a2a20a6}
 .fw{margin-top:8px}.fn{display:grid;grid-template-columns:30px 1fr;gap:10px;position:relative;padding-bottom:12px}.fn:not(:last-child)::before{content:'';position:absolute;left:14px;top:30px;bottom:0;border-left:2px dashed var(--edge)}.fn>i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:var(--line);color:var(--ink)}.fn.st>i{background:var(--acc);color:#fff}.fn>div{background:var(--card);border-radius:16px;padding:9px 13px 10px;min-width:0}.fn p{margin:0;line-height:1.45;overflow-wrap:anywhere}
 .ef{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ef span{display:inline-flex;align-items:center;gap:4px;background:#dbe6d3;border-radius:99px;padding:2px 10px 2px 7px;font-size:13px;font-weight:700;color:var(--acc)}
 dialog.rcs{width:100%;max-width:480px;height:100dvh;max-height:100dvh;margin:0 auto;border-radius:0;overflow:hidden;transition:background .3s}.rcs .sh{height:100%;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box}.rcs .sh>.row{order:1;margin-top:6px}
-.sgs{display:flex;gap:5px;order:0}.sgs button{flex:1;padding:6px 0}.slf{margin-left:auto;margin-right:12px;font-size:13px;opacity:.8}.sgs button{position:relative}.sgs i,.sgs u{display:block;height:3px;border-radius:2px;background:currentColor}.sgs i{opacity:.25}.sgs .on i{opacity:1}.sgs u{position:absolute;left:0;right:0;top:6px;transform:scaleX(0);transform-origin:0 50%}.wb{position:relative;display:flex;gap:4px;text-align:center;font-size:13px}.wb span{flex:1}.wb em{display:flex;height:clamp(60px,13dvh,110px);align-items:flex-end;justify-content:center;margin-bottom:8px}.huge b{display:inline-block;transform-origin:50% 80%}.wb u{display:block;width:16px;border-radius:5px;background:var(--cookie);transform-origin:50% 100%}.wb u.y{background:var(--acc)}.wb svg{display:block;margin:0 auto 2px}.wb s{position:absolute;left:12px;right:12px;top:calc(14px + clamp(60px,13dvh,110px)*var(--gl));border-top:1.5px dashed var(--edge)}.spg .tr i{transform-origin:0 50%}
+.sgs{display:flex;gap:5px;order:0}.lv{order:2;margin:0;font-size:12.5px;opacity:.8}.lv~.spg{order:3}.sgs button{flex:1;padding:6px 0}.slf{margin-left:auto;margin-right:12px;font-size:13px;opacity:.8}.sgs button{position:relative}.sgs i,.sgs u{display:block;height:3px;border-radius:2px;background:currentColor}.sgs i{opacity:.25}.sgs .on i{opacity:1}.sgs u{position:absolute;left:0;right:0;top:6px;transform:scaleX(0);transform-origin:0 50%}.wb{position:relative;display:flex;gap:4px;text-align:center;font-size:13px}.wb span{flex:1}.wb em{display:flex;height:clamp(60px,13dvh,110px);align-items:flex-end;justify-content:center;margin-bottom:8px}.huge b{display:inline-block;transform-origin:50% 80%}.wb u{display:block;width:16px;border-radius:5px;background:var(--cookie);transform-origin:50% 100%}.wb u.y{background:var(--acc)}.wb svg{display:block;margin:0 auto 2px}.wb s{position:absolute;left:12px;right:12px;top:calc(14px + clamp(60px,13dvh,110px)*var(--gl));border-top:1.5px dashed var(--edge)}.spg .tr i{transform-origin:0 50%}
 .spg{order:2;flex:1;min-height:0;margin:0 -18px;touch-action:pan-y;user-select:none;-webkit-user-select:none}.spg section{height:100%;box-sizing:border-box;padding:0 18px;overflow-y:auto;overscroll-behavior:contain}.spg section[hidden]{display:none}.spg .s1:not([hidden]){display:flex;flex-direction:column;justify-content:center}
 .rcs[data-p="0"]{background:#2f6b4a}.rcs[data-p="0"] .sh,.rcs[data-p="0"] .x{color:#f3f7ee}.rcs[data-p="1"]{background:#dbe6d3}.spg .s1>.mut{color:#cfe0cf}.spg .s1 .box,.spg .s1 .m3{color:var(--ink)}.spg .s1 .box{margin:0}
 .spg .s2:not([hidden]){display:flex;flex-direction:column;justify-content:center}.spg .s1{text-align:center}
@@ -851,13 +851,13 @@ function me(){
   wid:()=>widCard(),
   gen:()=>`<label>每天喝水目標（ml）<input id="sw" inputmode="numeric" value="${S.set.water}"></label><label>一杯是多少（ml）<input id="sc" inputmode="numeric" value="${S.set.cup}"></label>
   <label>一天從幾點開始<select id="sd">${[0,1,2,3,4,5].map(h=>`<option value="${h}" ${h===S.set.dayStart?'selected':''}>${pad(h)}:00</option>`).join('')}</select></label>
-  <label>一週從哪天開始<select id="s7"><option value="1">週一</option><option value="0" ${ws1()?'':'selected'}>週日</option></select></label><p class="mut sm">月曆、每週回顧、記帳和健身都會跟著改，連勝不會斷。</p>
+  <label>一週從哪天開始<select id="s7"><option value="1">週一</option><option value="0" ${ws1()?'':'selected'}>週日</option></select></label><p class="mut sm">月曆、每週回顧、記帳和健身都會跟著改，連勝不會斷。回顧在每週六、日、一看得到。</p>
   <label class="chk" style="margin-top:18px"><input type="checkbox" id="sx" ${S.set.exAdd?'checked':''}>運動消耗加回當天額度</label><p class="mut sm">練的那天本來就會多加一點。打開這個會改成把消耗的 72% 全部加回，可能和活動量重複算。</p>`,
   ntf:()=>`<label class="chk" style="margin-top:6px"><input type="checkbox" id="nr" ${ntOn()?'checked':''}>記完一餐，馬上跳通知吐槽</label><p class="mut sm" id="nx1" role="status" style="margin:8px 0 0">${ntSay()}</p><label class="chk" style="margin-top:18px"><input type="checkbox" id="nn" ${ntf().n?'checked':''}>通知上顯示食物名稱</label><p class="mut sm" style="margin:8px 0 0">沒勾的話，通知上只有吐槽。</p><button class="btn ghost" id="nt" ${ntOn()?'':'disabled'}>試一則</button><p class="mut sm">只管這台裝置。</p><h2>每天提醒</h2>${S.set.rm?`${[['f','飲食','那天已經記過就不會吵你。'],['g','健身','那天練過，或這週已經練滿，就不會吵你。']].filter(x=>x[0]!=='g'||shows('gym')).map(([k,n,x])=>`<div class="row" style="margin-top:14px"><label class="chk"><input type="checkbox" data-rm="${k}" ${rmOn(k)?'checked':''}>${n}提醒</label><input type="time" data-rt="${k}" value="${rmT(k)}" aria-label="${n}提醒時間" style="width:auto;margin:0"></div><p class="mut sm" style="margin:4px 0 0">${x}</p>`).join('')}<p class="mut sm" id="rmx" role="status"></p><button class="btn ghost" id="rmt" ${rmOn('f')||rmOn('g')?'':'disabled'}>送一則定時提醒試試</button><p class="mut sm">每 5 分鐘看一次時間，手機省電時可能再晚一點。</p><div class="ctr"><button class="del" id="rmd">中斷連線</button></div>`:`<p class="mut sm">App 關著也能在固定時間提醒你。要先用你自己的 Google 帳號設定一次，用電腦做比較方便。</p><button class="btn" id="rmc">開始設定</button>`}`,
   cat:()=>`<h2>花費分類</h2><div class="list">${cats().filter(c=>!c.del).map(c=>`<div><span class="g">${esc(c.n)}</span><button class="lnk" data-rn="${esc(c.id)}">改名</button><button class="del" data-rc="${esc(c.id)}">刪除</button></div>`).join('')}</div><button class="btn ghost" id="ac1">新增花費分類</button>
   <h2>運動</h2><div class="list">${exs().map((e,i)=>`<div><span class="g">${esc(e[0])}<br><span class="mut sm">${e[1]<4?'輕鬆':e[1]<7?'中等':'激烈'}，30 分鐘約 ${fmt((e[1]-1)*S.profile.w/2)} kcal</span></span><button class="del" data-re="${i}">刪除</button></div>`).join('')}</div><button class="btn ghost" id="ae1">新增運動</button><p class="mut sm">刪除類別不會動到以前的紀錄。</p>`,
   bk:()=>`${cloudCard()}<div class="two"><button class="btn ghost" id="ex">匯出備份</button><button class="btn ghost" id="im">匯入備份</button></div><p class="mut sm">匯出的檔案有你的飲食和身體紀錄，不含任何金鑰。</p><input type="file" id="fi" accept=".json,application/json" hidden>`,
-  ai:()=>`<label class="chk" style="margin-top:6px"><input type="checkbox" id="tau" ${tipS().au===1?'checked':''}>營養提醒自動請 AI 分析</label><p class="mut sm" style="margin:4px 0 18px">某一項一直不夠或太多，或每週回顧出來時，把最近幾天吃的、平均、體重和目標傳給 Gemini 找原因。一天最多 1 次。</p>${aiCard()}${aiKey()?'<button class="btn ghost" id="aik">更換或移除 Gemini 金鑰</button>':''}`,
+  ai:()=>`<label class="chk" style="margin-top:6px"><input type="checkbox" id="tau" ${tipS().au===1?'checked':''}>營養提醒自動請 AI 分析</label><p class="mut sm" style="margin:4px 0 18px">某一項一直不夠或太多，或每週回顧出來時，把最近幾天吃的、平均、體重和目標傳給 Gemini 找原因。提醒和回顧一天各最多 1 次。</p>${aiCard()}${aiKey()?'<button class="btn ghost" id="aik">更換或移除 Gemini 金鑰</button>':''}`,
   mine:()=>`${[0,1].map(h=>{const l=shkL(h);return`<h2>${HDN[h]}</h2>${l.length?`<div class="list">${l.map(f=>`<button data-sk="${esc(f.id)}"><span class="g">${esc(f.n)}<br><span class="mut sm">${h?`一杯 ${fmt(f.sc*100)} ml，${fmt(f.k*f.sc)} kcal`:`一匙 ${fmt(f.g,1)} g，一次 ${fmt(f.sc,1)} 匙，加水 ${fmt(f.ml)} ml`}${shkPay(f,f.sc)!=null?`，約 ${money(shkPay(f,f.sc))}`:''}</span></span><span class="mut">›</span></button>`).join('')}</div>`:`<p class="mut">${h?'豆漿、牛奶這類。':''}拍成分表或照著填，之後記一餐時點一下就好。</p>`}<button class="btn ghost" id="sk${h}">新增${HDN[h]}</button>`}).join('')}<h2>常吃</h2>${S.fav.length?`<div class="list">${S.fav.map((f,i)=>`<div><span class="g">${esc(f.n)}<br><span class="mut sm">${f.parts?f.parts.length+' 樣食材，':''}${fmt(f.k*(f.b!==1&&f.sv?f.sv/f.b:1))} kcal</span></span><button class="del" data-rf="${i}">刪除</button></div>`).join('')}</div>`:`<p class="mut">${tt('fav0')}</p>`}<h2>手動輸入和條碼</h2>${S.mine.length?`<div class="list">${S.mine.map(f=>`<button data-e="${esc(f.id)}"><span class="g">${esc(f.n)}${f.bc?`<br><span class="mut sm">${esc(f.bc)}</span>`:''}</span><span class="mut">›</span></button>`).join('')}</div>`:'<p class="mut">手動輸入過的食物會出現在這裡。</p>'}`,
   about:()=>`<p class="mut sm">${FDA.length?'食材：衛生福利部食品藥物管理署「食品營養成分資料集」，政府資料開放授權條款第 1 版。':''}包裝商品：<a href="https://world.openfoodfacts.org" style="color:var(--acc)">Open Food Facts</a>（ODbL），由網友填寫，可能有錯。標「估計」的外食和 AI 的結果都是約略值。</p><p class="mut sm"><b>免責聲明</b>：熱量、營養素和目標都是估算，僅供參考，不是醫療建議，也不是營養師處方。有疾病、懷孕或飲食障礙的人，請先問醫師或營養師。</p><p class="mut sm"><b>隱私</b>：紀錄存在這台裝置的瀏覽器。${fbU()?'登入備份後，也會存一份在雲端資料庫。':GID?'開了備份，會存一份在你自己的 Google 雲端硬碟，開發者看不到。要刪掉的話，到雲端硬碟的「設定」裡的「管理應用程式」。':''}拍照辨識的照片會傳到 Google Gemini，請避免拍到人臉或個人資料。</p><button class="btn ghost" id="tr1">重看使用導覽</button><button class="btn ghost" id="sr1">算法和依據</button><div class="row mut sm" style="margin-top:14px"><span>版本 ${VERSION}</span><button class="lnk" id="rl">重新載入</button></div>`};
   A.innerHTML=`<div class="row"><button class="arrow" id="bk1" aria-label="回設定" style="margin-left:-10px">‹</button><h1 style="flex:1">${SECS[sec]}</h1>${X}</div><div style="margin-top:14px">${V[sec]()}</div>`;
@@ -1038,7 +1038,7 @@ const TT={
  b0:[['還沒有紀錄'],['還沒有紀錄'],['體重計在生灰塵']],
  b1:[['再記一次就有趨勢線'],['再記一次就有趨勢線'],['一個點畫不出線，再量一次']],
  payX:[['沒填的沒有算進花費。'],['沒填的沒有算進花費。'],['沒填的不會算，只是帳面好看而已。']],
- rcT:[['看看哪一餐最健康'],['看看哪一餐最健康'],['進來面對現實']],
+ rcT:[['看看本週冠軍是哪一餐'],['看看本週冠軍是哪一餐'],['進來面對現實']],
  fEat1:[['今天已經記了，連勝保住了。'],['今天已經記了，連勝保住了。'],['今天記了，火再借你燒一天。','今天過關，明天它還是會來討。']],
  fEat2:[['今天還沒記，記一筆就能接上。'],['今天還沒記，記一筆就能接上。'],['今天還沒記，火快熄了，你在滑手機。','今天還沒記，要在這裡斷掉嗎？']],
  fEat3:[['今天記第一筆，就從 1 天開始。'],['今天記第一筆，就從 1 天開始。'],['今天記一筆就是第 1 天。說「明天再開始」的都沒開始。']],
@@ -1080,8 +1080,8 @@ const TT={
  rec0:[['吃過的東西會出現在這裡。'],['吃過的東西會出現在這裡。'],['吃過的東西會出現在這裡。目前是空的，你餓不餓？']]};
 const tt=(k,x='')=>nth(TT[k][toneI()],k).replaceAll('{x}',x);
 
-/* ===== 每週回顧：至少 5 天有記錄才做；每個主題 7 天裡達成 6 天以上才稱讚，其他照語氣吐槽 */
-const RCMIN=5,RCOK=6,rcReady=w=>wkRec(w).length>=RCMIN;
+/* ===== 每週回顧：至少 5 天有記錄才做；還沒過完的那週 4 天就可以；每個主題 7 天裡達成 6 天以上才稱讚，其他照語氣吐槽 */
+const RCMIN=5,RCOK=6,rcReady=w=>wkRec(w).filter(k=>k<today()).length>=RCMIN-(rcLive(w)?1:0);
 /* 每個主題 [稱讚, 沒做到]，各有三種語氣 */
 const RT={
  k:[[['熱量很穩，做得好。'],['熱量幾乎天天達標。'],['熱量全勤，飯桶界的模範生。','天天吃到，原來忙不是理由。']],[['每餐多一點就會到。'],['有幾天沒吃到目標。'],['熱量有一天沒一天，肌肉在領臨時工的薪水。','目標擺在那裡，你跟它保持社交距離。','飯都不吃完，還想長肉？','週一吃得像選手，週四吃得像在修行。']]],
@@ -1806,12 +1806,17 @@ function shakeSheet(f,old){
     const d=dayW(cur),first=!d.foods.length;if(old)d.foods=d.foods.map(y=>y.id===old.id?e:y);else d.foods.push(e);wet(d,wa-(old?.wa||0));save();shut();old?render():stay(first);if(!old)ntFood(e);if(!old)toast(`已記下 ${fmt(e.p)} g 蛋白質${wa?`，水 +${wa} ml`:''}`);mvSay()};
   if(old)$('#rm').onclick=()=>{const d=dayW(cur);d.foods=d.foods.filter(y=>y.id!==old.id);wet(d,-(old.wa||0));gone(old.id);save();shut();render();toast('已刪除')}}
 
-/* ===== 每週回顧：都從紀錄現算，不另外存。像限時動態，一週結束的隔天 00:00 上架、維持 3 天；從首頁鈴鐺或進度頁右上角進去，到期就收起來 */
+/* ===== 每週回顧：都從紀錄現算，不另外存。像限時動態，每週六 00:00 上架，週六、日、一看得到；週末時那週可能還沒過完，所以算到昨天，每天會更新；從首頁鈴鐺或進度頁右上角進去，到期就收起來 */
 const RCK='cookieDiet.rc',wkDays=w=>[...Array(7)].map((_,i)=>shift(w,i)),wkRec=w=>wkDays(w).filter(k=>k<=today()&&day(k).foods.length);
-const rcWin=()=>{const t=today(),w=dow(t)<3?shift(sunOf(t),-7):null;return w&&rcReady(w)?w:null};
+const rcLive=w=>shift(w,7)>today(),rcAgo=()=>({6:0,0:1,1:2})[dt(today()).getDay()];
+const rcWin=()=>{const n=rcAgo(),w=n==null?null:sunOf(shift(today(),-n));return w&&rcReady(w)?w:null};
+/* 看過沒：沒過完的版本和完整版分開記，週一會再提醒一次完整的 */
+const rcId=w=>w+(rcLive(w)?'~':''),rcTo=w=>{const y=shift(today(),-1);return`算到星期${WD[dt(y).getDay()]}，週末會繼續更新`};
+/* AI 分析是照哪些天算的；多了新的一天就不沿用舊的 */
+const rcAk=w=>w+':'+wkRec(w).filter(k=>k<today()).length;
 /* 上架三天後到期（跟著「一天從幾點開始」）；不到一天寫小時 */
-const rcLeft=w=>{const e=dt(shift(w,10));e.setHours(S.set.dayStart||0,0,0,0);const h=(e-Date.now())/36e5;return h>=24?`剩 ${Math.floor(h/24)} 天`:h>=1?`剩 ${Math.floor(h)} 小時`:`剩 ${Math.max(1,Math.ceil(h*60))} 分鐘`};
-const rcNew=()=>{const w=rcWin();try{return!!w&&localStorage.getItem(RCK)!==w}catch(e){return false}};
+const rcLeft=w=>{const e=dt(shift(today(),3-(rcAgo()??2)));e.setHours(S.set.dayStart||0,0,0,0);const h=(e-Date.now())/36e5;return h>=24?`剩 ${Math.floor(h/24)} 天`:h>=1?`剩 ${Math.floor(h)} 小時`:`剩 ${Math.max(1,Math.ceil(h*60))} 分鐘`};
+const rcNew=()=>{const w=rcWin();try{return!!w&&localStorage.getItem(RCK)!==rcId(w)}catch(e){return false}};
 /* 平均不算今天（還沒吃完），除非這週只有今天 */
 function wkStat(w){
   const all=wkRec(w),ks=all.filter(k=>k!==today()),l=ks.length?ks:all,av=n=>{const a=l.map(k=>sum(k)[n]).filter(v=>v!=null);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null},r={w,all,l,hit:all.filter(k=>k!==today()?reached(k):reached(k)&&gtOf(k)!=='cut').length};
@@ -1820,19 +1825,19 @@ function wkStat(w){
 /* 餐點分數：蛋白質夠不夠 40、比例 15、優質 15、油 15、鹹 10、甜 5 */
 function mealScore(e,k){const j=judge(e,k),o=j.fe==null?.2:j.fe<.2?(.2-j.fe)*2:j.fe>.35?(j.fe-.35)*4:0;return Math.min(1.2,(e.p||0)/j.need)*40+(j.pe>=.2?15:(j.pe||0)*60)+j.good*15+15*Math.max(0,1-o*2)+(e.na==null?5:e.na<770?10:e.na<1150?5:-10)+(e.s==null?3:e.s<15?5:e.s<25?2:-15)+(e.fi>=5?6:0)-(j.fe>=.4?12:0)}
 function whyBest(e,k){const j=judge(e,k),a=[];if(e.p!=null)a.push(`蛋白質 ${fmt(e.p)} g`);if(j.fe<.35)a.push(`脂肪占 ${Math.round(j.fe*100)}%`);if(e.fi>=5)a.push(`纖維 ${fmt(e.fi)} g`);if(e.na!=null&&e.na<770)a.push('不會太鹹');return a.slice(0,3).join('，')}
-const rcTease=w=>{const r=wkStat(w);return`記了 ${r.all.length} 天，達標 ${r.hit} 天。${tt('rcT')}`};
+const rcTease=w=>{const o=rcDays(w).find(x=>x.x==='k');return`${rcLive(w)?'到昨天，':''}記了 ${o?.n||0} 天，達標 ${o?.hit||0} 天。${tt('rcT')}`};
 const CROWN='<svg class="crw" viewBox="0 0 64 44" aria-hidden="true"><path d="M6 38L2 10l16 12L32 2l14 20 16-12-4 28z" fill="#e3b04b"/><path d="M6 38h52v5H6z" fill="#b98a3c"/></svg>';
 const rcData=w=>{const r=wkStat(w),a=rcDays(w);return{r,a,aw:rcAward(w,r.meals.filter(x=>x.k<today())),nk:a.length?rcNick(w,a):null,bad:rcBad(a)}};
 const lims=x=>['f','s','na'].includes(x);
 function recap(w){
-  const{r,a,aw,nk,bad}=rcData(w),ai=tipS().rcai,my=ai?.w===w?ai:null;
-  if(w===rcWin()){try{localStorage.setItem(RCK,w)}catch(e){}if(tab==='home')render()}
+  const{r,a,aw,nk,bad}=rcData(w),ai=tipS().rcai,my=ai?.w===rcAk(w)?ai:null;
+  if(w===rcWin()){try{localStorage.setItem(RCK,rcId(w))}catch(e){}if(tab==='home')render()}
   const bars=o=>{const m=Math.max(1.3,...o.l.map(d=>d?Math.min(d.q,2.2):0));return`<div class="box wb" style="--gl:${1-1/m}" role="img" aria-label="${RCN[o.x][0]}，這週每天的量，虛線是${lims(o.x)?'上限':'目標'}"><s></s>${o.l.map((d,i)=>`<span><em><u class="${d?d.ok?'y':o.up?'hi':'':''}" style="height:${d?Math.max(3,Math.min(d.q,m)/m*100):0}%"></u></em>${[...WDS()][i]}</span>`).join('')}</div>`};
   const steps=my?my.steps:rcSteps(w,bad,r.meals),fine=a.filter(o=>o.n>=3&&!bad.includes(o)).map(o=>RCN[o.x][0]),why=bad.slice(0,3).map(o=>[o,rcWhy(o,r.meals)]).filter(x=>x[1]);
-  sheet(`第 ${wkNo(w)} 週回顧`,`<div class="sgs">${[1,2,3].map(i=>`<button aria-label="第 ${i} 頁"><i></i><u></u></button>`).join('')}</div><div class="spg">
+  sheet(`第 ${wkNo(w)} 週回顧`,`<div class="sgs">${[1,2,3].map(i=>`<button aria-label="第 ${i} 頁"><i></i><u></u></button>`).join('')}</div>${rcLive(w)?`<p class="lv">${rcTo(w)}</p>`:''}<div class="spg">
   <section class="s1">${aw?`<p class="aw0">${aw.t}</p><div class="aw1">${CROWN}<span>${art(kindOf(aw.e))}</span>${[...Array(14)].map((_,i)=>`<i class="cf" style="--a:${i*26}deg;--c:${['#e3b04b','#a9bd77','#f1f5ec'][i%3]}"></i>`).join('')}</div><p class="aw2">${esc(aw.e.n)}</p><p class="aw3"><b data-up="${aw.n||0}">${fmt(aw.n)}</b> ${aw.u}<small>${aw.at}，${aw.sub}</small></p><p class="rsy">${aw.say}</p>`:'<p class="rsy">這週沒有能頒獎的一餐，下週多記一點。</p>'}</section>
   <section class="s2">${nk?`<p class="aw0">你這週的封號</p><p class="nk">${nk.t}</p><div class="huge"><b data-hit>${nk.hit}</b><span>/ ${nk.n} 天<br>${RCN[nk.x][0]}達標</span></div>${bars(nk)}<p class="rsy">${nk.say}</p>`:''}</section>
-  <section class="s3"><div class="row"><b style="font-size:17px">這週哪裡出問題</b><span class="mut sm">熱量達標 ${r.hit} / ${r.all.length} 天</span></div>
+  <section class="s3"><div class="row"><b style="font-size:17px">這週哪裡出問題</b><span class="mut sm">${(o=>o?`熱量達標 ${o.hit} / ${o.n} 天`:'')(a.find(o=>o.x==='k'))}</span></div>
   ${bad.length?`<div class="tls dy">${bad.map(o=>`<div class="tl ${o.up?'hd':''}">${tileH(o.x,often(o.n-o.hit,o.n)+offX(o.up?1:-1),o,'平均')}<em role="img" aria-label="${o.n} 天裡 ${o.hit} 天過關">${o.l.map((z,i)=>`<i class="${!z?'no':z.ok?'y':'n'}">${[...WDS()][i]}</i>`).join('')}</em></div>`).join('')}</div>`:''}<p class="mut sm" style="margin:7px 0 0">${bad.length?'有顏色的是沒過關的日子，空的是沒記。':''}${fine.length?`${bad.length?'<br>':''}過關：${fine.join('、')}`:''}${shows('gym')&&r.gym?`${bad.length||fine.length?'<br>':''}健身：練了 ${r.gym} 次`:''}</p>
   ${why.length?`<h3>是誰造成的</h3>${my?`<p style="margin:0 0 8px">${esc(my.summary)}</p>`:''}<div class="wy">${why.map(([o,y])=>`<div><span>${ico(o.x==='k'?'fire':o.x==='w'?'drop':o.x,18)}</span><div><b>${esc(y.h)}</b><br><span class="mut sm">${RCN[o.x][0]}${o.up?'太多':'不夠'}，${esc(y.s)}</span></div></div>`).join('')}</div>`:''}
   <h3>${steps.length?`接下來這 ${steps.length} 步`:'接下來'}</h3>${steps.length?`<div class="fw">${steps.map((x,i)=>`<div class="fn st"><i>${i+1}</i><div>${x.when?`<span class="mut sm">${esc(x.when)}</span>`:''}<p class="b">${esc(x.do)}</p>${efH(x.ef)}</div></div>`).join('')}${aft(bad.map(o=>({...o,dir:o.up?1:-1})),steps)}</div>`:'<p style="margin:0">每一項都過關，照這樣再吃一週。</p>'}
@@ -1876,7 +1881,7 @@ async function rcPic(w,p){
   const wrap=(t,z,mx,w0=W-X*2)=>{F(z);const L=[''];for(const c of t){if(L.at(-1)&&g.measureText(L.at(-1)+c).width>w0&&!/[，。、？！」：]/.test(c))L.push('');L[L.length-1]+=c}return L.length>mx?null:L},fit=(t,zs,mx,w0)=>{for(const z of zs){if(zs.length>3&&mx===2){const L=wrap(t,z,1,w0);if(L)return[L,z]}}for(const z of zs){const L=wrap(t,z,mx,w0);if(L)return[L,z]}const z=zs.at(-1);return[wrap(t,z,99,w0).slice(0,mx),z]};
   const para=(t,y,zs,mx,c,lh=1.35)=>{let[L,z]=fit(t,zs,mx);for(let w0=W-X*2-20,M;w0>300&&(M=wrap(t,z,L.length,w0));w0-=20)L=M;L.forEach((l,i)=>T(l,W/2,y+i*z*lh,z,c));return y+(L.length-1)*z*lh};
   g.fillStyle=dk?V('--acc'):'#dbe6d3';g.fillRect(0,0,W,H);
-  await pic(cookie(110,.4,'gain'),X,250,80);T('Diet Tracker',X+100,290,38,cr,700,'left');T(`第 ${wkNo(w)} 週，${wkName(w)}`,X+100,330,28,dim,400,'left');
+  await pic(cookie(110,.4,'gain'),X,250,80);T('Diet Tracker',X+100,290,38,cr,700,'left');T(`第 ${wkNo(w)} 週，${rcLive(w)?`${md(w)} 到 ${md(shift(today(),-1))}`:wkName(w)}`,X+100,330,28,dim,400,'left');
   if(!p){if(!aw)return null;T(aw.t,W/2,540,72,'#e3b04b');box(W/2-190,710,380,380,190,V('--card'));await pic(art(kindOf(aw.e)),W/2-130,770,260);await pic(CROWN,W/2-95,615,190,131);
     let y=para(aw.e.n,1215,[84,72,60,50],2,cr,1.2);F(120);const n=fmt(aw.n),a=g.measureText(n).width;F(46);const b=g.measureText(aw.u).width,x=W/2-(a+b+18)/2;y+=150;T(n,x,y,120,cr,700,'left');T(aw.u,x+a+18,y,46,cr,700,'left');T(aw.sub,W/2,y+58,34,dim,400);para(aw.say,y+165,[60,54,48],3,cr)}
   else{if(!nk)return null;T('我這週的封號',W/2,530,48,dim);const[L,z]=fit(nk.t,[148,130,110,96],2);g.save();g.translate(W/2,715);g.rotate(-.035);L.forEach((l,i)=>T(l,0,i*z*1.15,z,V('--acc')));g.restore();let y=715+(L.length-1)*z*1.15;
@@ -1935,12 +1940,12 @@ const tName=o=>TRN[o.x][0]+(o.dir<0?'不夠':'太多');
 const tDo=o=>{const g=Math.abs(o.bv-o.bg);return o.dir<0?{p:'每天'+tipP(g),k:'每天'+tipK(g),c:'每餐多半碗飯，或下午加一根香蕉',fi:'每天多一份青菜和一份水果'}[o.x]:{k:'炸的換成滷的或烤的',f:'炸的一天最多一次，其他換成滷的或烤的',s:'飲料先改成無糖',na:'湯別喝完，醬料減半'}[o.x]};
 const belKey=a=>today()+a.map(o=>o.id+(o.hard?'!':'')).join();
 /* 小點：有沒看過的提醒、AI 剛分析完，或這週的回顧還沒在鈴鐺裡看到 */
-function bell(){const a=tipOn(trend()),w=rcNew()?rcWin():null,s=tipS(),nw=a.length&&s.seen!==belKey(a)||w&&s.rs!==w;return`<button class="pill" id="bel" aria-label="通知${nw?'，有新的':''}">${ico('bell')}${nw?`<i class="dot ${a[0]?.hard?'hd':''}"></i>`:''}</button>`}
+function bell(){const a=tipOn(trend()),w=rcNew()?rcWin():null,s=tipS(),nw=a.length&&s.seen!==belKey(a)||w&&s.rs!==rcId(w);return`<button class="pill" id="bel" aria-label="通知${nw?'，有新的':''}">${ico('bell')}${nw?`<i class="dot ${a[0]?.hard?'hd':''}"></i>`:''}</button>`}
 const belPaint=()=>{const p=$('#bel');if(p){p.outerHTML=bell();$('#bel').onclick=belSheet}};
 function belSheet(){
   const a=tipOn(trend()),w=rcWin(),nw=rcNew(),o=tipS().ai;
-  sheet('通知',a.length||w?`<div class="list">${w?`<button data-bw><span class="g"><b>第 ${wkNo(w)} 週回顧</b><br><span class="mut sm">${rcTease(w)}</span></span><span class="mut sm" style="white-space:nowrap">${rcLeft(w)}</span>${nw?'<i class="dot"></i>':''}<span class="mut">›</span></button>`:''}${a.map(x=>`<button data-bn><span class="g"><b>${tName(x)}</b><br><span class="mut sm">${x.hard?`連續 ${x.run} 天`:`${x.d} 天裡有 ${x.bad} 天`}，平均${x.dir<0?'少':'多'} ${fmt(Math.abs(x.bv-x.bg))} ${TRN[x.x][1]}</span></span><span class="mut">›</span></button>`).join('')}</div>${a.length&&o?'<p class="mut sm">AI 的分析也在裡面。</p>':''}`:'<p class="mut">目前沒有通知。某一項一直不夠或太多，或每週回顧出來時，會在這裡告訴你。</p>');
-  tipSet({seen:belKey(a),...(w?{rs:w}:{})});if(tab==='home')belPaint();
+  sheet('通知',a.length||w?`<div class="list">${w?`<button data-bw><span class="g"><b>第 ${wkNo(w)} 週回顧</b><br><span class="mut sm">${rcTease(w)}</span></span><span class="mut sm" style="white-space:nowrap">${rcLeft(w)}</span>${nw?'<i class="dot"></i>':''}<span class="mut">›</span></button>`:''}${a.map(x=>`<button data-bn><span class="g"><b>${tName(x)}</b><br><span class="mut sm">${x.hard?`連續 ${x.run} 天`:`${x.d} 天裡有 ${x.bad} 天`}，${(o=>`${o.t} ${fmt(o.v)}，${limX(x.x)} ${fmt(o.g)}`)(tv(x))} ${TRN[x.x][1]}</span></span><span class="mut">›</span></button>`).join('')}</div>${a.length&&o?'<p class="mut sm">AI 的分析也在裡面。</p>':''}`:'<p class="mut">目前沒有通知。某一項一直不夠或太多，或每週回顧出來時，會在這裡告訴你。</p>');
+  tipSet({seen:belKey(a),...(w?{rs:rcId(w)}:{})});if(tab==='home')belPaint();
   if($('[data-bw]',D))$('[data-bw]',D).onclick=()=>recap(w);$$('[data-bn]',D).forEach(b=>b.onclick=()=>{shut();go('prog');$('#near').scrollIntoView({block:'end'})})}
 const TLT={'p-':'prot','k-':'kcal','k+':'over','f+':'over','na+':'salt','s+':'sugar'};
 const tSay=(o,i)=>{const v=!i&&LATE[TLT[o.id]]?.[toneI()];return v?v[hashOf(today()+o.id)%v.length].replace('{s}',tDo(o)):tDo(o)+'。'};
@@ -1992,9 +1997,9 @@ const ASKT='你是熟悉台灣外食的營養師。根據下面的資料，用�
 let tipRun=null,tipSt,tipErr='';
 const tipSig=a=>a.map(o=>o.id+(o.hard?'!':'')),tipNew=a=>{const o=tipS().ai;return!o||o.d<=shift(today(),-3)||tipSig(a).some(x=>!(o.sig||[]).includes(x)&&!(o.sig||[]).includes(x+'!'))};
 const tipGo=(a,r,sig,w)=>gemini(null,'',sig,()=>{},ASKT+tipFacts(a,r),readTip).then(o=>w?tipSet({rcai:{...o,w}}):tipSet({ai:{...o,d:today(),sig:tipSig(a)},au:tipS().au??1,seen:''}));
-function tipAuto(){const s=tipS();if(tipRun||s.au!==1||s.tr===today()||!aiKey()||!navigator.onLine||document.hidden)return;
-  const w=rcWin();if(w&&s.rcai?.w!==w){const r=trend(wkRec(w).filter(k=>k<today()).reverse());if(r.l.length){tipSet({tr:today()});tipRun=tipGo(r.l,r,new AbortController().signal,w).catch(()=>{}).finally(()=>{tipRun=null;nearPaint()});return}}
-  const r=trend(),a=tipOn(r);if(!a.length||!tipNew(a))return;tipSet({tr:today()});tipRunGo()}
+function tipAuto(){const s=tipS();if(tipRun||s.au!==1||!aiKey()||!navigator.onLine||document.hidden)return;
+  const w=rcWin();if(w&&s.rct!==today()&&s.rcai?.w!==rcAk(w)){const r=trend(wkRec(w).filter(k=>k<today()).reverse());if(r.l.length){tipSet({rct:today()});tipRun=tipGo(r.l,r,new AbortController().signal,rcAk(w)).catch(()=>{}).finally(()=>{tipRun=null;nearPaint()});return}}
+  const r=trend(),a=tipOn(r);if(s.tr===today()||!a.length||!tipNew(a))return;tipSet({tr:today()});tipRunGo()}
 function tipRunGo(own){const r=trend(),a=tipOn(r);if(tipRun||!a.length)return;tipErr='';const st=tipSt=new AbortController,t0=Date.now(),iv=setInterval(()=>{const w=$('#tw');if(w)w.textContent=`AI 正在找原因…${Math.round((Date.now()-t0)/1000)} 秒`},1000);
   tipRun=tipGo(a,r,st.signal).catch(e=>{if(own&&!st.signal.aborted)tipErr=({key:'金鑰不能用，請到設定換一把',quota:`今天的免費次數用完了，${resetAt()} 恢復`,fast:'問得太快了，等一分鐘再試',read:'AI 的回答看不懂'})[e.why]||'AI 現在沒有回應'}).finally(()=>{clearInterval(iv);tipRun=null;nearPaint()});if(own)nearPaint()}
 function tipFacts(a,r){const p=S.profile,c={},t=today();for(const k of[...Array(28)].map((_,i)=>shift(t,-i)))for(const f of day(k).foods){const o=c[f.n]=c[f.n]||{n:0,k:0,p:0,m:MEAL[f.m]};o.n++;o.k+=f.k||0;o.p+=f.p||0}
